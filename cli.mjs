@@ -44,12 +44,16 @@ async function main() {
     throw new Error("Rust is available for sliding-tabs only.")
   const filename = values.rust ? "sliding_tabs.rs" : piece.id + ".tsx"
   const directory = resolve(values.dir ?? (values.rust ? "src" : "src/components"))
-  const code = values.rust
+  let code = values.rust
     ? await read("./rust/src/lib.rs")
     : (await read("./src/pieces/" + filename)).replace(
         /\/images\/([\w-]+)\.webp/g,
         "https://images.unsplash.com/photo-$1?w=900&q=85&fit=crop&fm=jpg",
       )
+  if (code.includes("../fx/Surface")) {
+    const surface = await read("./src/fx/Surface.tsx")
+    code = code.replace(/import \{ Surface \} from ["']\.\.\/fx\/Surface["']/, () => surface)
+  }
   const license = await read("./LICENSE")
   const file = join(directory, filename)
   await mkdir(directory, { recursive: true })

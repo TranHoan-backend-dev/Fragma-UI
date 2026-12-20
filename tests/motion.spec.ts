@@ -6,7 +6,7 @@ test("motion controls, scene transitions and split-flap time", async ({ page }) 
   page.on("pageerror", (e) => errors.push(e.message))
   await page.goto("/")
   await page.getByRole("button", { name: "Motion & VFX" }).click()
-  await expect(page.locator("article")).toHaveCount(6)
+  await expect(page.locator("article")).toHaveCount(9)
   await page.evaluate(() => document.fonts.ready)
   await page
     .locator(".filters button")

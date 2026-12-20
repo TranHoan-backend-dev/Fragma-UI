@@ -6,12 +6,16 @@ export function Stage({
   paused = false,
   speed = 1,
   bounce = 0.82,
+  intensity = 1,
+  wordmark,
 }: {
   piece: Piece
   wide?: boolean
   paused?: boolean
   speed?: number
   bounce?: number
+  intensity?: number
+  wordmark?: string
 }) {
   const [event, report] = useState("")
   const canvas = useRef<HTMLDivElement>(null)
@@ -47,7 +51,14 @@ export function Stage({
       }}
     >
       <div className="demo">
-        <piece.View {...props} paused={paused} speed={speed} bounce={bounce} />
+        <piece.View
+          {...props}
+          paused={paused}
+          speed={speed}
+          bounce={bounce}
+          intensity={intensity}
+          wordmark={wordmark}
+        />
       </div>
       {event && <output>{event}</output>}
     </div>

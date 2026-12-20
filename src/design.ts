@@ -16,6 +16,8 @@ export const platforms = [
 ]
 export const defaults = {
   speed: 1,
+  intensity: 1,
+  wordmark: "Fragma",
   accent: "",
   bounce: 0.82,
   stiffness: 210,
@@ -42,7 +44,8 @@ export function controls(piece: Piece) {
   const src = piece.source
   return {
     accent: src.match(/var\(--fg-accent,(#[\da-f]{6})\)/i)?.[1],
-    rate: src.includes("--fg-rate"),
+    rate: src.includes("--fg-rate") || src.includes("function Surface("),
+    intensity: src.includes("function Surface("),
     curve: src.includes("--fg-curve"),
     bounce: piece.id === "GravityWell",
   }
@@ -50,6 +53,8 @@ export function controls(piece: Piece) {
 export function tuned(piece: Piece, settings: Settings) {
   const { speed, accent, bounce, spring } = settings
   let src = piece.source
+  if (settings.intensity !== 1)
+    src = src.replace(/\bintensity\s*=\s*1\b/, "intensity = " + settings.intensity)
   if (speed !== 1) {
     src = src
       .replaceAll("var(--fg-rate,1)", "var(--fg-rate," + speed + ")")
@@ -62,6 +67,11 @@ export function tuned(piece: Piece, settings: Settings) {
     src = src.replace(
       /var\(--fg-curve,cubic-bezier\([^)]*\)\)/g,
       "var(--fg-curve," + springCurve(settings) + ")",
+    )
+  if (piece.id === "SignalFlag")
+    src = src.replace(
+      /wordmark\s*=\s*"Fragma"/,
+      () => "wordmark = " + JSON.stringify(settings.wordmark),
     )
   return src
 }
@@ -94,6 +104,8 @@ export function design(piece: Piece, settings: Settings, vi: boolean) {
     dimensions,
     ...(accent ? { accent: settings.accent || accent } : {}),
     ...(rate ? { speed: settings.speed } : {}),
+    ...(controls(piece).intensity ? { pointerGain: settings.intensity } : {}),
+    ...(piece.id === "SignalFlag" ? { wordmark: settings.wordmark } : {}),
     ...(timing.length ? { timing } : {}),
     ...(curve
       ? {
@@ -125,6 +137,8 @@ export function prompt(
       ? "Tạo " + piece.name + " bằng " + stack + " trong dự án hiện tại."
       : "Implement " + piece.name + " in " + stack + " in my current project.",
     spec.behavior,
+    spec.wordmark !== undefined &&
+      (vi ? "Chữ trên cờ " : "Flag text ") + JSON.stringify(spec.wordmark),
     include[0] &&
       [
         spec.devices.join(" / "),
@@ -139,6 +153,7 @@ export function prompt(
       [
         vi ? "Tôn trọng chế độ giảm chuyển động." : "Respect reduced motion.",
         spec.speed && spec.speed + "×",
+        spec.pointerGain !== undefined && (vi ? "Độ nhạy " : "Pointer gain ") + spec.pointerGain,
         spec.timing?.join(" / "),
         spec.easing && JSON.stringify(spec.easing),
         spec.restitution && "Restitution " + spec.restitution,

@@ -1,6 +1,12 @@
 # Fragma UI
 
-36 interactive interface examples for React and TypeScript. Browse by platform, try a component, then take its source, design tokens or an integration prompt into your project. The gallery supports English and Vietnamese.
+39 interactive interface examples for React and TypeScript. Browse by platform, try a component, then take its source, design tokens or an integration prompt into your project. The gallery supports English and Vietnamese.
+
+## Motion and cinema
+
+Move your pointer over Solar Lens to steer the luminous disk, then tap to change its temperature. Signal Flag maps editable lettering onto a waving fabric mesh. Liquid Chrome reflects simulated studio lights as its surface morphs between two shapes. Open a preview and use the expand icon for Cinema view. Escape returns to the preview. Press Escape again to close it.
+
+The three scenes use WebGL with simplified CSS artwork when unavailable. Playground can adjust playback speed, pointer sensitivity and the flag inscription. Each copied or installed scene includes its renderer. In the repository, the shared renderer lives in `src/fx/Surface.tsx`.
 
 ## Review build
 
@@ -41,7 +47,7 @@ node cli.mjs add sliding-tabs --rust --dir src
 To use the packaged CLI in another project, install the local release archive. The package contains the source templates and has no runtime npm dependencies.
 
 ```sh
-npm install -D ./fragma-ui-1.0.0-rc.1.tgz
+npm install -D ./fragma-ui-1.0.0-rc.2.tgz
 npx --no-install fragma-ui list
 npx --no-install fragma-ui add spring-menu
 ```

@@ -1,4 +1,5 @@
 import registry from "./registry.json"
+import surface from "./fx/Surface.tsx?raw"
 import type { ComponentType } from "react"
 import {
   PanelsTopLeft,
@@ -30,6 +31,8 @@ const views = import.meta.glob<
     paused?: boolean
     speed?: number
     bounce?: number
+    intensity?: number
+    wordmark?: string
   }>
 >("./pieces/*.tsx", { eager: true, import: "default" })
 const sources = import.meta.glob<string>("./pieces/*.tsx", {
@@ -40,10 +43,12 @@ const sources = import.meta.glob<string>("./pieces/*.tsx", {
 export const pieces = registry.map((entry) => {
   const { id } = entry
   const file = "./pieces/" + id + ".tsx"
-  const source = sources[file].replace(
-    /\/images\/([\w-]+)\.webp/g,
-    "https://images.unsplash.com/photo-$1?w=900&q=85&fit=crop&fm=jpg",
-  )
+  const source = sources[file]
+    .replace(/import \{ Surface \} from ["']\.\.\/fx\/Surface["']/, () => surface)
+    .replace(
+      /\/images\/([\w-]+)\.webp/g,
+      "https://images.unsplash.com/photo-$1?w=900&q=85&fit=crop&fm=jpg",
+    )
   return { ...entry, source, View: views[file] }
 })
 export type Piece = (typeof pieces)[number]

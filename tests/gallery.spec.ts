@@ -3,14 +3,14 @@ import { test, expect } from "@playwright/test"
 test("gallery, filtering, preferences and saved items", async ({ page }) => {
   await page.goto("/")
   const cards = page.locator("article")
-  await expect(cards).toHaveCount(36)
+  await expect(cards).toHaveCount(39)
   await page.evaluate(() => document.fonts.ready)
   await page.waitForTimeout(900)
   await page.screenshot({ path: "test-results/desktop.jpg" })
   for (const filter of (await page.locator(".filters button").all()).slice(1)) {
     await filter.click()
     const name = await filter.innerText()
-    await expect(cards).toHaveCount(name.includes("VFX") ? 6 : name.includes("Shells") ? 9 : 3)
+    await expect(cards).toHaveCount(name.includes("VFX") || name.includes("Shells") ? 9 : 3)
   }
   await page.locator(".filters button").first().click()
   await page.keyboard.press("/")
@@ -29,7 +29,7 @@ test("gallery, filtering, preferences and saved items", async ({ page }) => {
 test("live interactions", async ({ page }) => {
   await page.goto("/")
   const pieces = page.locator(".demo")
-  await expect(pieces).toHaveCount(36)
+  await expect(pieces).toHaveCount(39)
   for (const piece of await pieces.all()) {
     const first = piece.locator("button,a,select").first()
     if (await first.evaluate((el) => el.tagName === "SELECT")) await first.selectOption("VI")
@@ -48,9 +48,12 @@ test("live interactions", async ({ page }) => {
 test("every code sample and prompt copies, mobile and desktop previews open", async ({ page }) => {
   test.setTimeout(180000)
   await page.goto("/")
-  await expect(page.locator("article")).toHaveCount(36)
+  await expect(page.locator("article")).toHaveCount(39)
   const dialog = page.locator("dialog")
   const mapping: Record<string, string> = {
+    "Solar Lens": "SolarLens",
+    "Signal Flag": "SignalFlag",
+    "Liquid Chrome": "LiquidChrome",
     "Silk Field": "SilkField",
     "Atlas Workspace": "AtlasWorkspace",
     "Reel Deck": "ReelDeck",
@@ -115,7 +118,7 @@ test("every code sample and prompt copies, mobile and desktop previews open", as
 test("phone viewport and narrow widths", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 })
   await page.goto("/")
-  await expect(page.locator("article")).toHaveCount(36)
+  await expect(page.locator("article")).toHaveCount(39)
   await page.evaluate(() => document.fonts.ready)
   await page.waitForTimeout(900)
   await page.screenshot({ path: "test-results/phone.jpg" })

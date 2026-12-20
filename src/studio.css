@@ -317,3 +317,59 @@
     font-size: 11px;
   }
 }
+dialog.cinema {
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  border: 0;
+  border-radius: 0;
+  margin: 0;
+}
+.cinema .panel {
+  padding: 0;
+}
+.cinema .line,
+.cinema .tools,
+.cinema .adjust,
+.cinema .usage,
+.cinema .devices > :not(.cinemaSwitch) {
+  display: none;
+}
+.cinema .viewer {
+  border: 0;
+  padding: 0;
+}
+.cinema .panel .devices {
+  position: absolute;
+  z-index: 2;
+  right: 16px;
+  top: 16px;
+  margin: 0;
+}
+.cinema .devices .cinemaSwitch {
+  background: #10101699;
+  backdrop-filter: blur(16px);
+  color: #fff;
+  width: 42px;
+  height: 42px;
+}
+.cinema .mat,
+.cinema .viewport,
+.cinema .actual,
+.cinema .viewer .stage {
+  width: 100% !important;
+  height: 100dvh !important;
+  transform: none;
+  left: 0;
+  border: none !important;
+  border-radius: 0;
+}
+.adjust .flagText {
+  background: var(--base);
+  border: 1px solid var(--line);
+  padding: 6px 10px;
+  color: var(--text);
+  border-radius: 8px;
+  width: 124px;
+}

@@ -1,15 +1,15 @@
 {
   "name": "fragma-ui",
-  "version":"1.0.0-rc.1",
-  "license":"MIT",
+  "version": "1.0.0-rc.2",
+  "license": "MIT",
   "private": true,
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && node scripts/notices.mjs && vite build",
     "offline": "node scripts/notices.mjs && node scripts/offline.mjs",
-    "pack:cli":"node scripts/package-cli.mjs && npm pack ./work/cli --pack-destination dist",
-    "verify":"npm run build && npm run offline && npm run pack:cli && npm test",
+    "pack:cli": "node scripts/package-cli.mjs && npm pack ./work/cli --pack-destination dist",
+    "verify": "npm run build && npm run offline && npm run pack:cli && npm test",
     "preview": "vite preview",
     "test": "playwright test"
   },

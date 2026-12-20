@@ -9,6 +9,7 @@ const files = [
   "README.md",
   "THIRD_PARTY.md",
   "src/registry.json",
+  "src/fx/Surface.tsx",
   "rust/src/lib.rs",
   ...registry.map((p) => "src/pieces/" + p.id + ".tsx"),
 ]

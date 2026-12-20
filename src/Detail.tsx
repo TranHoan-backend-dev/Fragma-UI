@@ -16,6 +16,8 @@ import {
   ScanLine,
   Sun,
   Moon,
+  Maximize2,
+  Minimize2,
 } from "lucide-react"
 import { type Piece } from "./catalog"
 import { Stage } from "./Stage"
@@ -68,7 +70,15 @@ function Viewport({
   return (
     <div className={"viewport " + device.toLowerCase()} ref={frame} style={vars}>
       <div className="actual" style={{ width: sizes[device] }}>
-        <Stage piece={piece} wide paused={paused} speed={settings.speed} bounce={settings.bounce} />
+        <Stage
+          piece={piece}
+          wide
+          paused={paused}
+          speed={settings.speed}
+          bounce={settings.bounce}
+          intensity={settings.intensity}
+          wordmark={settings.wordmark}
+        />
       </div>
     </div>
   )
@@ -87,7 +97,7 @@ function Playground({
 }) {
   const available = controls(piece)
   function slider(
-    key: "speed" | "bounce" | "stiffness" | "damping",
+    key: "speed" | "bounce" | "stiffness" | "damping" | "intensity",
     label: string,
     min: number,
     max: number,
@@ -115,6 +125,19 @@ function Playground({
   return (
     <div className="adjust">
       {available.rate && slider("speed", vi ? "Tốc độ" : "Speed", 0.25, 2, 0.25)}
+      {available.intensity && slider("intensity", vi ? "Độ nhạy" : "Pointer gain", 0, 1.5, 0.1)}
+      {piece.id === "SignalFlag" && (
+        <label>
+          {vi ? "Chữ trên cờ" : "Flag text"}
+          <input
+            className="flagText"
+            aria-label="Flag text"
+            maxLength={14}
+            value={value.wordmark}
+            onChange={(e) => change({ ...value, wordmark: e.target.value })}
+          />
+        </label>
+      )}
       {available.accent && (
         <label>
           {vi ? "Màu" : "Accent"}
@@ -171,6 +194,7 @@ export default function Detail({
   const [light, theme] = useState(false)
   const [settings, adjust] = useState(defaults)
   const [play, configure] = useState(false)
+  const [cinema, expand] = useState(false)
   const [stack, target] = useState(platforms[0])
   const [language, translate] = useState(lang)
   const [include, choose] = useState(options.map(() => true))
@@ -232,8 +256,14 @@ export default function Detail({
   return (
     <dialog
       ref={dialog}
+      className={cinema ? "cinema" : undefined}
       aria-label={piece.name}
-      onCancel={close}
+      onCancel={(e) => {
+        if (cinema) {
+          e.preventDefault()
+          expand(false)
+        } else close()
+      }}
       onClick={(e) => {
         if (e.target === e.currentTarget) close()
       }}
@@ -290,6 +320,17 @@ export default function Detail({
                 )
               })}
               <small>{sizes[device]}px</small>
+              {piece.background === "immersive" && (
+                <button
+                  className="icon cinemaSwitch"
+                  title={vi ? "Xem tràn màn hình" : "Cinema view"}
+                  aria-label={cinema ? "Exit cinema" : "Cinema view"}
+                  aria-pressed={cinema}
+                  onClick={() => expand(!cinema)}
+                >
+                  {cinema ? <Minimize2 /> : <Maximize2 />}
+                </button>
+              )}
               <button
                 className="icon"
                 aria-label="Preview background"

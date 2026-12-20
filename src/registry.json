@@ -1,5 +1,35 @@
 [
   {
+    "id": "SolarLens",
+    "name": "Solar Lens",
+    "group": 6,
+    "background": "immersive",
+    "behavior": "Render a luminous accretion disk with animated filaments, a bent far rim and a star field. Move the pointer to tilt it and tap to crossfade between amber and ice.",
+    "vi": "Nghiêng đĩa sáng bằng con trỏ. Chạm để chuyển giữa hai tông hổ phách và xanh băng. Giữ các sợi sáng xoáy và vành sáng phía sau.",
+    "size": "480 × 320 · WebGL",
+    "devices": ["Web", "Mobile", "Desktop"]
+  },
+  {
+    "id": "SignalFlag",
+    "name": "Signal Flag",
+    "group": 6,
+    "background": "immersive",
+    "behavior": "Map a typographic print onto a subdivided 3D cloth. Move the pointer to steer the wind. Tap to change the fabric from cobalt to vermilion.",
+    "vi": "Di chuyển con trỏ để đổi hướng gió. Chạm đổi màu cờ từ xanh cobalt sang đỏ cam. Chữ, bóng đổ và ánh sáng đi theo từng nếp vải.",
+    "size": "480 × 320 · 128 × 64 mesh",
+    "devices": ["Web", "Mobile", "Desktop"]
+  },
+  {
+    "id": "LiquidChrome",
+    "name": "Liquid Chrome",
+    "group": 6,
+    "background": "immersive",
+    "behavior": "Reflect studio lights on a revolving chrome surface. Move the pointer to rotate the mesh. Tap to morph the six-lobed form into three lobes.",
+    "vi": "Xoay khối kim loại theo con trỏ. Chạm để chuyển từ sáu cánh sang ba cánh. Dải phản chiếu bám theo mặt cong khi hình biến đổi.",
+    "size": "480 × 320 · 176 × 52 mesh",
+    "devices": ["Web", "Mobile", "Desktop"]
+  },
+  {
     "id": "SilkField",
     "name": "Silk Field",
     "group": 8,
