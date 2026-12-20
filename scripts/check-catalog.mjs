@@ -3,6 +3,7 @@ import assert from "node:assert/strict"
 
 const read = (file) => readFileSync(file, "utf8")
 const registry = JSON.parse(read("src/registry.json"))
+const taxonomy = JSON.parse(read("src/taxonomy.json"))
 const { name, version } = JSON.parse(read("package.json"))
 const lock = JSON.parse(read("package-lock.json"))
 const readme = read("README.md")
@@ -28,6 +29,14 @@ assert.deepEqual(
 )
 const slugs = new Set()
 for (const p of registry) {
+  assert(Object.hasOwn(taxonomy.parts, p.part), "Missing UI part for " + p.id)
+  assert.equal(taxonomy.kinds[p.kind]?.part, p.part, "Wrong component type for " + p.id)
+  assert(
+    Array.isArray(p.themes) && p.themes.length && new Set(p.themes).size === p.themes.length,
+    "Invalid themes for " + p.id,
+  )
+  for (const theme of p.themes)
+    assert(Object.hasOwn(taxonomy.themes, theme), "Unknown theme for " + p.id)
   const slug = p.name.toLowerCase().replaceAll(" ", "-")
   assert(!slugs.has(slug), "Duplicate link " + slug)
   slugs.add(slug)

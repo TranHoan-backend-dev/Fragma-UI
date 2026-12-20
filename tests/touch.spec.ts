@@ -41,8 +41,7 @@ test("touch navigation, photo swipe and phone sheet", async ({ page }) => {
 
 test("tap to flip and swipe to change landscapes", async ({ page }) => {
   await page.goto("/")
-  await page.getByRole("button", { name: "Motion & VFX" }).tap()
-  await visitPreviews(page)
+  await visitPreviews(page, "FluxOrb", "FlipClock")
   const pass = page.getByLabel("Flip Prism pass")
   await pass.tap()
   await expect(pass).toHaveAttribute("aria-pressed", "true")

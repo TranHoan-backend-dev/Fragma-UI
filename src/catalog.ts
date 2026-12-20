@@ -1,36 +1,11 @@
 import registry from "./registry.json"
 import { lazy, type ComponentType } from "react"
-import {
-  PanelsTopLeft,
-  PanelLeft,
-  PanelBottom,
-  GalleryVerticalEnd,
-  MousePointer2,
-  Compass,
-  Sparkles,
-  AppWindow as Shell,
-  Waves,
-  SlidersHorizontal,
-  Telescope,
-  Mail,
-  Blocks,
-} from "lucide-react"
+import taxonomy from "./taxonomy.json"
 
-export const categories = [
-  { en: "Navigation", vi: "Điều hướng", icon: Compass },
-  { en: "Headers", vi: "Đầu trang", icon: PanelsTopLeft },
-  { en: "Sidebars", vi: "Menu bên", icon: PanelLeft },
-  { en: "Footers", vi: "Chân trang", icon: PanelBottom },
-  { en: "Cards", vi: "Thẻ", icon: GalleryVerticalEnd },
-  { en: "Buttons", vi: "Nút", icon: MousePointer2 },
-  { en: "Motion & VFX", vi: "Chuyển động & VFX", icon: Sparkles },
-  { en: "App Shells", vi: "Khung ứng dụng", icon: Shell },
-  { en: "Interactive", vi: "Tương tác 3D", icon: Waves },
-  { en: "Controls", vi: "Điều khiển", icon: SlidersHorizontal },
-  { en: "Cosmos", vi: "Vũ trụ", icon: Telescope },
-  { en: "Account & Mail", vi: "Tài khoản & Email", icon: Mail },
-  { en: "Sections", vi: "Khối giao diện", icon: Blocks },
-]
+export type Part = keyof typeof taxonomy.parts
+export type Theme = keyof typeof taxonomy.themes
+export type Kind = keyof typeof taxonomy.kinds
+export const { parts, themes, kinds } = taxonomy
 
 const views = import.meta.glob<
   ComponentType<{
@@ -55,6 +30,9 @@ export const pieces = registry.map((entry) => {
   const load = views["./pieces/" + entry.id + ".tsx"]
   return {
     ...entry,
+    part: entry.part as Part,
+    kind: entry.kind as Kind,
+    themes: entry.themes as Theme[],
     slug: entry.name.toLowerCase().replaceAll(" ", "-"),
     View: lazy(async () => ({ default: await load() })),
   }

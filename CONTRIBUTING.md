@@ -3,7 +3,7 @@
 Run `npm ci` and `npm run dev` from the repository root. Use a branch and include desktop and mobile screenshots in your pull request.
 
 1. Add a default-exported React component in `src/pieces/Name.tsx`. Keep the sample copyable. Scope its styles to a root class formed from `fg-` and the lowercase export name. Use semantic buttons, meaningful labels, visible focus and a reduced-motion variant.
-2. Add one entry to `src/registry.json`. The ID matches the filename. The group is the index of a category in `src/catalog.ts`. Include device targets, dimensions and matching English and Vietnamese behavior descriptions. Choose `immersive` for a full-stage preview.
+2. Add one entry to `src/registry.json`. The ID matches the filename. Choose the primary UI role in `part`, a matching subtype in `kind` and one or more visual `themes` from `src/taxonomy.json`. The first theme is the default card label. Use `edition` only for release history. Include device targets, dimensions and matching English and Vietnamese behavior descriptions. Choose `immersive` for a full-stage preview.
 3. For adjustable motion, use `var(--fg-rate,1)` as the divisor for CSS durations and delays. Use `var(--fg-accent,#rrggbb)` for a six-digit color and `var(--fg-curve,cubic-bezier(...))` for an adjustable curve. Match visible defaults to the copied code. Pause continuous canvas work while hidden and clean up listeners on unmount.
 4. Use assets you can redistribute. Include attribution and license information. Keep the offline gallery free of network dependencies.
 5. Extend the gallery mapping, count assertions and interaction tests. Run `npm run verify` before submitting. Validate keyboard, touch, reduced motion, offline behavior, copied code and narrow widths.

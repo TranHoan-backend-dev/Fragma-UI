@@ -6,7 +6,7 @@ function sample(page: Page, id: string) {
 }
 test.beforeEach(async ({ page }) => {
   await page.goto("/")
-  await page.getByRole("button", { name: "RC6 · 32" }).click()
+  await page.locator(".search input").fill("rc6")
   await visitPreviews(page)
 })
 
@@ -214,7 +214,7 @@ test("swipe to archive on a touch device, then recover", async ({ browser }) => 
   })
   try {
     await p.goto("/")
-    await p.getByRole("button", { name: "RC6 · 32" }).tap()
+    await p.locator(".search input").fill("rc6")
     await visitPreviews(p)
     const mail = sample(p, "DriftInbox")
     const row = mail.locator(".row>div").first()

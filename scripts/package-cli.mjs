@@ -9,6 +9,7 @@ const files = [
   "README.md",
   "THIRD_PARTY.md",
   "src/registry.json",
+  "src/taxonomy.json",
   "src/fx/Surface.tsx",
   "src/fx/Observatory.tsx",
   "src/fx/Optic.tsx",

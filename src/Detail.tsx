@@ -20,7 +20,7 @@ import {
   Maximize2,
   Minimize2,
 } from "lucide-react"
-import { type LoadedPiece as Piece } from "./catalog"
+import { parts, kinds, themes, type LoadedPiece as Piece } from "./catalog"
 import { Stage } from "./Stage"
 import {
   platforms,
@@ -281,7 +281,13 @@ export default function Detail({
     >
       <section className="panel">
         <div className="line">
-          <h2>{piece.name}</h2>
+          <div className="identity">
+            <h2>{piece.name}</h2>
+            <div>
+              {parts[piece.part][lang]} / {kinds[piece.kind][lang]} <span>·</span>{" "}
+              {piece.themes.map((t) => themes[t][lang]).join(" · ")}
+            </div>
+          </div>
           {link && (
             <button
               className="icon"
@@ -327,7 +333,9 @@ export default function Detail({
             <div
               className="devices"
               data-caption={
-                cinema && piece.edition === 9 && piece.group !== 10 ? piece.name : undefined
+                cinema && piece.edition === 9 && piece.part !== "background"
+                  ? piece.name
+                  : undefined
               }
             >
               {(["Desktop", "Tablet", "Mobile"] as Device[]).map((key, i) => {

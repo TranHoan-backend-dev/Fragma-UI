@@ -2,9 +2,17 @@
 
 132 interactive interface examples for React and TypeScript. Browse by platform, try a component, then take its source, design tokens or an integration prompt into your project. The gallery supports English and Vietnamese.
 
+## RC10 · Browse by UI part and theme
+
+Choose one **UI part** (Header, Content, Footer, Menu Bar, Access or Background), then optionally narrow it by component type. **Access** covers small reusable controls, buttons, switches, sheets and pickers. **Content** includes forms, sections, cards and app shells. Find sidebars under **Menu Bar**.
+
+Choose a **Theme** independently. A piece can match several themes. Try Menu Bar → Sidebar with Glass, or Background with Cosmos. Selecting a different part clears its component type and keeps the theme. Platform, technology, saved items and text search can narrow the result further. Search for Stellar, Reworked or RC6 for previous releases.
+
+Registry metadata and CLI info use `part`, `kind` and `themes` in place of numeric groups and the glass flag. See [taxonomy.json](src/taxonomy.json) for IDs and bilingual labels. The existing `background` field only controls the preview surface.
+
 ## RC9 · Stellar
 
-Choose **Stellar · 32** for the newest collection. Explore eight **Cosmos** scenes, eight **Account & Mail** examples, six new **App Shells**, five **Navigation** controls and five **Sections**. Each includes responsive preview, standalone React TSX and bilingual prompts. The CLI embeds the canvas helper in each applicable export. Give immersive previews a parent with a defined height, for example 400px.
+Search for **Stellar** for the RC9 collection. Explore eight **Cosmos** scenes, eight **Account & Mail** examples, six new **App Shells**, five **Navigation** controls and five **Sections**. Each includes responsive preview, standalone React TSX and bilingual prompts. The CLI embeds the canvas helper in each applicable export. Give immersive previews a parent with a defined height, for example 400px.
 
 - **Event Horizon**, **Ring World**, **Spiral Atlas**, **Polar Veil**, **Helio Flare**, **Prism Shift**, **Focal Point** and **Flux Garden** are artistic simulations. Use the scene button, move the pointer or try Cinema view. Motion pauses when hidden and respects reduced motion.
 - Try **Night Login**, **Seed Signup**, **Cipher OTP**, **Vault Reset**, **Postmark Link**, **Team Invite**, **Air Mail** and **Dispatch Inbox** with fictional data. These front-end demos have no authentication or delivery service. The OTP is a visible local example. No password, code or email is sent or persisted by the components.
@@ -14,7 +22,7 @@ Choose **Stellar · 32** for the newest collection. Explore eight **Cosmos** sce
 
 The web gallery loads previews as they approach the viewport and fetches copyable code on opening a detail. The standalone HTML embeds the entire collection. On the web, use **Copy link** to share a preview such as `?piece=morph-rail`. Links use CLI slugs and leave local settings and other URL parameters out. Sharing requires access to the same hosted site.
 
-Combine the platform and technology menus with the **Glass** category. **Rust ready** means a Dioxus source file is included. **WebGL** includes effects with a fallback. **CSS effects** means the interaction needs no JavaScript event handlers. These are still React components with Lucide icons.
+Combine the platform and technology menus with the **Glass** theme. **Rust ready** means a Dioxus source file is included. **WebGL** includes effects with a fallback. **CSS effects** means the interaction needs no JavaScript event handlers. These are still React components with Lucide icons.
 
 **Include React reference** adds the current Playground TSX to a full AI prompt for any target. It defaults to off and leaves Short spec JSON unchanged. Sliding Tabs is a single time-range choice, with native radio inputs and arrow-key navigation in React and Dioxus.
 
@@ -22,7 +30,7 @@ Run `npm run check:catalog` to validate shipping metadata. The web, offline and 
 
 ## RC7 · Reworked
 
-Choose **Reworked · 8** or **Thiết kế lại · 8**. The same eight React exports and CLI names now render new designs. RC7 brought the collection to 100 examples.
+Search for **Reworked** or **Thiết kế lại**. The same eight React exports and CLI names now render new designs. RC7 brought the collection to 100 examples.
 
 - **Light Console** places five lamps on a floor plan. Drag a number or use its arrow keys, then edit brightness and white point. The saved look includes positions in the running demo. The existing callbacks report the levels and color temperature.
 - **Frost Trace** uses a 24-hour sample histogram to transform a six-armed crystal into a sun. **Morph Rail** pairs a collapsible navigation line with a route diagram.
@@ -34,7 +42,7 @@ These replace the previous layouts. If you used custom styles targeting internal
 
 ## RC6
 
-Use **RC6 · 32** to browse the additions. Combine the collection with a device or text search. **Glass** now includes 41 examples. The RC6 collection included 12 app shells.
+Search for **RC6** to browse the additions. Combine the collection with a device or text search. **Glass** now includes 41 examples. The RC6 collection included 12 app shells.
 
 - **Ripple Type** simulates damped waves on a pixel grid. Drag a finger across the lettering, press Enter or change the print. The stand-alone export needs a CORS-enabled image. **Star Thread** connects seven stars by pointer or keyboard. **Mosaic Field**, **Neon Trace**, **Archive Lens** and **Iris Compare** explore tile transitions, lit type, magnification and film color.
 - **Pearl Bar**, **Marble Switch**, **Beacon Rail** and **Stay Header** use optical bevels. **Lustre Wallet** displays fictional passes. **Polar Menu**, **Focus Rail**, **Index Header**, **Atlas Footer** and **Stamp Footer** include keyboard-friendly navigation and forms. The local examples send no form data.
@@ -100,7 +108,7 @@ node cli.mjs add sliding-tabs --rust --dir src
 To use the packaged CLI in another project, install the local release archive. The package contains the source templates and has no runtime npm dependencies.
 
 ```sh
-npm install -D ./fragma-ui-1.0.0-rc.9.tgz
+npm install -D ./fragma-ui-1.0.0-rc.10.tgz
 npx --no-install fragma-ui list
 npx --no-install fragma-ui add spring-menu
 ```

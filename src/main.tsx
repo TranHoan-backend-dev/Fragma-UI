@@ -12,11 +12,27 @@ import {
   Expand,
   ArrowLeft,
   MonitorSmartphone,
-  Droplets,
-  Sparkles,
+  PanelTop,
+  PanelsTopLeft,
+  PanelBottom,
+  Menu,
+  SlidersHorizontal,
+  Image as Landscape,
+  RotateCcw,
 } from "lucide-react"
 import "@fontsource-variable/inter"
-import { categories, pieces, loadPiece, type LoadedPiece, type Piece } from "./catalog"
+import {
+  parts,
+  themes,
+  kinds,
+  type Part,
+  type Theme,
+  type Kind,
+  pieces,
+  loadPiece,
+  type LoadedPiece,
+  type Piece,
+} from "./catalog"
 import Detail from "./Detail"
 import { Stage } from "./Stage"
 import "./style.css"
@@ -41,9 +57,52 @@ function useStored<T>(key: string, initial: T) {
 }
 
 type Language = "en" | "vi"
-const stellar = pieces.filter((p) => p.edition === 9)
-const recent = pieces.filter((p) => p.edition === 6)
-
+const icons = {
+  header: PanelTop,
+  content: PanelsTopLeft,
+  footer: PanelBottom,
+  menu: Menu,
+  access: SlidersHorizontal,
+  background: Landscape,
+}
+const partIds = Object.keys(parts) as Part[]
+const themeIds = Object.keys(themes) as Theme[]
+const kindIds = Object.keys(kinds) as Kind[]
+const normalize = (s: string) =>
+  s.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "").replaceAll("đ", "d")
+const keywords = new Map(
+  pieces.map((p) => [
+    p.id,
+    normalize(
+      [
+        p.name,
+        p.id,
+        p.behavior,
+        p.vi,
+        ...p.devices,
+        parts[p.part].en,
+        parts[p.part].vi,
+        kinds[p.kind].en,
+        kinds[p.kind].vi,
+        ...p.themes.flatMap((t) => [themes[t].en, themes[t].vi]),
+        p.edition === 9
+          ? "stellar rc9"
+          : p.edition === 7
+            ? "reworked thiết kế lại rc7"
+            : p.edition === 6
+              ? "rc6"
+              : "",
+        p.part === "menu" ? "navigation điều hướng" : "",
+        p.part === "access" ? "controls điều khiển phụ kiện" : "",
+        p.themes.includes("glass") ? "liquid soft chất lỏng" : "",
+        p.part === "background" ? "motion vfx chuyển động nền" : "",
+        p.webgl ? "webgl" : "",
+        p.cssOnly ? "css only" : "",
+        p.rust ? "rust dioxus" : "",
+      ].join(" "),
+    ),
+  ]),
+)
 type Selection = { piece: Piece; tab: number }
 function currentSelection(): Selection | null {
   const slug = new URL(location.href).searchParams.get("piece")
@@ -116,7 +175,9 @@ function App() {
   const [saved, save] = useStored<string[]>("fragma.saved", [])
   const [onlySaved, filterSaved] = useState(false)
   const [device, platform] = useState("")
-  const [group, filter] = useState(-1)
+  const [part, setPart] = useState<Part | "">("")
+  const [kind, setKind] = useState<Kind | "">("")
+  const [style, setStyle] = useState<Theme | "">("")
   const [query, search] = useState("")
   const [technology, setTechnology] = useState("")
   const [detail, select] = useState(currentSelection)
@@ -174,50 +235,32 @@ function App() {
   }
   function browse(bookmarks: boolean) {
     filterSaved(bookmarks)
+    resetFilters()
+  }
+  function choosePart(id: Part | "") {
+    setPart(id)
+    setKind("")
+  }
+  function resetFilters() {
     platform("")
     setTechnology("")
-    filter(-1)
+    choosePart("")
+    setStyle("")
     search("")
   }
-  const normalize = (s: string) =>
-    s.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "").replaceAll("đ", "d")
-  const visible = pieces.filter((p) => {
-    const category = categories[p.group]
-    const keywords = [
-      p.name,
-      p.edition === 9 ? "stellar" : "",
-      p.edition === 7 ? "reworked thiết kế lại" : "",
-      p.id,
-      p.webgl ? "webgl" : "",
-      p.cssOnly ? "css only" : "",
-      p.rust ? "rust dioxus" : "",
-      category.en,
-      category.vi,
-      p.vi,
-      ...p.devices,
-      p.behavior,
-      p.glass ? "liquid soft glass kính chất lỏng" : "",
-    ].join(" ")
-    return (
+  const words = normalize(query.trim()).split(/\s+/)
+  const active = !!(part || style || device || technology || query)
+  const visible = pieces.filter(
+    (p) =>
       (!technology ||
         (technology === "rust" ? p.rust : technology === "webgl" ? p.webgl : p.cssOnly)) &&
       (!device || p.devices.includes(device)) &&
       (!onlySaved || saved.includes(p.id)) &&
-      (group === -1 ||
-        (group === -5
-          ? p.edition === 9
-          : group === -4
-            ? p.edition === 7
-            : group === -2
-              ? p.glass
-              : group === -3
-                ? p.edition === 6
-                : group === p.group)) &&
-      normalize(query.trim())
-        .split(/\s+/)
-        .every((word) => normalize(keywords).includes(word))
-    )
-  })
+      (!part || part === p.part) &&
+      (!kind || kind === p.kind) &&
+      (!style || p.themes.includes(style)) &&
+      words.every((word) => keywords.get(p.id)!.includes(word)),
+  )
   const savedLabel = vi ? "Đã lưu" : "Saved"
   return (
     <div className={"app" + (light ? " light" : "")}>
@@ -328,38 +371,79 @@ function App() {
             </label>
           </div>
         </div>
-        <div className="filters">
-          {[-1, -5, 10, 11, 7, 0, 12, -2, 6, 8, 9, 1, 2, 3, 4, 5, -4, -3].map((i) => {
-            const { icon: Icon, ...labels } =
-              i === -5
-                ? {
-                    en: "Stellar · " + stellar.length,
-                    vi: "Stellar · " + stellar.length,
-                    icon: Sparkles,
-                  }
-                : i === -4
-                  ? { en: "Reworked · 8", vi: "Thiết kế lại · 8", icon: Sparkles }
-                  : i === -3
-                    ? { en: "RC6 · " + recent.length, vi: "RC6 · " + recent.length, icon: Sparkles }
-                    : i === -2
-                      ? { en: "Glass", vi: "Kính", icon: Droplets }
-                      : (categories[i] ?? {
-                          en: "All",
-                          vi: "Tất cả",
-                          icon: LayoutGrid,
-                        })
-            return (
-              <button key={i} aria-pressed={group === i} onClick={() => filter(i)}>
-                <Icon />
-                {labels[lang]}
+        <div className="browsePanel">
+          <div className="filterRow">
+            <b id="partLabel">{vi ? "Phần giao diện" : "UI part"}</b>
+            <div className="filters partFilters" role="group" aria-labelledby="partLabel">
+              <button aria-pressed={!part} onClick={() => choosePart("")}>
+                <LayoutGrid />
+                {vi ? "Tất cả" : "All"}
               </button>
-            )
-          })}
+              {partIds.map((id) => {
+                const Icon = icons[id]
+                return (
+                  <button
+                    key={id}
+                    aria-pressed={part === id}
+                    onClick={() => choosePart(id === part ? "" : id)}
+                  >
+                    <Icon />
+                    {parts[id][lang]}
+                  </button>
+                )
+              })}
+            </div>
+          </div>
+          <div className="filterRow">
+            <b id="themeLabel">{vi ? "Chủ đề" : "Theme"}</b>
+            <div className="filters themeFilters" role="group" aria-labelledby="themeLabel">
+              <button aria-pressed={!style} onClick={() => setStyle("")}>
+                {vi ? "Tất cả" : "All"}
+              </button>
+              {themeIds.map((id) => (
+                <button
+                  key={id}
+                  aria-pressed={style === id}
+                  onClick={() => setStyle(id === style ? "" : id)}
+                >
+                  <i aria-hidden="true" data-tone={id} />
+                  {themes[id][lang]}
+                </button>
+              ))}
+            </div>
+          </div>
+          {active && (
+            <div className="filterSummary">
+              {part && (
+                <select
+                  aria-label={vi ? "Loại thành phần" : "Component type"}
+                  value={kind}
+                  onChange={(e) => setKind(e.target.value as Kind | "")}
+                >
+                  <option value="">{vi ? "Tất cả loại" : "All types"}</option>
+                  {kindIds
+                    .filter((k) => kinds[k].part === part)
+                    .map((k) => (
+                      <option value={k} key={k}>
+                        {kinds[k][lang]}
+                      </option>
+                    ))}
+                </select>
+              )}
+              <span role="status">
+                {visible.length} {vi ? "mẫu" : visible.length === 1 ? "result" : "results"}
+              </span>
+              <button onClick={resetFilters}>
+                <RotateCcw />
+                {vi ? "Xóa lọc" : "Reset filters"}
+              </button>
+            </div>
+          )}
         </div>
         <div className="grid">
           {visible.map((piece) => {
             const marked = saved.includes(piece.id)
-            const shell = piece.edition !== undefined || piece.group === 7
+            const shell = piece.edition !== undefined || piece.background === "immersive"
             const enlarge = (
               <button
                 className={piece.edition !== undefined ? "icon previewAction" : "float expand"}
@@ -387,10 +471,16 @@ function App() {
                   {piece.edition === undefined && enlarge}
                 </div>
                 <div className="meta">
-                  <button className="title" onClick={() => open({ piece, tab: 0 })}>
-                    {piece.name}
-                  </button>
-                  <span>{categories[piece.group][lang]}</span>
+                  <div className="cardName">
+                    <button className="title" onClick={() => open({ piece, tab: 0 })}>
+                      {piece.name}
+                    </button>
+                    <small>
+                      {parts[piece.part][lang]}
+                      <i aria-hidden="true" data-tone={style || piece.themes[0]} />
+                      {themes[style || piece.themes[0]][lang]}
+                    </small>
+                  </div>
                   {piece.edition !== undefined && enlarge}
                   {shell && bookmark}
                   <button
@@ -416,9 +506,18 @@ function App() {
                   ? "Không tìm thấy mẫu phù hợp"
                   : "No matching components"}
             </h2>
-            <button className="cta" onClick={() => browse(false)}>
+            <button
+              className="cta"
+              onClick={() => (onlySaved && saved.length ? resetFilters() : browse(false))}
+            >
               <ArrowLeft />
-              {vi ? "Xem tất cả" : "Browse all"}
+              {onlySaved && saved.length
+                ? vi
+                  ? "Xem mẫu đã lưu"
+                  : "View saved"
+                : vi
+                  ? "Xem tất cả"
+                  : "Browse all"}
             </button>
           </section>
         )}

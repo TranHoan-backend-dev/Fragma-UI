@@ -1,0 +1,169 @@
+{
+  "parts": {
+    "header": {
+      "en": "Header",
+      "vi": "Đầu trang"
+    },
+    "content": {
+      "en": "Content",
+      "vi": "Nội dung"
+    },
+    "footer": {
+      "en": "Footer",
+      "vi": "Chân trang"
+    },
+    "menu": {
+      "en": "Menu Bar",
+      "vi": "Thanh menu"
+    },
+    "access": {
+      "en": "Access",
+      "vi": "Tiện ích"
+    },
+    "background": {
+      "en": "Background",
+      "vi": "Hình nền"
+    }
+  },
+  "themes": {
+    "glass": {
+      "en": "Glass",
+      "vi": "Kính"
+    },
+    "cosmos": {
+      "en": "Cosmos",
+      "vi": "Vũ trụ"
+    },
+    "light": {
+      "en": "Light",
+      "vi": "Ánh sáng"
+    },
+    "minimal": {
+      "en": "Minimal",
+      "vi": "Tối giản"
+    },
+    "editorial": {
+      "en": "Editorial",
+      "vi": "Tạp chí"
+    },
+    "retro": {
+      "en": "Retro",
+      "vi": "Hoài cổ"
+    },
+    "playful": {
+      "en": "Playful",
+      "vi": "Vui nhộn"
+    },
+    "nature": {
+      "en": "Nature",
+      "vi": "Thiên nhiên"
+    }
+  },
+  "kinds": {
+    "site-header": {
+      "part": "header",
+      "en": "Site header",
+      "vi": "Đầu trang web"
+    },
+    "app-bar": {
+      "part": "header",
+      "en": "App bar",
+      "vi": "Thanh ứng dụng"
+    },
+    "app-shell": {
+      "part": "content",
+      "en": "App shells",
+      "vi": "Khung ứng dụng"
+    },
+    "account": {
+      "part": "content",
+      "en": "Account & mail",
+      "vi": "Tài khoản & email"
+    },
+    "section": {
+      "part": "content",
+      "en": "Page sections",
+      "vi": "Khối nội dung"
+    },
+    "gallery": {
+      "part": "content",
+      "en": "Gallery",
+      "vi": "Thư viện ảnh"
+    },
+    "card": {
+      "part": "content",
+      "en": "Cards",
+      "vi": "Thẻ"
+    },
+    "media": {
+      "part": "content",
+      "en": "Media & time",
+      "vi": "Đa phương tiện & giờ"
+    },
+    "interactive": {
+      "part": "content",
+      "en": "Interactive exhibits",
+      "vi": "Trải nghiệm tương tác"
+    },
+    "site-footer": {
+      "part": "footer",
+      "en": "Site footer",
+      "vi": "Chân trang web"
+    },
+    "chat-footer": {
+      "part": "footer",
+      "en": "Chat composer",
+      "vi": "Thanh soạn tin"
+    },
+    "sidebar": {
+      "part": "menu",
+      "en": "Sidebar",
+      "vi": "Menu bên"
+    },
+    "dock": {
+      "part": "menu",
+      "en": "Dock & bottom bar",
+      "vi": "Dock & thanh dưới"
+    },
+    "tabs": {
+      "part": "menu",
+      "en": "Tabs & paths",
+      "vi": "Tab & đường dẫn"
+    },
+    "action-menu": {
+      "part": "menu",
+      "en": "Action menus",
+      "vi": "Menu thao tác"
+    },
+    "button": {
+      "part": "access",
+      "en": "Buttons",
+      "vi": "Nút bấm"
+    },
+    "switch": {
+      "part": "access",
+      "en": "Switches & selectors",
+      "vi": "Công tắc & lựa chọn"
+    },
+    "controls": {
+      "part": "access",
+      "en": "Controls",
+      "vi": "Bộ điều khiển"
+    },
+    "overlay": {
+      "part": "access",
+      "en": "Sheets & pickers",
+      "vi": "Bảng nổi & bộ chọn"
+    },
+    "scene": {
+      "part": "background",
+      "en": "Animated scenes",
+      "vi": "Cảnh chuyển động"
+    },
+    "texture": {
+      "part": "background",
+      "en": "Textures",
+      "vi": "Chất liệu"
+    }
+  }
+}

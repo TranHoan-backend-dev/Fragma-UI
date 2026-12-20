@@ -8,34 +8,19 @@ test("gallery, filtering, preferences and saved items", async ({ page }) => {
   await page.evaluate(() => document.fonts.ready)
   await page.waitForTimeout(900)
   await page.screenshot({ path: "test-results/desktop.jpg" })
-  for (const filter of (await page.locator(".filters button").all()).slice(1)) {
-    await filter.click()
-    const name = await filter.innerText()
-    await expect(cards).toHaveCount(
-      (
-        {
-          "Reworked · 8": 8,
-          "RC6 · 32": 32,
-          "Stellar · 32": 32,
-          Cosmos: 8,
-          "Account & Mail": 8,
-          Sections: 5,
-          Glass: 41,
-          "App Shells": 18,
-          "Motion & VFX": 14,
-          Controls: 10,
-          Interactive: 14,
-          Navigation: 13,
-          Headers: 7,
-          Sidebars: 8,
-          Footers: 7,
-          Cards: 12,
-          Buttons: 8,
-        } as Record<string, number>
-      )[name],
-    )
+  const parts = page.getByRole("group", { name: "UI part", exact: true })
+  for (const [name, count] of Object.entries({
+    Header: 10,
+    Content: 54,
+    Footer: 8,
+    "Menu Bar": 23,
+    Access: 23,
+    Background: 14,
+  })) {
+    await parts.getByRole("button", { name, exact: true }).click()
+    await expect(cards).toHaveCount(count)
   }
-  await page.locator(".filters button").first().click()
+  await parts.getByRole("button", { name: "All" }).click()
   await page.keyboard.press("/")
   await page.keyboard.type("orbit")
   await expect(cards).toHaveCount(1)

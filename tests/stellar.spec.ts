@@ -1,14 +1,15 @@
 import { test, expect, type Page } from "@playwright/test"
 import { visitPreviews } from "./visit"
 import { readFileSync } from "node:fs"
-const registry: { group: number; id: string }[] = JSON.parse(
+const registry: { part: string; edition?: number; id: string }[] = JSON.parse(
   readFileSync("src/registry.json", "utf8"),
 )
 const sample = (page: Page, id: string) => page.locator('[data-piece="' + id + '"] .demo')
 
 test("account flows validate demo inputs, reset and never transmit form data", async ({ page }) => {
   await page.goto("/")
-  await page.getByRole("button", { name: "Account & Mail", exact: true }).click()
+  await page.locator(".partFilters").getByText("Content", { exact: true }).click()
+  await page.getByLabel("Component type").selectOption("account")
   await visitPreviews(page)
   const requests: string[] = []
   page.on("request", (r) => {
@@ -66,8 +67,9 @@ test("cosmos exports are standalone and still frames respond in reduced motion",
   test.setTimeout(60000)
   await page.emulateMedia({ reducedMotion: "reduce" })
   await page.goto("/")
-  await page.getByRole("button", { name: "Cosmos", exact: true }).click()
-  for (const piece of registry.filter((p) => p.group === 10)) {
+  await page.locator(".partFilters").getByText("Background", { exact: true }).click()
+  await page.locator(".search input").fill("stellar")
+  for (const piece of registry.filter((p) => p.edition === 9 && p.part === "background")) {
     await page.locator('[data-piece="' + piece.id + '"] .title').click()
     const d = page.locator("dialog")
     const canvas = d.locator("canvas")
@@ -97,7 +99,8 @@ test("cosmos exports are standalone and still frames respond in reduced motion",
 
 test("new shells preserve state across view changes", async ({ page }) => {
   await page.goto("/")
-  await page.getByRole("button", { name: "App Shells", exact: true }).click()
+  await page.locator(".partFilters").getByText("Content", { exact: true }).click()
+  await page.getByLabel("Component type").selectOption("app-shell")
   await visitPreviews(page)
   const studio = sample(page, "StudioShell")
   await studio.getByLabel("Ink 2").click()
@@ -125,7 +128,7 @@ test("new shells preserve state across view changes", async ({ page }) => {
 })
 test("navigation controls and page sections expose usable actions", async ({ page }) => {
   await page.goto("/")
-  await page.getByRole("button", { name: "Stellar · 32" }).click()
+  await page.locator(".search input").fill("stellar")
   await visitPreviews(page)
   const fan = sample(page, "PetalNav")
   await fan.getByLabel("Music").click()
