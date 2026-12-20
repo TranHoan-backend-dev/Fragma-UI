@@ -355,9 +355,9 @@ function App() {
     <div className={"app" + (light ? " light" : "")}>
       <header className="bar">
         <div className="wrap">
-          <button className="brand" onClick={() => browse(false)}>
+          <button className="brand" aria-label="Fragma UI" onClick={() => browse(false)}>
             <img src="/mark.svg" alt="" />
-            Fragma<span>UI</span>
+            Fragma <span>UI</span>
           </button>
           <nav>
             <button aria-pressed={!onlySaved} onClick={() => browse(false)}>
@@ -405,8 +405,8 @@ function App() {
                 <>
                   <strong>{pieces.length}</strong>{" "}
                   {vi
-                    ? "mẫu tương tác, có sẵn mã nguồn và prompt AI."
-                    : "interactive UI components with code and AI prompts."}
+                    ? "mẫu React tương tác, có sẵn mã nguồn và prompt AI."
+                    : "interactive React components with code and AI prompts."}
                 </>
               )}
             </p>
@@ -693,6 +693,19 @@ function App() {
                   : "Browse all"}
             </button>
           </section>
+        )}
+        {!onlySaved && !active && (
+          <footer className="libraryAbout">
+            <div>
+              <strong>Fragma UI</strong>
+              <p>
+                {vi
+                  ? "Dùng Fragma để thử giao diện trên nhiều kích thước màn hình, rồi sao chép mã React hoặc prompt AI vào dự án của bạn."
+                  : "Use Fragma to test layouts at different screen sizes, then copy React code or an AI prompt into your project."}
+              </p>
+            </div>
+            <a href="https://fragmaui.io.vn/">fragmaui.io.vn</a>
+          </footer>
         )}
       </main>
       {detail && (
