@@ -333,7 +333,9 @@ export default function Detail({
             <div
               className="devices"
               data-caption={
-                cinema && piece.edition === 9 && piece.part !== "background"
+                cinema &&
+                (piece.edition === 9 || piece.edition === 11) &&
+                piece.part !== "background"
                   ? piece.name
                   : undefined
               }

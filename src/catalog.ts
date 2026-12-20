@@ -48,6 +48,10 @@ export async function loadPiece(piece: Piece) {
     const { default: sky } = await import("./fx/Observatory.tsx?raw")
     source = source.replace(/^import .* from ["']\.\.\/fx\/Observatory["']$/m, () => sky)
   }
+  if (raw.includes("../fx/DemoCode")) {
+    const { default: helper } = await import("./fx/DemoCode.tsx?raw")
+    source = source.replace(/^import .* from ["']\.\.\/fx\/DemoCode["']$/m, () => helper)
+  }
   if (raw.includes("../fx/Optic")) {
     const { default: optic } = await import("./fx/Optic.tsx?raw")
     source = source.replace(/import \{ Optic \} from ["']\.\.\/fx\/Optic["']/, () => optic)

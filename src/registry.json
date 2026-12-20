@@ -1,5 +1,165 @@
 [
   {
+    "id": "FusionOtp",
+    "name": "Fusion OTP",
+    "part": "content",
+    "kind": "account",
+    "themes": [
+      "glass",
+      "light"
+    ],
+    "edition": 11,
+    "background": "immersive",
+    "behavior": "Type or paste the demo OTP. Each digit rises through glass. Six correct keys fuse into a single luminous seal. Resend swaps the local code.",
+    "vi": "Nhập hoặc dán OTP mẫu. Chữ số nổi lên qua kính, sáu ô đúng hợp thành một dấu sáng. Gửi lại để đổi mã tại chỗ.",
+    "size": "600 × 400",
+    "devices": [
+      "Mobile",
+      "Web",
+      "Desktop"
+    ]
+  },
+  {
+    "id": "AirfoldMail",
+    "name": "Airfold Mail",
+    "part": "content",
+    "kind": "account",
+    "themes": [
+      "playful",
+      "minimal"
+    ],
+    "edition": 11,
+    "background": "immersive",
+    "behavior": "Edit a sample postcard. Send it as a folding paper plane or undo the launch. Local preview only.",
+    "vi": "Viết bưu thiếp, gấp thành máy bay giấy rồi phóng đi. Có thể hoàn tác. Chỉ mô phỏng cục bộ.",
+    "size": "600 × 400",
+    "devices": [
+      "Mobile",
+      "Web",
+      "Desktop"
+    ]
+  },
+  {
+    "id": "RunwayOtp",
+    "name": "Runway OTP",
+    "part": "content",
+    "kind": "account",
+    "themes": [
+      "retro",
+      "minimal"
+    ],
+    "edition": 11,
+    "background": "immersive",
+    "behavior": "Enter the displayed OTP on a split-flap board. The digits turn into a boarding clearance and a plane takes off. Simulated only.",
+    "vi": "Gõ OTP trên bảng lật sân bay. Mã đúng lật thành chữ xác nhận và máy bay cất cánh. Chỉ mô phỏng.",
+    "size": "600 × 400",
+    "devices": [
+      "Mobile",
+      "Web",
+      "Desktop"
+    ]
+  },
+  {
+    "id": "PorticoLogin",
+    "name": "Portico Login",
+    "part": "content",
+    "kind": "account",
+    "themes": [
+      "editorial",
+      "retro"
+    ],
+    "edition": 11,
+    "background": "immersive",
+    "behavior": "Choose a guest profile and open a pair of Art Deco doors into a sunrise. Simulated login only.",
+    "vi": "Chọn hồ sơ khách, mở hai cánh cửa Art Deco đón bình minh. Đăng nhập mô phỏng.",
+    "size": "600 × 400",
+    "devices": [
+      "Mobile",
+      "Web",
+      "Desktop"
+    ]
+  },
+  {
+    "id": "AsterOtp",
+    "name": "Aster OTP",
+    "part": "content",
+    "kind": "account",
+    "themes": [
+      "cosmos",
+      "light"
+    ],
+    "edition": 11,
+    "background": "immersive",
+    "behavior": "Light up six stars by typing a sample OTP. Their paths close into a constellation when it matches.",
+    "vi": "Nhập OTP mẫu để thắp sáu ngôi sao. Khi đúng, các vệt sáng khép thành một chòm sao.",
+    "size": "600 × 400",
+    "devices": [
+      "Mobile",
+      "Web",
+      "Desktop"
+    ]
+  },
+  {
+    "id": "PulseLogin",
+    "name": "Pulse Login",
+    "part": "content",
+    "kind": "account",
+    "themes": [
+      "light",
+      "minimal"
+    ],
+    "edition": 11,
+    "background": "immersive",
+    "behavior": "Hold to trace a simulated fingerprint. Release to cancel or play a hands-free scan. No sensors or personal data.",
+    "vi": "Giữ để quét vân tay mô phỏng. Thả tay để hủy hoặc chạy tự động. Không sử dụng cảm biến hay dữ liệu cá nhân.",
+    "size": "600 × 400",
+    "devices": [
+      "Mobile",
+      "Web",
+      "Desktop"
+    ]
+  },
+  {
+    "id": "BloomOtp",
+    "name": "Bloom OTP",
+    "part": "content",
+    "kind": "account",
+    "themes": [
+      "nature",
+      "playful"
+    ],
+    "edition": 11,
+    "background": "immersive",
+    "behavior": "Plant a number in each seed. The six filled keys unfold into a flower when the demo OTP matches.",
+    "vi": "Gieo số vào từng hạt. Khi đúng OTP mẫu, sáu ô chuyển thành sáu cánh hoa.",
+    "size": "600 × 400",
+    "devices": [
+      "Mobile",
+      "Web",
+      "Desktop"
+    ]
+  },
+  {
+    "id": "TubeMail",
+    "name": "Tube Mail",
+    "part": "content",
+    "kind": "account",
+    "themes": [
+      "retro",
+      "light"
+    ],
+    "edition": 11,
+    "background": "immersive",
+    "behavior": "Route a mock sign-in link through a pneumatic tube. Recall the capsule or open the delivered demo link.",
+    "vi": "Gửi liên kết đăng nhập mô phỏng qua ống khí nén. Thu hồi viên thư hoặc mở liên kết khi đến nơi.",
+    "size": "600 × 400",
+    "devices": [
+      "Mobile",
+      "Web",
+      "Desktop"
+    ]
+  },
+  {
     "id": "EventHorizon",
     "name": "Event Horizon",
     "part": "background",
@@ -87,8 +247,8 @@
     ],
     "edition": 9,
     "background": "immersive",
-    "behavior": "Enter or paste the displayed six-digit demo OTP. Verify, retry, or generate the next local code. No messages are sent.",
-    "vi": "Nhập hoặc dán sáu số OTP mẫu, xác nhận hoặc yêu cầu mã mới. Không gửi tin nhắn thật.",
+    "behavior": "Enter or paste the six-digit demo OTP, then verify. A scan joins the keys. Retry or resend locally.",
+    "vi": "Nhập hoặc dán sáu số OTP mẫu rồi xác nhận. Vệt quét nối các ô. Có thể thử lại và đổi mã tại chỗ.",
     "size": "600 × 400",
     "devices": [
       "Mobile",

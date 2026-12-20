@@ -85,6 +85,7 @@ const keywords = new Map(
         kinds[p.kind].en,
         kinds[p.kind].vi,
         ...p.themes.flatMap((t) => [themes[t].en, themes[t].vi]),
+        p.edition === 11 || p.id === "CipherOtp" ? "keylight rc11" : "",
         p.edition === 9
           ? "stellar rc9"
           : p.edition === 7

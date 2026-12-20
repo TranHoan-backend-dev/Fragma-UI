@@ -54,6 +54,10 @@ async function main() {
     const sky = await read("./src/fx/Observatory.tsx")
     code = code.replace(/^import .* from ["']\.\.\/fx\/Observatory["']$/m, () => sky)
   }
+  if (code.includes("../fx/DemoCode")) {
+    const helper = await read("./src/fx/DemoCode.tsx")
+    code = code.replace(/^import .* from ["']\.\.\/fx\/DemoCode["']$/m, () => helper)
+  }
   if (code.includes("../fx/Surface")) {
     const surface = await read("./src/fx/Surface.tsx")
     code = code.replace(/import \{ Surface \} from ["']\.\.\/fx\/Surface["']/, () => surface)

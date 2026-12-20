@@ -35,7 +35,7 @@ test("part, type, theme and language remain independent", async ({ page }) => {
   await themes.getByText("Vũ trụ").click()
   await expect(cards).toHaveCount(0)
   await page.getByRole("button", { name: "Xóa lọc" }).click()
-  await expect(cards).toHaveCount(132)
+  await expect(cards).toHaveCount(140)
   await page.locator(".search input").fill("anh sang vu tru")
   await expect(page.locator('[data-piece="EventHorizon"]')).toHaveCount(1)
   await page.locator('[data-piece="EventHorizon"] .title').click()

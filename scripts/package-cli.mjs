@@ -12,6 +12,7 @@ const files = [
   "src/taxonomy.json",
   "src/fx/Surface.tsx",
   "src/fx/Observatory.tsx",
+  "src/fx/DemoCode.tsx",
   "src/fx/Optic.tsx",
   ...registry.flatMap((p) => (p.rust ? ["rust/src/" + p.rust] : [])),
   ...registry.map((p) => "src/pieces/" + p.id + ".tsx"),

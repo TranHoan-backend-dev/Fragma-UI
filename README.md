@@ -1,6 +1,12 @@
 # Fragma UI
 
-132 interactive interface examples for React and TypeScript. Browse by platform, try a component, then take its source, design tokens or an integration prompt into your project. The gallery supports English and Vietnamese.
+140 interactive interface examples for React and TypeScript. Browse by platform, try a component, then take its source, design tokens or an integration prompt into your project. The gallery supports English and Vietnamese.
+
+## RC11 · Keylight
+
+Search for `keylight` to try nine studies in **Content → Account & Mail**. Fusion, Runway, Aster and Bloom animate six digits into a seal, a departure board, a constellation and a flower. Cipher keeps manual verification. Use **Play demo**, type the sample shown, or paste six digits in one go. Resend switches between two sample codes. Tap a digit to replace it.
+
+Portico and Pulse explore profile selection and hold-to-confirm. Airfold and Tube Mail let you undo a delivery mid-flight. Everything runs locally with public example data. These previews don't authenticate, read biometrics or send mail. Use fictional data only.
 
 ## RC10 · Browse by UI part and theme
 
@@ -108,7 +114,7 @@ node cli.mjs add sliding-tabs --rust --dir src
 To use the packaged CLI in another project, install the local release archive. The package contains the source templates and has no runtime npm dependencies.
 
 ```sh
-npm install -D ./fragma-ui-1.0.0-rc.10.tgz
+npm install -D ./fragma-ui-1.0.0-rc.11.tgz
 npx --no-install fragma-ui list
 npx --no-install fragma-ui add spring-menu
 ```
