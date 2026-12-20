@@ -1,6 +1,14 @@
 # Fragma UI
 
-100 interactive interface examples for React and TypeScript. Browse by platform, try a component, then take its source, design tokens or an integration prompt into your project. The gallery supports English and Vietnamese.
+132 interactive interface examples for React and TypeScript. Browse by platform, try a component, then take its source, design tokens or an integration prompt into your project. The gallery supports English and Vietnamese.
+
+## RC9 · Stellar
+
+Choose **Stellar · 32** for the newest collection. Explore eight **Cosmos** scenes, eight **Account & Mail** examples, six new **App Shells**, five **Navigation** controls and five **Sections**. Each includes responsive preview, standalone React TSX and bilingual prompts. The CLI embeds the canvas helper in each applicable export. Give immersive previews a parent with a defined height, for example 400px.
+
+- **Event Horizon**, **Ring World**, **Spiral Atlas**, **Polar Veil**, **Helio Flare**, **Prism Shift**, **Focal Point** and **Flux Garden** are artistic simulations. Use the scene button, move the pointer or try Cinema view. Motion pauses when hidden and respects reduced motion.
+- Try **Night Login**, **Seed Signup**, **Cipher OTP**, **Vault Reset**, **Postmark Link**, **Team Invite**, **Air Mail** and **Dispatch Inbox** with fictional data. These front-end demos have no authentication or delivery service. The OTP is a visible local example. No password, code or email is sent or persisted by the components.
+- Combine the layout patterns in **Studio Shell**, **Metro Shell**, **Column Desk**, **Code Cabin**, **Page Turn** and **Daybook Shell** with a navigation component or section. All editor and workspace data lives in memory.
 
 ## RC8 · Browse and share
 
@@ -14,7 +22,7 @@ Run `npm run check:catalog` to validate shipping metadata. The web, offline and 
 
 ## RC7 · Reworked
 
-Choose **Reworked · 8** or **Thiết kế lại · 8**. The same eight React exports and CLI names now render new designs. All eight are listed first. Total catalog size remains 100.
+Choose **Reworked · 8** or **Thiết kế lại · 8**. The same eight React exports and CLI names now render new designs. RC7 brought the collection to 100 examples.
 
 - **Light Console** places five lamps on a floor plan. Drag a number or use its arrow keys, then edit brightness and white point. The saved look includes positions in the running demo. The existing callbacks report the levels and color temperature.
 - **Frost Trace** uses a 24-hour sample histogram to transform a six-armed crystal into a sun. **Morph Rail** pairs a collapsible navigation line with a route diagram.
@@ -26,7 +34,7 @@ These replace the previous layouts. If you used custom styles targeting internal
 
 ## RC6
 
-Use **New · 32** (Vietnamese **Mới · 32**) to browse the additions. Combine the collection with a device or text search. **Glass** now includes 41 examples. The **App Shells** category includes 12.
+Use **RC6 · 32** to browse the additions. Combine the collection with a device or text search. **Glass** now includes 41 examples. The RC6 collection included 12 app shells.
 
 - **Ripple Type** simulates damped waves on a pixel grid. Drag a finger across the lettering, press Enter or change the print. The stand-alone export needs a CORS-enabled image. **Star Thread** connects seven stars by pointer or keyboard. **Mosaic Field**, **Neon Trace**, **Archive Lens** and **Iris Compare** explore tile transitions, lit type, magnification and film color.
 - **Pearl Bar**, **Marble Switch**, **Beacon Rail** and **Stay Header** use optical bevels. **Lustre Wallet** displays fictional passes. **Polar Menu**, **Focus Rail**, **Index Header**, **Atlas Footer** and **Stamp Footer** include keyboard-friendly navigation and forms. The local examples send no form data.
@@ -92,7 +100,7 @@ node cli.mjs add sliding-tabs --rust --dir src
 To use the packaged CLI in another project, install the local release archive. The package contains the source templates and has no runtime npm dependencies.
 
 ```sh
-npm install -D ./fragma-ui-1.0.0-rc.8.tgz
+npm install -D ./fragma-ui-1.0.0-rc.9.tgz
 npx --no-install fragma-ui list
 npx --no-install fragma-ui add spring-menu
 ```

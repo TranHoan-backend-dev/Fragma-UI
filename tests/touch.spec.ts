@@ -67,7 +67,7 @@ test("standalone HTML renders without network", async ({ page }) => {
   test.skip(!existsSync(file), "Run npm run offline first")
   await page.context().setOffline(true)
   await page.goto(pathToFileURL(file).href)
-  await expect(page.locator("article")).toHaveCount(100)
+  await expect(page.locator("article")).toHaveCount(132)
   expect(
     await page.locator("img").evaluateAll((imgs) => imgs.every((img) => img.naturalWidth > 0)),
   ).toBe(true)

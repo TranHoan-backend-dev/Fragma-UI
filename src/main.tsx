@@ -41,6 +41,7 @@ function useStored<T>(key: string, initial: T) {
 }
 
 type Language = "en" | "vi"
+const stellar = pieces.filter((p) => p.edition === 9)
 const recent = pieces.filter((p) => p.edition === 6)
 
 type Selection = { piece: Piece; tab: number }
@@ -184,6 +185,7 @@ function App() {
     const category = categories[p.group]
     const keywords = [
       p.name,
+      p.edition === 9 ? "stellar" : "",
       p.edition === 7 ? "reworked thiết kế lại" : "",
       p.id,
       p.webgl ? "webgl" : "",
@@ -202,13 +204,15 @@ function App() {
       (!device || p.devices.includes(device)) &&
       (!onlySaved || saved.includes(p.id)) &&
       (group === -1 ||
-        (group === -4
-          ? p.edition === 7
-          : group === -2
-            ? p.glass
-            : group === -3
-              ? p.edition === 6
-              : group === p.group)) &&
+        (group === -5
+          ? p.edition === 9
+          : group === -4
+            ? p.edition === 7
+            : group === -2
+              ? p.glass
+              : group === -3
+                ? p.edition === 6
+                : group === p.group)) &&
       normalize(query.trim())
         .split(/\s+/)
         .every((word) => normalize(keywords).includes(word))
@@ -325,19 +329,25 @@ function App() {
           </div>
         </div>
         <div className="filters">
-          {[-1, -4, -3, -2, 7, 6, 8, 9, 0, 1, 2, 3, 4, 5].map((i) => {
+          {[-1, -5, 10, 11, 7, 0, 12, -2, 6, 8, 9, 1, 2, 3, 4, 5, -4, -3].map((i) => {
             const { icon: Icon, ...labels } =
-              i === -4
-                ? { en: "Reworked · 8", vi: "Thiết kế lại · 8", icon: Sparkles }
-                : i === -3
-                  ? { en: "New · " + recent.length, vi: "Mới · " + recent.length, icon: Sparkles }
-                  : i === -2
-                    ? { en: "Glass", vi: "Kính", icon: Droplets }
-                    : (categories[i] ?? {
-                        en: "All",
-                        vi: "Tất cả",
-                        icon: LayoutGrid,
-                      })
+              i === -5
+                ? {
+                    en: "Stellar · " + stellar.length,
+                    vi: "Stellar · " + stellar.length,
+                    icon: Sparkles,
+                  }
+                : i === -4
+                  ? { en: "Reworked · 8", vi: "Thiết kế lại · 8", icon: Sparkles }
+                  : i === -3
+                    ? { en: "RC6 · " + recent.length, vi: "RC6 · " + recent.length, icon: Sparkles }
+                    : i === -2
+                      ? { en: "Glass", vi: "Kính", icon: Droplets }
+                      : (categories[i] ?? {
+                          en: "All",
+                          vi: "Tất cả",
+                          icon: LayoutGrid,
+                        })
             return (
               <button key={i} aria-pressed={group === i} onClick={() => filter(i)}>
                 <Icon />

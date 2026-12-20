@@ -324,7 +324,12 @@ export default function Detail({
         </div>
         {tab === 0 ? (
           <div className="viewer">
-            <div className="devices">
+            <div
+              className="devices"
+              data-caption={
+                cinema && piece.edition === 9 && piece.group !== 10 ? piece.name : undefined
+              }
+            >
               {(["Desktop", "Tablet", "Mobile"] as Device[]).map((key, i) => {
                 const Icon = [Monitor, Tablet, Smartphone][i]
                 return (
@@ -344,7 +349,15 @@ export default function Detail({
               {piece.background === "immersive" && (
                 <button
                   className="icon cinemaSwitch"
-                  title={vi ? "Xem tràn màn hình" : "Cinema view"}
+                  title={
+                    cinema
+                      ? vi
+                        ? "Thoát toàn màn hình"
+                        : "Exit cinema"
+                      : vi
+                        ? "Xem tràn màn hình"
+                        : "Cinema view"
+                  }
                   aria-label={cinema ? "Exit cinema" : "Cinema view"}
                   aria-pressed={cinema}
                   onClick={() => expand(!cinema)}

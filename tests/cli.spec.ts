@@ -6,7 +6,11 @@ test("CLI registry, install and overwrite protection", async ({}, info) => {
   const dir = info.outputPath("app")
   const run = (...args: string[]) =>
     spawnSync(process.execPath, ["cli.mjs", ...args], { encoding: "utf8" })
-  expect(run("list").stdout.trim().split("\n")).toHaveLength(100)
+  expect(run("list").stdout.trim().split("\n")).toHaveLength(132)
+  expect(run("add", "event-horizon", "--dir", dir).status).toBe(0)
+  const scene = readFileSync(join(dir, "EventHorizon.tsx"), "utf8")
+  expect(scene).toContain("function Observatory(")
+  expect(scene).not.toContain("../fx/")
   expect(run("add", "signal-flag", "--dir", dir).status).toBe(0)
   const flag = readFileSync(join(dir, "SignalFlag.tsx"), "utf8")
   expect(flag).toContain("function Surface(")

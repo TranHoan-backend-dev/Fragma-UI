@@ -448,3 +448,23 @@ dialog.pending {
     font-size: 17px;
   }
 }
+
+/* App controls can occupy all four corners in full-screen previews. */
+.cinema .panel .devices[data-caption] {
+  top: 0;
+  right: 0;
+  width: 100%;
+  padding: 0 8px 0 18px;
+  height: 48px;
+  background: var(--base);
+  border-bottom: 1px solid var(--line);
+}
+.cinema .devices[data-caption]::before {
+  content: attr(data-caption);
+  margin-right: auto;
+  font-weight: 600;
+}
+.cinema .viewer:has(.devices[data-caption]) .stage > .demo {
+  inset: 48px 0 0;
+  height: calc(100% - 48px);
+}

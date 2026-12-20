@@ -1,5 +1,472 @@
 [
   {
+    "id": "EventHorizon",
+    "name": "Event Horizon",
+    "group": 10,
+    "edition": 9,
+    "background": "immersive",
+    "behavior": "Tilt a hot dust disc with the pointer. Toggle the lens to compress its light around a dark core.",
+    "vi": "Di chuột để nghiêng đĩa bụi nóng. Bật thấu kính để nén ánh sáng quanh lõi tối.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ]
+  },
+  {
+    "id": "NightLogin",
+    "name": "Night Login",
+    "group": 11,
+    "edition": 9,
+    "background": "immersive",
+    "behavior": "Try the simulated sign-in with demo data. Toggle password visibility, submit and sign out. No account or network access.",
+    "vi": "Đăng nhập mô phỏng bằng dữ liệu mẫu, hiện mật khẩu rồi đăng xuất. Không kết nối máy chủ.",
+    "size": "600 × 400",
+    "devices": [
+      "Mobile",
+      "Web",
+      "Desktop"
+    ]
+  },
+  {
+    "id": "PrismShift",
+    "name": "Prism Shift",
+    "group": 10,
+    "edition": 9,
+    "background": "immersive",
+    "behavior": "Switch between dispersion and recombination. Pointer height changes the incidence angle.",
+    "vi": "Đổi giữa tán sắc và hội tụ. Di chuột theo chiều dọc để thay góc tới.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ]
+  },
+  {
+    "id": "StudioShell",
+    "name": "Studio Shell",
+    "group": 7,
+    "edition": 9,
+    "background": "immersive",
+    "behavior": "Select an artboard, change the palette or hide the drawing tools in a vector studio.",
+    "vi": "Chọn bảng vẽ, đổi bảng màu hoặc thu gọn công cụ trong xưởng đồ họa.",
+    "size": "600 × 400",
+    "devices": [
+      "Desktop",
+      "Web"
+    ]
+  },
+  {
+    "id": "CipherOtp",
+    "name": "Cipher OTP",
+    "group": 11,
+    "edition": 9,
+    "background": "immersive",
+    "behavior": "Enter or paste the displayed six-digit demo OTP. Verify, retry, or generate the next local code. No messages are sent.",
+    "vi": "Nhập hoặc dán sáu số OTP mẫu, xác nhận hoặc yêu cầu mã mới. Không gửi tin nhắn thật.",
+    "size": "600 × 400",
+    "devices": [
+      "Mobile",
+      "Web",
+      "Desktop"
+    ]
+  },
+  {
+    "id": "RingWorld",
+    "name": "Ring World",
+    "group": 10,
+    "edition": 9,
+    "background": "immersive",
+    "behavior": "Rotate the rings of a procedural gas giant and move the viewpoint with the pointer.",
+    "vi": "Đổi góc vành đai hành tinh khí và di chuyển góc nhìn bằng con trỏ.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ]
+  },
+  {
+    "id": "PolarVeil",
+    "name": "Polar Veil",
+    "group": 10,
+    "edition": 9,
+    "background": "immersive",
+    "behavior": "Switch the aurora palette and steer the curtains above a mirrored mountain lake.",
+    "vi": "Đổi sắc cực quang và điều khiển dải sáng phản chiếu trên hồ núi.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ]
+  },
+  {
+    "id": "AirMail",
+    "name": "Air Mail",
+    "group": 11,
+    "edition": 9,
+    "background": "immersive",
+    "behavior": "Compose a local email preview, add a copy recipient, simulate sending or undo. No mail is transmitted.",
+    "vi": "Soạn thư, thêm người nhận bản sao, mô phỏng gửi email và hoàn tác tại chỗ.",
+    "size": "600 × 400",
+    "devices": [
+      "Mobile",
+      "Web",
+      "Desktop"
+    ]
+  },
+  {
+    "id": "EchoHero",
+    "name": "Echo Hero",
+    "group": 12,
+    "edition": 9,
+    "background": "immersive",
+    "behavior": "Advance the record sleeve in a music festival hero and unfold the running order.",
+    "vi": "Chuyển bìa đĩa trong phần mở đầu lễ hội âm nhạc và mở lịch diễn.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ]
+  },
+  {
+    "id": "SpiralAtlas",
+    "name": "Spiral Atlas",
+    "group": 10,
+    "edition": 9,
+    "background": "immersive",
+    "behavior": "Open the spiral arms of a galaxy, then move the pointer to tilt the star field.",
+    "vi": "Mở rộng các nhánh thiên hà và di chuột để nghiêng trường sao.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ]
+  },
+  {
+    "id": "PetalNav",
+    "name": "Petal Nav",
+    "group": 0,
+    "edition": 9,
+    "background": "immersive",
+    "behavior": "Open the floating action fan. Select a tool or dismiss with Escape.",
+    "vi": "Mở quạt thao tác nổi. Chọn công cụ hoặc đóng bằng Escape.",
+    "size": "600 × 400",
+    "devices": [
+      "Mobile"
+    ]
+  },
+  {
+    "id": "SeedSignup",
+    "name": "Seed Signup",
+    "group": 11,
+    "edition": 9,
+    "background": "immersive",
+    "behavior": "Register a sample profile in two steps. Choose a workspace type, edit the name or reset. Local demo only.",
+    "vi": "Đăng ký hồ sơ mẫu qua hai bước. Chọn loại không gian làm việc, sửa tên hoặc đặt lại. Chỉ mô phỏng.",
+    "size": "600 × 400",
+    "devices": [
+      "Mobile",
+      "Web",
+      "Desktop"
+    ]
+  },
+  {
+    "id": "FocalPoint",
+    "name": "Focal Point",
+    "group": 10,
+    "edition": 9,
+    "background": "immersive",
+    "behavior": "Collapse hundreds of light rays to one focus, or let them fan out. Aim using the pointer.",
+    "vi": "Gom các tia sáng về một tiêu điểm hoặc xòe rộng. Di chuyển con trỏ để ngắm.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ]
+  },
+  {
+    "id": "MetroShell",
+    "name": "Metro Shell",
+    "group": 7,
+    "edition": 9,
+    "background": "immersive",
+    "behavior": "Pick a transit line and change direction. The route, stops and next departure update together.",
+    "vi": "Đổi tuyến và chiều di chuyển để xem đường đi, trạm và giờ khởi hành tương ứng.",
+    "size": "600 × 400",
+    "devices": [
+      "Mobile",
+      "Web"
+    ]
+  },
+  {
+    "id": "PrintCarousel",
+    "name": "Print Carousel",
+    "group": 12,
+    "edition": 9,
+    "background": "immersive",
+    "behavior": "Browse three procedural art prints and save favorites independently in the current session.",
+    "vi": "Chuyển giữa ba bản in hình học và lưu yêu thích từng bản trong phiên hiện tại.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ]
+  },
+  {
+    "id": "FluxGarden",
+    "name": "Flux Garden",
+    "group": 10,
+    "edition": 9,
+    "background": "immersive",
+    "behavior": "Change the harmonic ratio of light trails to weave a new luminous knot.",
+    "vi": "Đổi tỉ lệ dao động của vệt sáng để dệt nút ánh sáng mới.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ]
+  },
+  {
+    "id": "CodeCabin",
+    "name": "Code Cabin",
+    "group": 7,
+    "edition": 9,
+    "background": "immersive",
+    "behavior": "Switch files, edit a scratch buffer and inspect character counts in a collapsible console. Code stays local and never runs.",
+    "vi": "Đổi tệp, sửa văn bản trong bộ nhớ và xem số ký tự ở bảng điều khiển. Không chạy mã.",
+    "size": "600 × 400",
+    "devices": [
+      "Desktop"
+    ]
+  },
+  {
+    "id": "PostmarkLink",
+    "name": "Postmark Link",
+    "group": 11,
+    "edition": 9,
+    "background": "immersive",
+    "behavior": "Preview a passwordless magic link. Edit the recipient or open the local envelope. No email is sent.",
+    "vi": "Thử đăng nhập bằng liên kết email mô phỏng. Đổi người nhận và mở thư tại chỗ, không gửi mail thật.",
+    "size": "600 × 400",
+    "devices": [
+      "Mobile",
+      "Web",
+      "Desktop"
+    ]
+  },
+  {
+    "id": "HelioFlare",
+    "name": "Helio Flare",
+    "group": 10,
+    "edition": 9,
+    "background": "immersive",
+    "behavior": "Trigger a solar flare and change the curvature of the plasma loops.",
+    "vi": "Kích hoạt bùng sáng trên Mặt Trời và thay độ cong vòng plasma.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ]
+  },
+  {
+    "id": "PlanSwitch",
+    "name": "Plan Switch",
+    "group": 12,
+    "edition": 9,
+    "background": "immersive",
+    "behavior": "Compare monthly and annual example pricing, select a plan or undo. No checkout.",
+    "vi": "So sánh giá theo tháng và năm, chọn gói rồi hoàn tác. Không có thanh toán.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ]
+  },
+  {
+    "id": "BrowserShelf",
+    "name": "Browser Shelf",
+    "group": 0,
+    "edition": 9,
+    "background": "immersive",
+    "behavior": "Switch browser tabs, open a new blank tab or close the active page. The last tab stays open.",
+    "vi": "Chuyển thẻ trình duyệt, thêm thẻ trống hoặc đóng trang hiện tại. Giữ lại thẻ cuối cùng.",
+    "size": "600 × 400",
+    "devices": [
+      "Desktop",
+      "Web"
+    ]
+  },
+  {
+    "id": "DispatchInbox",
+    "name": "Dispatch Inbox",
+    "group": 11,
+    "edition": 9,
+    "background": "immersive",
+    "behavior": "Browse a split inbox, mark read or unread and switch to the unread list.",
+    "vi": "Đọc thư trong hộp thư hai cột, đánh dấu đã đọc hoặc chưa đọc và lọc theo trạng thái.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ]
+  },
+  {
+    "id": "BranchPath",
+    "name": "Branch Path",
+    "group": 0,
+    "edition": 9,
+    "background": "immersive",
+    "behavior": "Navigate the project breadcrumb trail. Expand folders and jump to another file.",
+    "vi": "Điều hướng theo đường dẫn dự án. Mở từng thư mục và chuyển tệp.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Desktop"
+    ]
+  },
+  {
+    "id": "ColumnDesk",
+    "name": "Column Desk",
+    "group": 7,
+    "edition": 9,
+    "background": "immersive",
+    "behavior": "Move cards between three board lanes, filter your own tasks or reset the board.",
+    "vi": "Chuyển thẻ giữa ba cột, lọc việc cá nhân và khôi phục bảng.",
+    "size": "600 × 400",
+    "devices": [
+      "Desktop",
+      "Web"
+    ]
+  },
+  {
+    "id": "TeamInvite",
+    "name": "Team Invite",
+    "group": 11,
+    "edition": 9,
+    "background": "immersive",
+    "behavior": "Assign an invite role, preview the invitation and revise it. All recipients are simulated.",
+    "vi": "Chọn vai trò, xem trước lời mời qua email và chỉnh lại. Không gửi lời mời thật.",
+    "size": "600 × 400",
+    "devices": [
+      "Mobile",
+      "Web",
+      "Desktop"
+    ]
+  },
+  {
+    "id": "LoopStatus",
+    "name": "Loop Status",
+    "group": 0,
+    "edition": 9,
+    "background": "immersive",
+    "behavior": "Start a one-minute timer, fold the status strip into a compact display, pause or restart.",
+    "vi": "Bắt đầu bộ đếm một phút, thu gọn thanh trạng thái, tạm dừng hoặc đặt lại.",
+    "size": "600 × 400",
+    "devices": [
+      "Mobile",
+      "Desktop"
+    ]
+  },
+  {
+    "id": "PageTurn",
+    "name": "Page Turn",
+    "group": 7,
+    "edition": 9,
+    "background": "immersive",
+    "behavior": "Navigate chapters, fold the contents away or change the reading theme.",
+    "vi": "Chuyển chương, thu gọn mục lục và đổi nền đọc sách.",
+    "size": "600 × 400",
+    "devices": [
+      "Desktop",
+      "Mobile"
+    ]
+  },
+  {
+    "id": "VaultReset",
+    "name": "Vault Reset",
+    "group": 11,
+    "edition": 9,
+    "background": "immersive",
+    "behavior": "Try matching two sample passwords. View feedback and clear the demo. Never use a real password.",
+    "vi": "Thử nhập và xác nhận mật khẩu mẫu. Xem phản hồi rồi xóa nội dung. Không dùng mật khẩu thật.",
+    "size": "600 × 400",
+    "devices": [
+      "Mobile",
+      "Web",
+      "Desktop"
+    ]
+  },
+  {
+    "id": "PulseReport",
+    "name": "Pulse Report",
+    "group": 12,
+    "edition": 9,
+    "background": "immersive",
+    "behavior": "Switch between two weeks and inspect daily sample traffic by clicking a chart bar.",
+    "vi": "Chuyển tuần, bấm cột biểu đồ để xem lượt truy cập mẫu theo ngày.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ]
+  },
+  {
+    "id": "ChapterTrack",
+    "name": "Chapter Track",
+    "group": 0,
+    "edition": 9,
+    "background": "immersive",
+    "behavior": "Scrub a four-chapter timeline with arrow keys or jump to a chapter marker.",
+    "vi": "Kéo thanh thời gian bằng phím mũi tên hoặc nhảy đến mốc chương.",
+    "size": "600 × 400",
+    "devices": [
+      "Desktop",
+      "Mobile"
+    ]
+  },
+  {
+    "id": "DaybookShell",
+    "name": "Daybook Shell",
+    "group": 7,
+    "edition": 9,
+    "background": "immersive",
+    "behavior": "Pick a day or switch weeks and complete the tasks on your local agenda.",
+    "vi": "Chọn ngày, chuyển tuần và hoàn thành công việc trong lịch cá nhân.",
+    "size": "600 × 400",
+    "devices": [
+      "Mobile",
+      "Web"
+    ]
+  },
+  {
+    "id": "PaperFaq",
+    "name": "Paper FAQ",
+    "group": 12,
+    "edition": 9,
+    "background": "immersive",
+    "behavior": "Open or close individual answers in an editorial accordion. Each question works from the keyboard.",
+    "vi": "Mở hoặc đóng từng câu trả lời trong mục hỏi đáp bằng chuột hoặc bàn phím.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ]
+  },
+  {
     "id": "LightConsole",
     "name": "Light Console",
     "group": 9,

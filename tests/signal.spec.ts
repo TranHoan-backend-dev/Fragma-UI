@@ -3,6 +3,7 @@ import { test, expect } from "@playwright/test"
 
 test.beforeEach(async ({ page }) => {
   await page.goto("/")
+  await page.getByRole("button", { name: "Reworked · 8" }).click()
 })
 
 test("per-room lights, five movable lamps, stored look and power", async ({ page }) => {
@@ -114,6 +115,7 @@ test("drag a lamp, touch a prism and change ink shapes", async ({ browser }) => 
   })
   try {
     await mobile.goto("/")
+    await mobile.getByRole("button", { name: "Reworked · 8" }).tap()
     const lamp = mobile.locator(".fg-lightconsole").getByLabel("Amber lamp")
     await lamp.scrollIntoViewIfNeeded()
     const rect = (await lamp.boundingBox())!
