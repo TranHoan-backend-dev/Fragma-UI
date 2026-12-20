@@ -1,5 +1,830 @@
 [
   {
+    "id": "CherryPop",
+    "name": "Cherry Pop",
+    "part": "access",
+    "kind": "button",
+    "features": [
+      "buttons",
+      "like"
+    ],
+    "themes": [
+      "playful"
+    ],
+    "edition": 14,
+    "background": "immersive",
+    "behavior": "Like a post to scatter confetti. Tap again to remove the reaction.",
+    "vi": "Thả tim để bung pháo giấy, bấm lại để bỏ thích.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "pink": "#ffb3b3",
+      "red": "#e5274c"
+    }
+  },
+  {
+    "id": "AlloyWave",
+    "name": "Alloy Wave",
+    "part": "background",
+    "kind": "texture",
+    "features": [
+      "metal"
+    ],
+    "themes": [
+      "minimal",
+      "light"
+    ],
+    "edition": 14,
+    "background": "immersive",
+    "behavior": "Tilt concentric machined metal rings. Swap polished silver for brushed bronze.",
+    "vi": "Nghiêng các vòng kim loại đồng tâm. Đổi sắc bạc sang đồng.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "gray": "#969ba6",
+      "black": "#181c29"
+    }
+  },
+  {
+    "id": "MarketHeader",
+    "name": "Market Header",
+    "part": "header",
+    "kind": "site-header",
+    "features": [
+      "search",
+      "cart"
+    ],
+    "themes": [
+      "nature",
+      "minimal"
+    ],
+    "edition": 14,
+    "background": "immersive",
+    "behavior": "Filter fruit by name and adjust basket quantities in a local market header.",
+    "vi": "Tìm trái cây và chỉnh số lượng trong giỏ hàng mẫu.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "green": "#cad9ae",
+      "cream": "#fffef2"
+    }
+  },
+  {
+    "id": "MagmaLock",
+    "name": "Magma Lock",
+    "part": "access",
+    "kind": "button",
+    "features": [
+      "buttons",
+      "hold"
+    ],
+    "themes": [
+      "light",
+      "retro"
+    ],
+    "edition": 14,
+    "background": "immersive",
+    "behavior": "Hold with a pointer, Enter or Space until the progress fills. Release early to cancel. Demo only.",
+    "vi": "Nhấn giữ hoặc dùng Enter hay phím cách để xác nhận. Thả sớm để hủy. Chỉ mô phỏng.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "orange": "#f8682a",
+      "black": "#180f10"
+    }
+  },
+  {
+    "id": "PetalBar",
+    "name": "Petal Bar",
+    "part": "menu",
+    "kind": "dock",
+    "features": [
+      "bottom"
+    ],
+    "themes": [
+      "playful",
+      "minimal"
+    ],
+    "edition": 14,
+    "background": "immersive",
+    "behavior": "Change bottom tabs to move the petal and reveal the destination label.",
+    "vi": "Bấm thanh dưới để cánh hoa trượt theo mục được chọn.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "pink": "#feb8c4",
+      "cream": "#fff3dd"
+    }
+  },
+  {
+    "id": "CarbonCopy",
+    "name": "Carbon Copy",
+    "part": "access",
+    "kind": "button",
+    "features": [
+      "buttons",
+      "copy"
+    ],
+    "themes": [
+      "minimal",
+      "light"
+    ],
+    "edition": 14,
+    "background": "immersive",
+    "behavior": "Copy the page link. The two sheets slide together and show clipboard feedback.",
+    "vi": "Sao chép liên kết trang, hai lớp giấy trượt khớp nhau và hiện kết quả.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "blue": "#327af6",
+      "teal": "#88f5eb"
+    }
+  },
+  {
+    "id": "BorealTide",
+    "name": "Boreal Tide",
+    "part": "background",
+    "kind": "scene",
+    "features": [
+      "aurora"
+    ],
+    "themes": [
+      "nature",
+      "light"
+    ],
+    "edition": 14,
+    "background": "immersive",
+    "behavior": "Switch between mint and violet aurora curtains above procedurally drawn mountain ridges.",
+    "vi": "Đổi dải cực quang từ xanh bạc hà sang tím trên các rặng núi.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "teal": "#27a489",
+      "blue": "#0c2a45"
+    }
+  },
+  {
+    "id": "CrewSignup",
+    "name": "Crew Signup",
+    "part": "content",
+    "kind": "account",
+    "features": [
+      "register",
+      "invite"
+    ],
+    "themes": [
+      "playful",
+      "minimal"
+    ],
+    "edition": 14,
+    "background": "immersive",
+    "behavior": "Create a local demo profile with a name, then preview an invitation for a sample teammate. No mail is sent.",
+    "vi": "Tạo hồ sơ mẫu bằng tên hiển thị rồi xem trước thư mời đồng đội. Không gửi email thật.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "purple": "#784ee9",
+      "white": "#f8f5ff"
+    }
+  },
+  {
+    "id": "StarVault",
+    "name": "Star Vault",
+    "part": "access",
+    "kind": "button",
+    "features": [
+      "buttons",
+      "like"
+    ],
+    "themes": [
+      "cosmos",
+      "light"
+    ],
+    "edition": 14,
+    "background": "immersive",
+    "behavior": "Save a favorite in a starburst. Select again to undo.",
+    "vi": "Thả sao yêu thích rồi bấm lại để bỏ chọn.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "purple": "#a386cf",
+      "yellow": "#fcdb74"
+    }
+  },
+  {
+    "id": "GrooveHeader",
+    "name": "Groove Header",
+    "part": "header",
+    "kind": "site-header",
+    "features": [
+      "search",
+      "cart"
+    ],
+    "themes": [
+      "retro",
+      "editorial"
+    ],
+    "edition": 14,
+    "background": "immersive",
+    "behavior": "Search the record shop and add a sleeve to the shopping bag. Remove individual titles.",
+    "vi": "Tìm đĩa theo tên, thêm vào túi và gỡ từng đĩa.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "orange": "#ff703e",
+      "black": "#231d1b"
+    }
+  },
+  {
+    "id": "LeafWindow",
+    "name": "Leaf Window",
+    "part": "content",
+    "kind": "app-shell",
+    "features": [
+      "reader",
+      "window"
+    ],
+    "themes": [
+      "editorial",
+      "minimal"
+    ],
+    "edition": 14,
+    "background": "immersive",
+    "behavior": "Turn pages in a reading window. Collapse or maximize the window while keeping the reading position.",
+    "vi": "Đổi trang sách. Thu nhỏ hoặc phóng to cửa sổ mà vẫn giữ vị trí đọc.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "cream": "#fff8e9",
+      "purple": "#9581b5"
+    }
+  },
+  {
+    "id": "MintCharge",
+    "name": "Mint Charge",
+    "part": "access",
+    "kind": "button",
+    "features": [
+      "buttons",
+      "hold"
+    ],
+    "themes": [
+      "minimal",
+      "light"
+    ],
+    "edition": 14,
+    "background": "immersive",
+    "behavior": "Hold with a pointer, Enter or Space until the progress fills. Release early to cancel. Demo only.",
+    "vi": "Nhấn giữ hoặc dùng Enter hay phím cách để xác nhận. Thả sớm để hủy. Chỉ mô phỏng.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "teal": "#62ddb8",
+      "black": "#092523"
+    }
+  },
+  {
+    "id": "Velour",
+    "name": "Velour",
+    "part": "background",
+    "kind": "texture",
+    "features": [
+      "fabric"
+    ],
+    "themes": [
+      "editorial",
+      "light"
+    ],
+    "edition": 14,
+    "background": "immersive",
+    "behavior": "Pull pleated velvet into a tighter weave. Toggle again to release the folds.",
+    "vi": "Thu gọn những nếp nhung rồi bấm lần nữa để thả mềm.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "red": "#851b2d",
+      "pink": "#d75164"
+    }
+  },
+  {
+    "id": "NightBell",
+    "name": "Night Bell",
+    "part": "access",
+    "kind": "button",
+    "features": [
+      "buttons"
+    ],
+    "themes": [
+      "light",
+      "minimal"
+    ],
+    "edition": 14,
+    "background": "immersive",
+    "behavior": "Toggle a notification subscription with expanding sound rings. This sample only updates local state.",
+    "vi": "Bật tắt thông báo mô phỏng với sóng âm và chuông rung.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "blue": "#566bc3",
+      "black": "#0c112a"
+    }
+  },
+  {
+    "id": "PocketPrint",
+    "name": "Pocket Print",
+    "part": "access",
+    "kind": "button",
+    "features": [
+      "buttons"
+    ],
+    "themes": [
+      "editorial",
+      "playful"
+    ],
+    "edition": 14,
+    "background": "immersive",
+    "behavior": "Download a generated SVG postcard as the paper feeds out. Repeat to save another copy.",
+    "vi": "Tải bưu thiếp SVG khi giấy trượt ra. Bấm lại để lưu bản khác.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "orange": "#ffa389",
+      "purple": "#47275a"
+    }
+  },
+  {
+    "id": "LunarBar",
+    "name": "Lunar Bar",
+    "part": "menu",
+    "kind": "dock",
+    "features": [
+      "bottom"
+    ],
+    "themes": [
+      "light",
+      "cosmos"
+    ],
+    "edition": 14,
+    "background": "immersive",
+    "behavior": "Select a mobile destination. The luminous crescent follows the selected icon.",
+    "vi": "Chọn mục trên thanh dưới để trăng khuyết trượt theo biểu tượng.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "blue": "#a6c5ff",
+      "purple": "#362e72"
+    }
+  },
+  {
+    "id": "SeatMeter",
+    "name": "Seat Meter",
+    "part": "content",
+    "kind": "section",
+    "features": [
+      "pricing"
+    ],
+    "themes": [
+      "minimal",
+      "playful"
+    ],
+    "edition": 14,
+    "background": "immersive",
+    "behavior": "Change the seat count and billing period to recalculate a team quote. No purchase.",
+    "vi": "Tăng giảm số chỗ và đổi kỳ thanh toán để tính giá nhóm. Không mua thật.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "green": "#bddd61",
+      "cream": "#fffbe6"
+    }
+  },
+  {
+    "id": "ClipTicket",
+    "name": "Clip Ticket",
+    "part": "access",
+    "kind": "button",
+    "features": [
+      "buttons",
+      "copy"
+    ],
+    "themes": [
+      "retro",
+      "editorial"
+    ],
+    "edition": 14,
+    "background": "immersive",
+    "behavior": "Tear a ticket to copy its link. Show a confirmation stamp only after clipboard success.",
+    "vi": "Xé vé để chép liên kết. Chỉ đóng dấu sau khi sao chép thành công.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "orange": "#e76328",
+      "cream": "#fff2be"
+    }
+  },
+  {
+    "id": "KeyReset",
+    "name": "Key Reset",
+    "part": "content",
+    "kind": "account",
+    "features": [
+      "reset-password"
+    ],
+    "themes": [
+      "light",
+      "minimal"
+    ],
+    "edition": 14,
+    "background": "immersive",
+    "behavior": "Match two local sample strings to preview a password reset. Use fictional text only.",
+    "vi": "So khớp hai chuỗi giả lập để xem hiệu ứng đổi mật khẩu. Không nhập mật khẩu thật.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "blue": "#85cfff",
+      "black": "#0b1230"
+    }
+  },
+  {
+    "id": "WeekPlanner",
+    "name": "Week Planner",
+    "part": "content",
+    "kind": "app-shell",
+    "features": [
+      "planner"
+    ],
+    "themes": [
+      "minimal",
+      "nature"
+    ],
+    "edition": 14,
+    "background": "immersive",
+    "behavior": "Pick a weekday and check off sessions. Each day keeps a separate list while the demo is open.",
+    "vi": "Chọn ngày và đánh dấu công việc. Mỗi ngày có danh sách riêng trong phiên xem thử.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "white": "#f6f7ec",
+      "green": "#205842"
+    }
+  },
+  {
+    "id": "SummitHero",
+    "name": "Summit Hero",
+    "part": "content",
+    "kind": "section",
+    "features": [
+      "hero",
+      "faq"
+    ],
+    "themes": [
+      "nature",
+      "editorial"
+    ],
+    "edition": 14,
+    "background": "immersive",
+    "behavior": "Expand an expedition FAQ over layered alpine scenery. Switch questions or collapse the panel.",
+    "vi": "Mở phần hỏi đáp trên nền núi, đổi câu hỏi hoặc thu gọn.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "green": "#577166",
+      "yellow": "#fed183"
+    }
+  },
+  {
+    "id": "RouteChart",
+    "name": "Route Chart",
+    "part": "content",
+    "kind": "section",
+    "features": [
+      "chart",
+      "tracking"
+    ],
+    "themes": [
+      "minimal",
+      "light"
+    ],
+    "edition": 14,
+    "background": "immersive",
+    "behavior": "Select a delivery checkpoint to inspect elapsed distance, location and parcel status.",
+    "vi": "Chọn mốc trên biểu đồ hành trình để xem quãng đường và trạng thái giao hàng.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "teal": "#38edab",
+      "black": "#08151f"
+    }
+  },
+  {
+    "id": "VocalRibbon",
+    "name": "Vocal Ribbon",
+    "part": "content",
+    "kind": "media",
+    "features": [
+      "visualizer"
+    ],
+    "themes": [
+      "light",
+      "cosmos"
+    ],
+    "edition": 14,
+    "background": "immersive",
+    "behavior": "Play or pause a simulated voice waveform. Pick a pitch pattern to bend the ribbons. No microphone.",
+    "vi": "Chạy hoặc dừng sóng giọng nói mô phỏng và đổi cao độ. Không dùng micro.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "purple": "#9b79e3",
+      "pink": "#f871bc"
+    }
+  },
+  {
+    "id": "InkProof",
+    "name": "Ink Proof",
+    "part": "access",
+    "kind": "controls",
+    "features": [
+      "color"
+    ],
+    "themes": [
+      "minimal",
+      "editorial"
+    ],
+    "edition": 14,
+    "background": "immersive",
+    "behavior": "Change the paper shade and switch inks to compare the live WCAG contrast ratio.",
+    "vi": "Đổi màu giấy và mực để so tỷ lệ tương phản theo độ chói tương đối.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "yellow": "#d4bd7d",
+      "black": "#1b1920"
+    }
+  },
+  {
+    "id": "CutLoop",
+    "name": "Cut Loop",
+    "part": "access",
+    "kind": "controls",
+    "features": [
+      "trim",
+      "sliders"
+    ],
+    "themes": [
+      "minimal",
+      "light"
+    ],
+    "edition": 14,
+    "background": "immersive",
+    "behavior": "Trim a synthetic waveform with two range controls. Toggle a looping playhead between the cut points.",
+    "vi": "Cắt dải sóng mô phỏng bằng hai thanh trượt và chạy thử đoạn lặp.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "purple": "#c89bfa",
+      "pink": "#ffc0ed"
+    }
+  },
+  {
+    "id": "HarborSheet",
+    "name": "Harbor Sheet",
+    "part": "access",
+    "kind": "overlay",
+    "features": [
+      "sheet"
+    ],
+    "themes": [
+      "nature",
+      "minimal"
+    ],
+    "edition": 14,
+    "background": "immersive",
+    "behavior": "Open the bottom sheet to select a ferry time. Confirm the local selection or close the sheet.",
+    "vi": "Mở bảng dưới chọn giờ phà và xác nhận lựa chọn mẫu.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "teal": "#349499",
+      "orange": "#fea78b"
+    }
+  },
+  {
+    "id": "TrailTree",
+    "name": "Trail Tree",
+    "part": "menu",
+    "kind": "sidebar",
+    "features": [
+      "tree",
+      "path"
+    ],
+    "themes": [
+      "minimal",
+      "retro"
+    ],
+    "edition": 14,
+    "background": "immersive",
+    "behavior": "Expand a file tree. Select a document and follow the breadcrumb links back to its folder or root.",
+    "vi": "Mở cây thư mục, chọn tệp và dùng đường dẫn để quay về thư mục cha.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "blue": "#b7cef9",
+      "white": "#eff6ff"
+    }
+  },
+  {
+    "id": "QuickAtlas",
+    "name": "Quick Atlas",
+    "part": "menu",
+    "kind": "action-menu",
+    "features": [
+      "mega",
+      "command"
+    ],
+    "themes": [
+      "minimal",
+      "editorial"
+    ],
+    "edition": 14,
+    "background": "immersive",
+    "behavior": "Open a two-column command menu. Filter destinations, press Enter for the first match or Escape to close.",
+    "vi": "Mở menu lệnh hai cột, tìm điểm đến, bấm Enter để chọn hoặc Escape để đóng.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "purple": "#d5b5ed",
+      "black": "#351945"
+    }
+  },
+  {
+    "id": "PostFooter",
+    "name": "Post Footer",
+    "part": "footer",
+    "kind": "site-footer",
+    "features": [
+      "newsletter",
+      "locale"
+    ],
+    "themes": [
+      "editorial",
+      "retro"
+    ],
+    "edition": 14,
+    "background": "immersive",
+    "behavior": "Switch the footer language. Try joining the simulated newsletter using a sample email address. No data is transmitted.",
+    "vi": "Đổi ngôn ngữ chân trang và thử đăng ký bản tin bằng địa chỉ mẫu. Không gửi dữ liệu.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "red": "#a3292b",
+      "cream": "#f6efdc"
+    }
+  },
+  {
+    "id": "NoteComposer",
+    "name": "Note Composer",
+    "part": "footer",
+    "kind": "chat-footer",
+    "features": [
+      "chat"
+    ],
+    "themes": [
+      "minimal",
+      "playful"
+    ],
+    "edition": 14,
+    "background": "immersive",
+    "behavior": "Type a note, add a quick reaction and post it to the local chat preview. Enter submits.",
+    "vi": "Gõ ghi chú, thêm biểu cảm và bấm Enter để đăng vào khung trò chuyện cục bộ.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "teal": "#99d7d4",
+      "white": "#f5fffe"
+    }
+  },
+  {
     "id": "ReelRoll",
     "name": "Reel Roll",
     "part": "access",
@@ -21,7 +846,11 @@
     "features": [
       "buttons",
       "transitions"
-    ]
+    ],
+    "palette": {
+      "yellow": "#ffd463",
+      "orange": "#f15e36"
+    }
   },
   {
     "id": "IonBurst",
@@ -45,7 +874,11 @@
     "features": [
       "buttons",
       "transitions"
-    ]
+    ],
+    "palette": {
+      "purple": "#ab77ff",
+      "black": "#060316"
+    }
   },
   {
     "id": "ZipTrail",
@@ -69,7 +902,11 @@
     "features": [
       "buttons",
       "transitions"
-    ]
+    ],
+    "palette": {
+      "green": "#37624d",
+      "orange": "#f9862b"
+    }
   },
   {
     "id": "GridShift",
@@ -93,7 +930,11 @@
     "features": [
       "buttons",
       "transitions"
-    ]
+    ],
+    "palette": {
+      "black": "#111319",
+      "gray": "#6a6b73"
+    }
   },
   {
     "id": "VelvetCue",
@@ -117,7 +958,11 @@
     "features": [
       "buttons",
       "transitions"
-    ]
+    ],
+    "palette": {
+      "red": "#a6263b",
+      "yellow": "#e5b768"
+    }
   },
   {
     "id": "LemonPress",
@@ -141,7 +986,11 @@
     "features": [
       "buttons",
       "transitions"
-    ]
+    ],
+    "palette": {
+      "green": "#456a3a",
+      "yellow": "#ffe737"
+    }
   },
   {
     "id": "PixelDive",
@@ -165,7 +1014,11 @@
     "features": [
       "buttons",
       "transitions"
-    ]
+    ],
+    "palette": {
+      "purple": "#31135d",
+      "teal": "#92ffe2"
+    }
   },
   {
     "id": "TideLens",
@@ -189,7 +1042,11 @@
     "features": [
       "buttons",
       "transitions"
-    ]
+    ],
+    "palette": {
+      "teal": "#12b7ca",
+      "blue": "#0a8aa5"
+    }
   },
   {
     "id": "CarbonPrint",
@@ -213,7 +1070,11 @@
     "features": [
       "buttons",
       "transitions"
-    ]
+    ],
+    "palette": {
+      "gray": "#b8b5ab",
+      "white": "#f6f5e9"
+    }
   },
   {
     "id": "AirSpring",
@@ -238,7 +1099,11 @@
       "buttons",
       "transitions",
       "launch"
-    ]
+    ],
+    "palette": {
+      "blue": "#8ac2ff",
+      "white": "#fdfeff"
+    }
   },
   {
     "id": "FusionOtp",
@@ -261,7 +1126,11 @@
     ],
     "features": [
       "otp"
-    ]
+    ],
+    "palette": {
+      "blue": "#5a8596",
+      "teal": "#86ffe2"
+    }
   },
   {
     "id": "AirfoldMail",
@@ -285,7 +1154,11 @@
     "features": [
       "mail",
       "compose"
-    ]
+    ],
+    "palette": {
+      "blue": "#4b94da",
+      "white": "#fffbf2"
+    }
   },
   {
     "id": "RunwayOtp",
@@ -308,7 +1181,11 @@
     ],
     "features": [
       "otp"
-    ]
+    ],
+    "palette": {
+      "black": "#212325",
+      "yellow": "#feba40"
+    }
   },
   {
     "id": "PorticoLogin",
@@ -332,7 +1209,11 @@
     "features": [
       "login",
       "logout"
-    ]
+    ],
+    "palette": {
+      "cream": "#ede4cf",
+      "green": "#16463c"
+    }
   },
   {
     "id": "AsterOtp",
@@ -355,7 +1236,11 @@
     ],
     "features": [
       "otp"
-    ]
+    ],
+    "palette": {
+      "purple": "#382d74",
+      "black": "#171437"
+    }
   },
   {
     "id": "PulseLogin",
@@ -379,7 +1264,10 @@
     "features": [
       "login",
       "logout"
-    ]
+    ],
+    "palette": {
+      "blue": "#5689c6"
+    }
   },
   {
     "id": "BloomOtp",
@@ -402,7 +1290,11 @@
     ],
     "features": [
       "otp"
-    ]
+    ],
+    "palette": {
+      "white": "#fffbee",
+      "green": "#7aa74e"
+    }
   },
   {
     "id": "TubeMail",
@@ -428,7 +1320,11 @@
       "logout",
       "mail",
       "magic-link"
-    ]
+    ],
+    "palette": {
+      "brown": "#3d2621",
+      "orange": "#ff7739"
+    }
   },
   {
     "id": "EventHorizon",
@@ -452,7 +1348,11 @@
     "features": [
       "black-hole",
       "space"
-    ]
+    ],
+    "palette": {
+      "orange": "#fe863b",
+      "black": "#07060e"
+    }
   },
   {
     "id": "NightLogin",
@@ -476,7 +1376,11 @@
     "features": [
       "login",
       "logout"
-    ]
+    ],
+    "palette": {
+      "purple": "#a677e9",
+      "black": "#181628"
+    }
   },
   {
     "id": "PrismShift",
@@ -498,7 +1402,11 @@
     ],
     "features": [
       "optics"
-    ]
+    ],
+    "palette": {
+      "blue": "#767ab7",
+      "purple": "#535595"
+    }
   },
   {
     "id": "StudioShell",
@@ -521,7 +1429,11 @@
     "features": [
       "workspace",
       "editor"
-    ]
+    ],
+    "palette": {
+      "white": "#ffffff",
+      "purple": "#bbb4fa"
+    }
   },
   {
     "id": "CipherOtp",
@@ -543,7 +1455,11 @@
     ],
     "features": [
       "otp"
-    ]
+    ],
+    "palette": {
+      "white": "#f6f8ff",
+      "blue": "#7895ff"
+    }
   },
   {
     "id": "RingWorld",
@@ -566,7 +1482,11 @@
     ],
     "features": [
       "space"
-    ]
+    ],
+    "palette": {
+      "brown": "#976548",
+      "cream": "#e6caa9"
+    }
   },
   {
     "id": "PolarVeil",
@@ -589,7 +1509,11 @@
     ],
     "features": [
       "aurora"
-    ]
+    ],
+    "palette": {
+      "teal": "#27c8b8",
+      "green": "#27c858"
+    }
   },
   {
     "id": "AirMail",
@@ -612,7 +1536,11 @@
     "features": [
       "mail",
       "compose"
-    ]
+    ],
+    "palette": {
+      "white": "#ffffff",
+      "blue": "#9ab4f6"
+    }
   },
   {
     "id": "EchoHero",
@@ -635,7 +1563,11 @@
     ],
     "features": [
       "hero"
-    ]
+    ],
+    "palette": {
+      "orange": "#ff603a",
+      "black": "#141313"
+    }
   },
   {
     "id": "SpiralAtlas",
@@ -658,7 +1590,11 @@
     ],
     "features": [
       "space"
-    ]
+    ],
+    "palette": {
+      "blue": "#5875e7",
+      "purple": "#858aff"
+    }
   },
   {
     "id": "PetalNav",
@@ -678,7 +1614,11 @@
     ],
     "features": [
       "actions"
-    ]
+    ],
+    "palette": {
+      "purple": "#a64ca9",
+      "pink": "#d764bb"
+    }
   },
   {
     "id": "SeedSignup",
@@ -701,7 +1641,11 @@
     ],
     "features": [
       "register"
-    ]
+    ],
+    "palette": {
+      "green": "#85c773",
+      "white": "#fbfff3"
+    }
   },
   {
     "id": "FocalPoint",
@@ -723,7 +1667,11 @@
     ],
     "features": [
       "optics"
-    ]
+    ],
+    "palette": {
+      "teal": "#26feff",
+      "blue": "#1287b7"
+    }
   },
   {
     "id": "MetroShell",
@@ -745,7 +1693,11 @@
     ],
     "features": [
       "map"
-    ]
+    ],
+    "palette": {
+      "green": "#90c2ad",
+      "cream": "#e7c0aa"
+    }
   },
   {
     "id": "PrintCarousel",
@@ -768,7 +1720,11 @@
     ],
     "features": [
       "carousel"
-    ]
+    ],
+    "palette": {
+      "cream": "#fff1d4",
+      "yellow": "#ffd77b"
+    }
   },
   {
     "id": "FluxGarden",
@@ -790,7 +1746,11 @@
     ],
     "features": [
       "optics"
-    ]
+    ],
+    "palette": {
+      "teal": "#35b8b6",
+      "blue": "#4988fa"
+    }
   },
   {
     "id": "CodeCabin",
@@ -811,7 +1771,11 @@
     "features": [
       "workspace",
       "editor"
-    ]
+    ],
+    "palette": {
+      "purple": "#ccb3ff",
+      "black": "#171623"
+    }
   },
   {
     "id": "PostmarkLink",
@@ -836,7 +1800,11 @@
       "login",
       "mail",
       "magic-link"
-    ]
+    ],
+    "palette": {
+      "cream": "#e8dbc9",
+      "red": "#b63c22"
+    }
   },
   {
     "id": "HelioFlare",
@@ -859,7 +1827,11 @@
     ],
     "features": [
       "space"
-    ]
+    ],
+    "palette": {
+      "red": "#b72a08",
+      "orange": "#fb8828"
+    }
   },
   {
     "id": "PlanSwitch",
@@ -881,7 +1853,11 @@
     ],
     "features": [
       "pricing"
-    ]
+    ],
+    "palette": {
+      "purple": "#cdc3fa",
+      "white": "#fffeff"
+    }
   },
   {
     "id": "BrowserShelf",
@@ -902,7 +1878,11 @@
     ],
     "features": [
       "tabs"
-    ]
+    ],
+    "palette": {
+      "green": "#2a644b",
+      "cream": "#fbf9cd"
+    }
   },
   {
     "id": "DispatchInbox",
@@ -926,7 +1906,11 @@
     "features": [
       "mail",
       "inbox"
-    ]
+    ],
+    "palette": {
+      "cream": "#fff9eb",
+      "yellow": "#e7b870"
+    }
   },
   {
     "id": "BranchPath",
@@ -947,7 +1931,11 @@
     ],
     "features": [
       "path"
-    ]
+    ],
+    "palette": {
+      "white": "#ffffff",
+      "gray": "#989ca4"
+    }
   },
   {
     "id": "ColumnDesk",
@@ -970,7 +1958,11 @@
     "features": [
       "workspace",
       "kanban"
-    ]
+    ],
+    "palette": {
+      "white": "#f8f8f3",
+      "cream": "#ffd9cb"
+    }
   },
   {
     "id": "TeamInvite",
@@ -993,7 +1985,11 @@
     "features": [
       "mail",
       "invite"
-    ]
+    ],
+    "palette": {
+      "pink": "#d89cb7",
+      "white": "#fff6fb"
+    }
   },
   {
     "id": "LoopStatus",
@@ -1014,7 +2010,11 @@
     ],
     "features": [
       "timer"
-    ]
+    ],
+    "palette": {
+      "black": "#101314",
+      "green": "#b1ffc9"
+    }
   },
   {
     "id": "PageTurn",
@@ -1036,7 +2036,11 @@
     ],
     "features": [
       "reader"
-    ]
+    ],
+    "palette": {
+      "cream": "#fff8e6",
+      "green": "#aab383"
+    }
   },
   {
     "id": "VaultReset",
@@ -1058,7 +2062,11 @@
     ],
     "features": [
       "reset-password"
-    ]
+    ],
+    "palette": {
+      "black": "#1c201b",
+      "green": "#c1fb65"
+    }
   },
   {
     "id": "PulseReport",
@@ -1080,7 +2088,11 @@
     ],
     "features": [
       "chart"
-    ]
+    ],
+    "palette": {
+      "teal": "#417a6f",
+      "black": "#142927"
+    }
   },
   {
     "id": "ChapterTrack",
@@ -1102,7 +2114,11 @@
     "features": [
       "tabs",
       "steps"
-    ]
+    ],
+    "palette": {
+      "black": "#171719",
+      "orange": "#ff784b"
+    }
   },
   {
     "id": "DaybookShell",
@@ -1124,7 +2140,11 @@
     "features": [
       "workspace",
       "planner"
-    ]
+    ],
+    "palette": {
+      "cream": "#f5c7ba",
+      "white": "#fff7f1"
+    }
   },
   {
     "id": "PaperFaq",
@@ -1146,7 +2166,11 @@
     ],
     "features": [
       "faq"
-    ]
+    ],
+    "palette": {
+      "cream": "#fff7dc",
+      "orange": "#d95124"
+    }
   },
   {
     "id": "LightConsole",
@@ -1170,7 +2194,11 @@
     "features": [
       "sliders",
       "adjust"
-    ]
+    ],
+    "palette": {
+      "black": "#151914",
+      "green": "#788768"
+    }
   },
   {
     "id": "FrostTrace",
@@ -1193,7 +2221,11 @@
     "edition": 7,
     "features": [
       "weather"
-    ]
+    ],
+    "palette": {
+      "blue": "#256885",
+      "teal": "#78b7c7"
+    }
   },
   {
     "id": "MorphRail",
@@ -1215,7 +2247,11 @@
     "edition": 7,
     "features": [
       "sidebar"
-    ]
+    ],
+    "palette": {
+      "blue": "#15225a",
+      "teal": "#86ebfa"
+    }
   },
   {
     "id": "VoiceAtlas",
@@ -1237,7 +2273,11 @@
     "edition": 7,
     "features": [
       "visualizer"
-    ]
+    ],
+    "palette": {
+      "black": "#07181e",
+      "yellow": "#edfe89"
+    }
   },
   {
     "id": "FolioStack",
@@ -1261,7 +2301,11 @@
     "edition": 7,
     "features": [
       "carousel"
-    ]
+    ],
+    "palette": {
+      "cream": "#e1dcce",
+      "brown": "#9c8676"
+    }
   },
   {
     "id": "RakedSound",
@@ -1284,7 +2328,11 @@
     "edition": 7,
     "features": [
       "audio"
-    ]
+    ],
+    "palette": {
+      "orange": "#fd723e",
+      "black": "#181818"
+    }
   },
   {
     "id": "ReedGlass",
@@ -1308,7 +2356,11 @@
     "edition": 7,
     "features": [
       "optics"
-    ]
+    ],
+    "palette": {
+      "brown": "#573716",
+      "cream": "#e2d7ca"
+    }
   },
   {
     "id": "ParticleRelay",
@@ -1331,7 +2383,11 @@
     "edition": 7,
     "features": [
       "particles"
-    ]
+    ],
+    "palette": {
+      "cream": "#f8eedb",
+      "orange": "#d47558"
+    }
   },
   {
     "id": "RippleType",
@@ -1355,7 +2411,11 @@
     "features": [
       "lettering",
       "poster"
-    ]
+    ],
+    "palette": {
+      "gray": "#889599",
+      "teal": "#598894"
+    }
   },
   {
     "id": "LustreWallet",
@@ -1378,7 +2438,11 @@
     "edition": 6,
     "features": [
       "pass"
-    ]
+    ],
+    "palette": {
+      "purple": "#857aa4",
+      "pink": "#fce6e7"
+    }
   },
   {
     "id": "StarThread",
@@ -1401,7 +2465,11 @@
     "edition": 6,
     "features": [
       "particles"
-    ]
+    ],
+    "palette": {
+      "blue": "#253776",
+      "black": "#0a0a29"
+    }
   },
   {
     "id": "PearlBar",
@@ -1423,7 +2491,11 @@
     "edition": 6,
     "features": [
       "bottom"
-    ]
+    ],
+    "palette": {
+      "blue": "#5888a6",
+      "gray": "#969799"
+    }
   },
   {
     "id": "PlasmaKeys",
@@ -1447,7 +2519,11 @@
     "edition": 6,
     "features": [
       "instrument"
-    ]
+    ],
+    "palette": {
+      "purple": "#ba63d6",
+      "pink": "#c865bb"
+    }
   },
   {
     "id": "SilkTimer",
@@ -1470,7 +2546,11 @@
     "edition": 6,
     "features": [
       "timer"
-    ]
+    ],
+    "palette": {
+      "yellow": "#ffc668",
+      "brown": "#77452b"
+    }
   },
   {
     "id": "MarbleSwitch",
@@ -1495,7 +2575,11 @@
     "features": [
       "switches",
       "picker"
-    ]
+    ],
+    "palette": {
+      "purple": "#98649b",
+      "cream": "#fec997"
+    }
   },
   {
     "id": "GlacierMap",
@@ -1518,7 +2602,11 @@
     "edition": 6,
     "features": [
       "map"
-    ]
+    ],
+    "palette": {
+      "green": "#557869",
+      "yellow": "#dcfe65"
+    }
   },
   {
     "id": "VinylCrate",
@@ -1541,7 +2629,11 @@
     "edition": 6,
     "features": [
       "carousel"
-    ]
+    ],
+    "palette": {
+      "orange": "#ff6738",
+      "cream": "#e3decf"
+    }
   },
   {
     "id": "ArchiveLens",
@@ -1564,7 +2656,11 @@
     "edition": 6,
     "features": [
       "inspect"
-    ]
+    ],
+    "palette": {
+      "white": "#ebe9e2",
+      "black": "#211e20"
+    }
   },
   {
     "id": "BeaconRail",
@@ -1588,7 +2684,11 @@
       "sidebar",
       "actions",
       "tools"
-    ]
+    ],
+    "palette": {
+      "purple": "#5a3baa",
+      "pink": "#fb577b"
+    }
   },
   {
     "id": "NeonTrace",
@@ -1611,7 +2711,11 @@
     "edition": 6,
     "features": [
       "lettering"
-    ]
+    ],
+    "palette": {
+      "pink": "#ff97b6",
+      "black": "#16121c"
+    }
   },
   {
     "id": "MosaicField",
@@ -1634,7 +2738,11 @@
     "edition": 6,
     "features": [
       "carousel"
-    ]
+    ],
+    "palette": {
+      "blue": "#6699b9",
+      "green": "#4d5229"
+    }
   },
   {
     "id": "WaxSeal",
@@ -1658,7 +2766,11 @@
     "features": [
       "buttons",
       "hold"
-    ]
+    ],
+    "palette": {
+      "cream": "#ebd8be",
+      "red": "#a82524"
+    }
   },
   {
     "id": "PourMeasure",
@@ -1681,7 +2793,11 @@
     "edition": 6,
     "features": [
       "sliders"
-    ]
+    ],
+    "palette": {
+      "pink": "#f6a6ba",
+      "teal": "#64d9ad"
+    }
   },
   {
     "id": "IndexHeader",
@@ -1702,7 +2818,11 @@
     "edition": 6,
     "features": [
       "menu"
-    ]
+    ],
+    "palette": {
+      "red": "#fc5934",
+      "black": "#151312"
+    }
   },
   {
     "id": "SolarPlanner",
@@ -1726,7 +2846,11 @@
     "edition": 6,
     "features": [
       "time-zone"
-    ]
+    ],
+    "palette": {
+      "purple": "#797396",
+      "cream": "#fff5cf"
+    }
   },
   {
     "id": "TempoPad",
@@ -1749,7 +2873,11 @@
     "edition": 6,
     "features": [
       "instrument"
-    ]
+    ],
+    "palette": {
+      "black": "#18171d",
+      "purple": "#cc91ff"
+    }
   },
   {
     "id": "IrisCompare",
@@ -1773,7 +2901,11 @@
     "edition": 6,
     "features": [
       "inspect"
-    ]
+    ],
+    "palette": {
+      "cream": "#fce2cb",
+      "gray": "#b5b3a8"
+    }
   },
   {
     "id": "PolarMenu",
@@ -1795,7 +2927,11 @@
     "edition": 6,
     "features": [
       "actions"
-    ]
+    ],
+    "palette": {
+      "gray": "#c5c6c4",
+      "black": "#242528"
+    }
   },
   {
     "id": "RelayToggle",
@@ -1818,7 +2954,11 @@
     "edition": 6,
     "features": [
       "switches"
-    ]
+    ],
+    "palette": {
+      "black": "#101716",
+      "green": "#77c794"
+    }
   },
   {
     "id": "DriftInbox",
@@ -1840,7 +2980,11 @@
     "features": [
       "mail",
       "inbox"
-    ]
+    ],
+    "palette": {
+      "purple": "#7875a3",
+      "pink": "#e8a69d"
+    }
   },
   {
     "id": "StayHeader",
@@ -1863,7 +3007,11 @@
     "edition": 6,
     "features": [
       "picker"
-    ]
+    ],
+    "palette": {
+      "green": "#3e5147",
+      "gray": "#798587"
+    }
   },
   {
     "id": "RibbonTrim",
@@ -1885,7 +3033,11 @@
     "features": [
       "sliders",
       "trim"
-    ]
+    ],
+    "palette": {
+      "orange": "#fb9738",
+      "yellow": "#ffe363"
+    }
   },
   {
     "id": "StackBoard",
@@ -1906,7 +3058,11 @@
     "features": [
       "workspace",
       "kanban"
-    ]
+    ],
+    "palette": {
+      "white": "#fcfcfa",
+      "gray": "#c3c1bb"
+    }
   },
   {
     "id": "StampFooter",
@@ -1928,7 +3084,11 @@
     "edition": 6,
     "features": [
       "newsletter"
-    ]
+    ],
+    "palette": {
+      "red": "#9c2612",
+      "cream": "#ffefd1"
+    }
   },
   {
     "id": "CrystalFiles",
@@ -1949,7 +3109,11 @@
     "edition": 6,
     "features": [
       "picker"
-    ]
+    ],
+    "palette": {
+      "pink": "#f8a8b8",
+      "blue": "#6b84ba"
+    }
   },
   {
     "id": "CourierLane",
@@ -1970,7 +3134,11 @@
     "edition": 6,
     "features": [
       "tracking"
-    ]
+    ],
+    "palette": {
+      "cream": "#fff6df",
+      "orange": "#ee7741"
+    }
   },
   {
     "id": "FocusRail",
@@ -1992,7 +3160,11 @@
     "features": [
       "sidebar",
       "steps"
-    ]
+    ],
+    "palette": {
+      "green": "#123427",
+      "cream": "#faf8eb"
+    }
   },
   {
     "id": "ContrastBench",
@@ -2014,7 +3186,11 @@
     "edition": 6,
     "features": [
       "color"
-    ]
+    ],
+    "palette": {
+      "purple": "#e5bdff",
+      "black": "#121116"
+    }
   },
   {
     "id": "IslandScore",
@@ -2036,7 +3212,10 @@
     "edition": 6,
     "features": [
       "status"
-    ]
+    ],
+    "palette": {
+      "green": "#15583c"
+    }
   },
   {
     "id": "AtlasFooter",
@@ -2057,7 +3236,11 @@
     "edition": 6,
     "features": [
       "contact"
-    ]
+    ],
+    "palette": {
+      "cream": "#f1efdf",
+      "green": "#71947e"
+    }
   },
   {
     "id": "LagoonTabs",
@@ -2079,7 +3262,11 @@
     ],
     "features": [
       "tabs"
-    ]
+    ],
+    "palette": {
+      "teal": "#98c5ca",
+      "cream": "#e8c7b5"
+    }
   },
   {
     "id": "LumenClock",
@@ -2103,7 +3290,11 @@
     "features": [
       "clock",
       "time-zone"
-    ]
+    ],
+    "palette": {
+      "blue": "#6789a5",
+      "gray": "#959ca5"
+    }
   },
   {
     "id": "HaloMixer",
@@ -2126,7 +3317,11 @@
     "features": [
       "sliders",
       "adjust"
-    ]
+    ],
+    "palette": {
+      "pink": "#fe9789",
+      "purple": "#a549d2"
+    }
   },
   {
     "id": "MercuryType",
@@ -2150,7 +3345,11 @@
     "features": [
       "lettering",
       "poster"
-    ]
+    ],
+    "palette": {
+      "blue": "#1539e4",
+      "green": "#79883b"
+    }
   },
   {
     "id": "SatinPalette",
@@ -2172,7 +3371,11 @@
     ],
     "features": [
       "drawing"
-    ]
+    ],
+    "palette": {
+      "white": "#fdf6f4",
+      "red": "#fd423c"
+    }
   },
   {
     "id": "LucentHeader",
@@ -2197,7 +3400,11 @@
       "title",
       "menu",
       "collapse"
-    ]
+    ],
+    "palette": {
+      "cream": "#ecd7c4",
+      "green": "#67726a"
+    }
   },
   {
     "id": "AeroIsland",
@@ -2219,7 +3426,11 @@
     ],
     "features": [
       "status"
-    ]
+    ],
+    "palette": {
+      "blue": "#3784e3",
+      "white": "#f8fcfd"
+    }
   },
   {
     "id": "EchoThread",
@@ -2240,7 +3451,11 @@
     ],
     "features": [
       "chat"
-    ]
+    ],
+    "palette": {
+      "pink": "#fccab6",
+      "purple": "#caa9ec"
+    }
   },
   {
     "id": "IrisRail",
@@ -2262,7 +3477,11 @@
     "features": [
       "sidebar",
       "tools"
-    ]
+    ],
+    "palette": {
+      "gray": "#96969a",
+      "green": "#e4ffb9"
+    }
   },
   {
     "id": "MeltMenu",
@@ -2284,7 +3503,11 @@
     ],
     "features": [
       "actions"
-    ]
+    ],
+    "palette": {
+      "blue": "#1d77e9",
+      "purple": "#a766f4"
+    }
   },
   {
     "id": "RipplePass",
@@ -2306,7 +3529,11 @@
     ],
     "features": [
       "pass"
-    ]
+    ],
+    "palette": {
+      "purple": "#9788f7",
+      "pink": "#daa8cd"
+    }
   },
   {
     "id": "ShutterDial",
@@ -2329,7 +3556,11 @@
     ],
     "features": [
       "sliders"
-    ]
+    ],
+    "palette": {
+      "black": "#151618",
+      "orange": "#fe631b"
+    }
   },
   {
     "id": "PaperIndex",
@@ -2349,7 +3580,11 @@
     ],
     "features": [
       "links"
-    ]
+    ],
+    "palette": {
+      "red": "#ff5439",
+      "cream": "#cac6bb"
+    }
   },
   {
     "id": "PixelStamp",
@@ -2371,7 +3606,11 @@
     ],
     "features": [
       "drawing"
-    ]
+    ],
+    "palette": {
+      "green": "#8bc349",
+      "black": "#272924"
+    }
   },
   {
     "id": "VectorSpring",
@@ -2392,7 +3631,11 @@
     ],
     "features": [
       "pass"
-    ]
+    ],
+    "palette": {
+      "blue": "#393de9",
+      "orange": "#ff5a34"
+    }
   },
   {
     "id": "LiquidDock",
@@ -2414,7 +3657,11 @@
     ],
     "features": [
       "bottom"
-    ]
+    ],
+    "palette": {
+      "blue": "#56a6f9",
+      "teal": "#26d5f9"
+    }
   },
   {
     "id": "CrystalBloom",
@@ -2439,7 +3686,11 @@
     ],
     "features": [
       "poster"
-    ]
+    ],
+    "palette": {
+      "orange": "#f75b2a",
+      "cream": "#fdf7eb"
+    }
   },
   {
     "id": "MistPlayer",
@@ -2461,7 +3712,11 @@
     ],
     "features": [
       "audio"
-    ]
+    ],
+    "palette": {
+      "pink": "#fec6d5",
+      "cream": "#fbd7c9"
+    }
   },
   {
     "id": "VistaRail",
@@ -2482,7 +3737,11 @@
     ],
     "features": [
       "sidebar"
-    ]
+    ],
+    "palette": {
+      "green": "#4c635c",
+      "gray": "#9baab8"
+    }
   },
   {
     "id": "DewSwitch",
@@ -2504,7 +3763,11 @@
     ],
     "features": [
       "switches"
-    ]
+    ],
+    "palette": {
+      "white": "#f8f8f9",
+      "orange": "#f97638"
+    }
   },
   {
     "id": "TideGauge",
@@ -2526,7 +3789,11 @@
     ],
     "features": [
       "sliders"
-    ]
+    ],
+    "palette": {
+      "teal": "#0bd7dc",
+      "blue": "#0888e4"
+    }
   },
   {
     "id": "SolarLens",
@@ -2550,7 +3817,11 @@
     "features": [
       "black-hole",
       "space"
-    ]
+    ],
+    "palette": {
+      "orange": "#f0bd72",
+      "brown": "#4e2112"
+    }
   },
   {
     "id": "SignalFlag",
@@ -2574,7 +3845,11 @@
     "features": [
       "lettering",
       "poster"
-    ]
+    ],
+    "palette": {
+      "blue": "#2c55ff",
+      "white": "#e7e9e9"
+    }
   },
   {
     "id": "LiquidChrome",
@@ -2596,7 +3871,11 @@
     ],
     "features": [
       "metal"
-    ]
+    ],
+    "palette": {
+      "green": "#b7f44b",
+      "gray": "#b8b6b8"
+    }
   },
   {
     "id": "SilkField",
@@ -2616,7 +3895,11 @@
     ],
     "features": [
       "fabric"
-    ]
+    ],
+    "palette": {
+      "purple": "#a58afd",
+      "pink": "#d84bb7"
+    }
   },
   {
     "id": "AtlasWorkspace",
@@ -2635,7 +3918,11 @@
     ],
     "features": [
       "workspace"
-    ]
+    ],
+    "palette": {
+      "white": "#fefefe",
+      "purple": "#bbb7ed"
+    }
   },
   {
     "id": "ReelDeck",
@@ -2655,7 +3942,11 @@
     ],
     "features": [
       "carousel"
-    ]
+    ],
+    "palette": {
+      "cream": "#f7d5b9",
+      "green": "#796b67"
+    }
   },
   {
     "id": "DriftTabs",
@@ -2676,7 +3967,11 @@
     "features": [
       "tabs",
       "bottom"
-    ]
+    ],
+    "palette": {
+      "teal": "#67878b",
+      "cream": "#d5cbc6"
+    }
   },
   {
     "id": "GravityWell",
@@ -2697,7 +3992,11 @@
     ],
     "features": [
       "particles"
-    ]
+    ],
+    "palette": {
+      "cream": "#f3e6d8",
+      "orange": "#fe641c"
+    }
   },
   {
     "id": "GlacierHeader",
@@ -2720,7 +4019,11 @@
       "title",
       "collapse",
       "back-to-top"
-    ]
+    ],
+    "palette": {
+      "cream": "#e8d4c1",
+      "green": "#99968b"
+    }
   },
   {
     "id": "CommandDeck",
@@ -2739,7 +4042,11 @@
     ],
     "features": [
       "command"
-    ]
+    ],
+    "palette": {
+      "black": "#12121a",
+      "purple": "#312c56"
+    }
   },
   {
     "id": "WindowFrame",
@@ -2758,7 +4065,11 @@
     ],
     "features": [
       "window"
-    ]
+    ],
+    "palette": {
+      "black": "#241a28",
+      "red": "#ff635d"
+    }
   },
   {
     "id": "StudioMenu",
@@ -2777,7 +4088,11 @@
     ],
     "features": [
       "mega"
-    ]
+    ],
+    "palette": {
+      "pink": "#f4bbb6",
+      "purple": "#debdf8"
+    }
   },
   {
     "id": "FolioFooter",
@@ -2796,7 +4111,11 @@
     ],
     "features": [
       "links"
-    ]
+    ],
+    "palette": {
+      "yellow": "#f6fa88",
+      "black": "#252517"
+    }
   },
   {
     "id": "TideSheet",
@@ -2816,7 +4135,11 @@
     ],
     "features": [
       "sheet"
-    ]
+    ],
+    "palette": {
+      "white": "#f8f7f1",
+      "gray": "#989597"
+    }
   },
   {
     "id": "SummitBar",
@@ -2838,7 +4161,11 @@
       "title",
       "collapse",
       "back-to-top"
-    ]
+    ],
+    "palette": {
+      "white": "#f4f3ee",
+      "blue": "#6699b9"
+    }
   },
   {
     "id": "FluxOrb",
@@ -2859,7 +4186,11 @@
     ],
     "features": [
       "switches"
-    ]
+    ],
+    "palette": {
+      "purple": "#8875f7",
+      "blue": "#54d8e9"
+    }
   },
   {
     "id": "PrismPass",
@@ -2880,7 +4211,11 @@
     ],
     "features": [
       "pass"
-    ]
+    ],
+    "palette": {
+      "pink": "#c99bc7",
+      "teal": "#adfafa"
+    }
   },
   {
     "id": "SliceGallery",
@@ -2901,7 +4236,11 @@
     ],
     "features": [
       "carousel"
-    ]
+    ],
+    "palette": {
+      "blue": "#5888a6",
+      "green": "#545838"
+    }
   },
   {
     "id": "SpringMenu",
@@ -2921,7 +4260,11 @@
     ],
     "features": [
       "actions"
-    ]
+    ],
+    "palette": {
+      "cream": "#f9e7db",
+      "purple": "#9867fe"
+    }
   },
   {
     "id": "WarpDrive",
@@ -2943,7 +4286,11 @@
     "features": [
       "buttons",
       "launch"
-    ]
+    ],
+    "palette": {
+      "green": "#bdfd55",
+      "black": "#0d1308"
+    }
   },
   {
     "id": "FlipClock",
@@ -2963,7 +4310,11 @@
     ],
     "features": [
       "clock"
-    ]
+    ],
+    "palette": {
+      "brown": "#443b36",
+      "orange": "#fe8d43"
+    }
   },
   {
     "id": "OrbitDock",
@@ -2982,7 +4333,11 @@
     ],
     "features": [
       "bottom"
-    ]
+    ],
+    "palette": {
+      "black": "#1a1a1c",
+      "green": "#c3fa68"
+    }
   },
   {
     "id": "PhotoStack",
@@ -3002,7 +4357,11 @@
     ],
     "features": [
       "carousel"
-    ]
+    ],
+    "palette": {
+      "cream": "#ebe4d9",
+      "white": "#fdfdfd"
+    }
   },
   {
     "id": "CopyLink",
@@ -3024,7 +4383,11 @@
     "features": [
       "buttons",
       "copy"
-    ]
+    ],
+    "palette": {
+      "blue": "#5678f9",
+      "white": "#fefeff"
+    }
   },
   {
     "id": "StudioRail",
@@ -3044,7 +4407,11 @@
     ],
     "features": [
       "sidebar"
-    ]
+    ],
+    "palette": {
+      "white": "#ffffff",
+      "purple": "#8979e9"
+    }
   },
   {
     "id": "FrostForecast",
@@ -3065,7 +4432,11 @@
     ],
     "features": [
       "weather"
-    ]
+    ],
+    "palette": {
+      "orange": "#c58c6a",
+      "purple": "#665c77"
+    }
   },
   {
     "id": "NovaHeader",
@@ -3085,7 +4456,11 @@
     ],
     "features": [
       "menu"
-    ]
+    ],
+    "palette": {
+      "purple": "#9a85c6",
+      "black": "#191527"
+    }
   },
   {
     "id": "SegmentTabs",
@@ -3107,7 +4482,11 @@
     ],
     "features": [
       "picker"
-    ]
+    ],
+    "palette": {
+      "cream": "#f6ecda",
+      "white": "#ffffff"
+    }
   },
   {
     "id": "PulseLike",
@@ -3128,7 +4507,11 @@
     "features": [
       "buttons",
       "like"
-    ]
+    ],
+    "palette": {
+      "pink": "#ffaab8",
+      "white": "#ffffff"
+    }
   },
   {
     "id": "IndexFooter",
@@ -3148,7 +4531,11 @@
     ],
     "features": [
       "links"
-    ]
+    ],
+    "palette": {
+      "black": "#151518",
+      "gray": "#a4a4a6"
+    }
   },
   {
     "id": "PassCard",
@@ -3168,7 +4555,11 @@
     ],
     "features": [
       "pass"
-    ]
+    ],
+    "palette": {
+      "white": "#ffffff",
+      "blue": "#669ac5"
+    }
   },
   {
     "id": "IconRail",
@@ -3187,7 +4578,11 @@
     ],
     "features": [
       "sidebar"
-    ]
+    ],
+    "palette": {
+      "orange": "#ffaf90",
+      "black": "#191b23"
+    }
   },
   {
     "id": "SearchHeader",
@@ -3207,7 +4602,11 @@
     ],
     "features": [
       "search"
-    ]
+    ],
+    "palette": {
+      "white": "#ffffff",
+      "cream": "#ece4da"
+    }
   },
   {
     "id": "ContactFooter",
@@ -3227,7 +4626,11 @@
     ],
     "features": [
       "contact"
-    ]
+    ],
+    "palette": {
+      "orange": "#ee552e",
+      "cream": "#f6ecda"
+    }
   },
   {
     "id": "BubbleNav",
@@ -3246,7 +4649,11 @@
     ],
     "features": [
       "bottom"
-    ]
+    ],
+    "palette": {
+      "purple": "#b7abfc",
+      "white": "#fefeff"
+    }
   },
   {
     "id": "LaunchButton",
@@ -3268,7 +4675,11 @@
     "features": [
       "buttons",
       "launch"
-    ]
+    ],
+    "palette": {
+      "green": "#cdfe67",
+      "black": "#1b1b1d"
+    }
   },
   {
     "id": "ShopHeader",
@@ -3288,7 +4699,11 @@
     ],
     "features": [
       "cart"
-    ]
+    ],
+    "palette": {
+      "green": "#91ae9a",
+      "cream": "#fffaec"
+    }
   },
   {
     "id": "LocaleFooter",
@@ -3308,7 +4723,11 @@
     "features": [
       "links",
       "locale"
-    ]
+    ],
+    "palette": {
+      "white": "#ffffff",
+      "gray": "#9b9ba7"
+    }
   },
   {
     "id": "FolderTree",
@@ -3328,6 +4747,10 @@
     "features": [
       "sidebar",
       "tree"
-    ]
+    ],
+    "palette": {
+      "green": "#7ba48e",
+      "black": "#222728"
+    }
   }
 ]

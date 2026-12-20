@@ -4,18 +4,18 @@ import { test, expect } from "@playwright/test"
 test("gallery, filtering, preferences and saved items", async ({ page }) => {
   await page.goto("/")
   const cards = page.locator("article")
-  await expect(cards).toHaveCount(150)
+  await expect(cards).toHaveCount(180)
   await page.evaluate(() => document.fonts.ready)
   await page.waitForTimeout(900)
   await page.screenshot({ path: "test-results/desktop.jpg" })
   const parts = page.getByRole("group", { name: "UI part", exact: true })
   for (const [name, count] of Object.entries({
-    Header: 7,
-    Content: 59,
-    Footer: 8,
-    "Menu Bar": 23,
-    Access: 41,
-    Background: 12,
+    Header: 9,
+    Content: 67,
+    Footer: 10,
+    "Menu Bar": 27,
+    Access: 52,
+    Background: 15,
   })) {
     await parts.getByRole("button", { name, exact: true }).click()
     await expect(cards).toHaveCount(count)
@@ -38,7 +38,7 @@ test("live interactions", async ({ page }) => {
   await page.goto("/")
   test.setTimeout(120000)
   const pieces = page.locator(".demo")
-  await expect(pieces).toHaveCount(150)
+  await expect(pieces).toHaveCount(180)
   for (const piece of await pieces.all()) {
     await piece.locator("..").scrollIntoViewIfNeeded()
     const first = piece.locator("button,a,select,input[type=radio]").first()
@@ -56,13 +56,43 @@ test("live interactions", async ({ page }) => {
   await expect(page.locator(".stage output").filter({ hasText: "Test" })).toBeVisible()
 })
 test("every code sample and prompt copies, mobile and desktop previews open", async ({ page }) => {
-  test.setTimeout(360000)
-  // Clipboard coverage does not need to replay 150 modal entrance animations.
+  test.setTimeout(540000)
+  // Clipboard coverage does not need to replay 180 modal entrance animations.
   await page.emulateMedia({ reducedMotion: "reduce" })
   await page.goto("/")
-  await expect(page.locator("article")).toHaveCount(150)
+  await expect(page.locator("article")).toHaveCount(180)
   const dialog = page.locator("dialog")
   const mapping: Record<string, string> = {
+    "Cherry Pop": "CherryPop",
+    "Alloy Wave": "AlloyWave",
+    "Market Header": "MarketHeader",
+    "Magma Lock": "MagmaLock",
+    "Petal Bar": "PetalBar",
+    "Carbon Copy": "CarbonCopy",
+    "Boreal Tide": "BorealTide",
+    "Crew Signup": "CrewSignup",
+    "Star Vault": "StarVault",
+    "Groove Header": "GrooveHeader",
+    "Leaf Window": "LeafWindow",
+    "Mint Charge": "MintCharge",
+    Velour: "Velour",
+    "Night Bell": "NightBell",
+    "Pocket Print": "PocketPrint",
+    "Lunar Bar": "LunarBar",
+    "Seat Meter": "SeatMeter",
+    "Clip Ticket": "ClipTicket",
+    "Key Reset": "KeyReset",
+    "Week Planner": "WeekPlanner",
+    "Summit Hero": "SummitHero",
+    "Route Chart": "RouteChart",
+    "Vocal Ribbon": "VocalRibbon",
+    "Ink Proof": "InkProof",
+    "Cut Loop": "CutLoop",
+    "Harbor Sheet": "HarborSheet",
+    "Trail Tree": "TrailTree",
+    "Quick Atlas": "QuickAtlas",
+    "Post Footer": "PostFooter",
+    "Note Composer": "NoteComposer",
     "Reel Roll": "ReelRoll",
     "Ion Burst": "IonBurst",
     "Zip Trail": "ZipTrail",
@@ -242,7 +272,7 @@ test("every code sample and prompt copies, mobile and desktop previews open", as
 test("phone viewport and narrow widths", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 })
   await page.goto("/")
-  await expect(page.locator("article")).toHaveCount(150)
+  await expect(page.locator("article")).toHaveCount(180)
   await page.evaluate(() => document.fonts.ready)
   await page.waitForTimeout(900)
   await page.screenshot({ path: "test-results/phone.jpg" })

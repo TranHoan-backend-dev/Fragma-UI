@@ -1,6 +1,12 @@
 # Fragma UI
 
-150 interactive interface examples for React and TypeScript. Browse by platform, try a component, then take its source, design tokens or an integration prompt into your project. The gallery supports English and Vietnamese.
+180 interactive interface examples for React and TypeScript. Browse by platform, try a component, then take its source, design tokens or an integration prompt into your project. The gallery supports English and Vietnamese.
+
+## RC14 · Spectrum
+
+Search for `spectrum` to try 30 new components. Every function now has at least two examples. **Access → Buttons** includes likes, press-and-hold, copy, download and notification actions. **Menu Bar → Bottom navigation** includes the new Petal Bar and Lunar Bar.
+
+Color is independent of theme. The swatches describe the initial preview, including prominent accents. A color may change during interaction. `palette` maps color families to representative hex values. These colors are for discovery and are not a replacement for the component's design tokens.
 
 ## RC13 · Find by function
 
@@ -126,7 +132,7 @@ node cli.mjs add sliding-tabs --rust --dir src
 To use the packaged CLI in another project, install the local release archive. The package contains the source templates and has no runtime npm dependencies.
 
 ```sh
-npm install -D ./fragma-ui-1.0.0-rc.13.tgz
+npm install -D ./fragma-ui-1.0.0-rc.14.tgz
 npx --no-install fragma-ui list
 npx --no-install fragma-ui add spring-menu
 ```

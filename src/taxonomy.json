@@ -557,5 +557,72 @@
       "en": "Metal",
       "vi": "Kim loại"
     }
+  },
+  "colors": {
+    "red": {
+      "en": "Red",
+      "vi": "Đỏ",
+      "hex": "#e3413c"
+    },
+    "orange": {
+      "en": "Orange",
+      "vi": "Cam",
+      "hex": "#ff873e"
+    },
+    "yellow": {
+      "en": "Yellow",
+      "vi": "Vàng",
+      "hex": "#ffda55"
+    },
+    "green": {
+      "en": "Green",
+      "vi": "Xanh lá",
+      "hex": "#80c747"
+    },
+    "teal": {
+      "en": "Teal",
+      "vi": "Xanh ngọc",
+      "hex": "#39d7c8"
+    },
+    "blue": {
+      "en": "Blue",
+      "vi": "Xanh dương",
+      "hex": "#4a86ed"
+    },
+    "purple": {
+      "en": "Purple",
+      "vi": "Tím",
+      "hex": "#ab76ef"
+    },
+    "pink": {
+      "en": "Pink",
+      "vi": "Hồng",
+      "hex": "#ff8bbb"
+    },
+    "brown": {
+      "en": "Brown",
+      "vi": "Nâu",
+      "hex": "#9c674e"
+    },
+    "cream": {
+      "en": "Cream",
+      "vi": "Kem",
+      "hex": "#f0dfbc"
+    },
+    "white": {
+      "en": "White",
+      "vi": "Trắng",
+      "hex": "#fbfbff"
+    },
+    "gray": {
+      "en": "Gray",
+      "vi": "Xám",
+      "hex": "#989ba6"
+    },
+    "black": {
+      "en": "Black",
+      "vi": "Đen",
+      "hex": "#1b1b20"
+    }
   }
 }

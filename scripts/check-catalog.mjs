@@ -45,6 +45,15 @@ for (const p of registry) {
   )
   for (const id of p.features)
     assert.equal(taxonomy.features[id]?.part, p.part, "Invalid feature " + id + " for " + p.id)
+  const palette = Object.entries(p.palette ?? {})
+  assert(
+    palette.length && new Set(Object.values(p.palette)).size === palette.length,
+    "Check palette for " + p.id,
+  )
+  for (const [id, hex] of palette) {
+    assert(Object.hasOwn(taxonomy.colors, id), "Missing color family " + id)
+    assert.match(hex, /^#[a-f0-9]{6}$/i)
+  }
   const slug = p.name.toLowerCase().replaceAll(" ", "-")
   assert(!slugs.has(slug), "Duplicate link " + slug)
   slugs.add(slug)

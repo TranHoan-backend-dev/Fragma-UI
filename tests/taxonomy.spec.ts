@@ -10,7 +10,8 @@ test("part, type, theme and language remain independent", async ({ page }) => {
   await expect(themes.getByRole("button")).toHaveCount(9)
   await part.getByText("Menu Bar").click()
   await type.selectOption("sidebar")
-  await expect(cards).toHaveCount(8)
+  await expect(cards).toHaveCount(9)
+  await expect(cards.locator(".title")).toContainText(["Trail Tree"])
   await themes.getByText("Glass").click()
   await expect(cards).toHaveCount(4)
   await expect(cards.locator(".title")).toHaveText([
@@ -30,7 +31,7 @@ test("part, type, theme and language remain independent", async ({ page }) => {
   await themes.getByText("Vũ trụ").click()
   await expect(cards).toHaveCount(0)
   await page.getByRole("button", { name: "Xóa lọc" }).click()
-  await expect(cards).toHaveCount(150)
+  await expect(cards).toHaveCount(180)
   await page.locator(".search input").fill("anh sang vu tru")
   await expect(page.locator('[data-piece="EventHorizon"]')).toHaveCount(1)
   await page.locator('[data-piece="EventHorizon"] .title').click()

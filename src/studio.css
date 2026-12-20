@@ -96,37 +96,119 @@
   border-color: var(--line);
   box-shadow: inset 0 0 0 1px var(--line);
 }
-[data-tone] {
-  display: inline-block;
+.paletteFilters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+.paletteFilters button {
+  display: grid;
+  place-items: center;
+  position: relative;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  transition: background-color 0.2s;
+}
+.paletteFilters button:first-child {
+  font-size: 13px;
+  color: var(--muted);
+  padding-inline: 10px;
+  width: auto;
+  border-radius: 9px;
+  margin-right: 3px;
+}
+.paletteFilters button:first-child[aria-pressed="true"] {
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.paletteFilters button:hover {
+  background: var(--hover);
+}
+.paletteFilters button[aria-pressed="true"]:not(:first-child) {
+  box-shadow: inset 0 0 0 1.5px var(--accent);
+}
+.paletteFilters i {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px #85859555;
+}
+.paletteFilters svg {
+  position: absolute;
+  color: white;
+  filter: drop-shadow(0 1px 2px #000);
+  stroke-width: 3;
   width: 16px;
   height: 16px;
+}
+.paletteFilters span {
+  font-size: 12px;
+  color: var(--text);
+  margin-left: 7px;
+}
+.cardName .swatches14 {
+  display: inline-flex;
+  align-items: center;
+  gap: 0;
+  padding: 0 1px;
+}
+.swatches14 i {
+  width: 12px;
+  height: 12px;
+  box-shadow:
+    inset 0 0 0 1px #8885,
+    0 0 0 1px var(--base);
   border-radius: 50%;
-  box-shadow: inset 0 0 0 1px #8885;
+  margin-left: -2px;
+}
+.swatches14 i:first-child {
+  margin: 0;
+}
+.themeFilters .themeIcon14 {
+  width: 15px;
+  height: 15px;
   flex: none;
 }
-[data-tone="glass"] {
-  background: linear-gradient(138deg, #b4ecff, #7995c8 28%, #efeaff 50%, #9e75ea 69%, #aaefff);
+.filterSummary .clearExtras14 {
+  color: var(--accent);
+  margin-left: 0;
+  font-weight: 640;
 }
-[data-tone="cosmos"] {
-  background: radial-gradient(at 35% 35%, white, #c5a5ff 9%, #7947ba 30%, #241351 68%, #527ddc);
-}
-[data-tone="light"] {
-  background: radial-gradient(at 40% 35%, white, #ffdc7a 22%, #fa6b34 65%, #810a32);
-}
-[data-tone="minimal"] {
-  background: linear-gradient(130deg, #f1eee5 48%, #898885 49%);
-}
-[data-tone="editorial"] {
-  background: linear-gradient(45deg, #ebbd84 45%, #c13e1c 46% 60%, #ffedcd 61%);
-}
-[data-tone="retro"] {
-  background: repeating-linear-gradient(0deg, #af4741 0 4px, #eea25c 4px 8px, #58c1bc 8px 12px);
-}
-[data-tone="playful"] {
-  background: linear-gradient(120deg, #ff96c6 48%, #fff46d 50%);
-}
-[data-tone="nature"] {
-  background: linear-gradient(135deg, #e6f28e, #76ce75 45%, #1a6656);
+@media (max-width: 640px) {
+  .paletteFilters {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 2px;
+  }
+  .paletteFilters button:not(:first-child) {
+    width: 100%;
+    height: 34px;
+    border-radius: 1em;
+  }
+  .paletteFilters button:first-child {
+    font-size: 12px;
+    padding: 0;
+    width: 100%;
+    margin-right: 0;
+  }
+  .paletteFilters span {
+    position: absolute;
+    right: 6px;
+    top: 2px;
+    color: var(--accent);
+  }
+  .paletteFilters i {
+    width: 20px;
+    height: 20px;
+  }
+  .filterSummary .clearExtras14 {
+    order: 4;
+    flex-basis: 100%;
+  }
 }
 .filterSummary {
   display: flex;
@@ -172,11 +254,7 @@
   color: var(--muted);
   font-size: 12px;
 }
-.cardName [data-tone] {
-  width: 10px;
-  height: 10px;
-  margin-left: 4px;
-}
+
 .identity {
   margin-right: auto;
   min-width: 0;
@@ -221,10 +299,7 @@
   .themeFilters button {
     padding-inline: 7px;
   }
-  .themeFilters i {
-    width: 13px;
-    height: 13px;
-  }
+
   .filterSummary {
     gap: 8px;
     font-size: 12px;
@@ -298,10 +373,6 @@
 @media (max-width: 359px) {
   .app .partFilters button:not(:first-child) svg {
     display: none;
-  }
-  .themeFilters i {
-    width: 10px;
-    height: 10px;
   }
 }
 .panel .devices {

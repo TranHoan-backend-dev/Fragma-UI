@@ -7,7 +7,7 @@ test("motion controls, scene transitions and split-flap time", async ({ page }) 
   page.on("pageerror", (e) => errors.push(e.message))
   await page.goto("/")
   await visitPreviews(page, "FluxOrb", "FlipClock")
-  await expect(page.locator("article")).toHaveCount(150)
+  await expect(page.locator("article")).toHaveCount(180)
   await page.evaluate(() => document.fonts.ready)
   await page
     .locator(".filters button")

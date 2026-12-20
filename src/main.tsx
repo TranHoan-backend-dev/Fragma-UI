@@ -18,6 +18,15 @@ import {
   Menu,
   SlidersHorizontal,
   Image as Landscape,
+  Check,
+  Layers,
+  Eclipse,
+  Sparkles,
+  Square,
+  Newspaper,
+  Radio,
+  Smile,
+  Leaf,
   ChevronDown,
   RotateCcw,
 } from "lucide-react"
@@ -29,6 +38,8 @@ import {
   features,
   type Feature,
   type Part,
+  colors,
+  type Color,
   type Theme,
   type Kind,
   pieces,
@@ -69,6 +80,17 @@ const icons = {
   background: Landscape,
 }
 const partIds = Object.keys(parts) as Part[]
+const themeIcons = {
+  glass: Layers,
+  cosmos: Eclipse,
+  light: Sparkles,
+  minimal: Square,
+  editorial: Newspaper,
+  retro: Radio,
+  playful: Smile,
+  nature: Leaf,
+}
+const colorIds = Object.keys(colors) as Color[]
 const themeIds = Object.keys(themes) as Theme[]
 const featureIds = Object.keys(features) as Feature[]
 const kindIds = Object.keys(kinds) as Kind[]
@@ -89,6 +111,7 @@ const keywords = new Map(
         p.kind === "account" ? "account tài khoản" : kinds[p.kind].en + " " + kinds[p.kind].vi,
         ...p.features.flatMap((id) => [features[id].en, features[id].vi]),
         ...p.themes.flatMap((t) => [themes[t].en, themes[t].vi]),
+        p.edition === 14 ? "spectrum rc14" : "",
         p.edition === 12 ? "kinetic rc12 vfx animation transition hiệu ứng chuyển cảnh" : "",
         p.edition === 11 || p.id === "CipherOtp" ? "keylight rc11" : "",
         p.edition === 9
@@ -99,6 +122,11 @@ const keywords = new Map(
               ? "rc6"
               : "",
         p.part === "menu" ? "navigation điều hướng" : "",
+        p.kind === "button"
+          ? "button butom nút bấm"
+          : p.kind === "dock"
+            ? "bottom nav thanh dưới"
+            : "",
         p.part === "access" ? "controls điều khiển phụ kiện" : "",
         p.themes.includes("glass") ? "liquid soft chất lỏng" : "",
         p.part === "background" ? "motion vfx chuyển động nền" : "",
@@ -198,6 +226,7 @@ function App() {
   const [kind, setKind] = useState<Kind | "">("")
   const [feature, setFeature] = useState<Feature | "">("")
   const [expanded, expand] = useState(false)
+  const [color, setColor] = useState<Color | "">("")
   const [style, setStyle] = useState<Theme | "">("")
   const [query, search] = useState("")
   const [technology, setTechnology] = useState("")
@@ -274,11 +303,14 @@ function App() {
     platform("")
     setTechnology("")
     choosePart("")
+    setColor("")
     setStyle("")
     search("")
   }
-  const words = normalize(query.trim()).split(/\s+/)
-  const active = !!(part || style || device || technology || query)
+  const normalized = normalize(query.trim())
+  const buttonQuery = ["button", "buttons", "butom", "nut bam"].includes(normalized)
+  const words = normalized.split(/\s+/)
+  const active = !!(part || style || color || device || technology || query)
   const candidates = pieces.filter(
     (p) =>
       (!technology ||
@@ -287,8 +319,11 @@ function App() {
       (!onlySaved || saved.includes(p.id)) &&
       (!part || part === p.part) &&
       (!kind || kind === p.kind) &&
+      (!color || p.palette[color]) &&
       (!style || p.themes.includes(style)) &&
-      words.every((word) => keywords.get(p.id)!.includes(word)),
+      (buttonQuery
+        ? p.kind === "button"
+        : words.every((word) => keywords.get(p.id)!.includes(word))),
   )
   // Exclude the current function from the counts so users can switch directly.
   const counts = new Map<Feature, number>()
@@ -306,6 +341,13 @@ function App() {
   const shownFeatures = choices.filter((id, i) => expanded || i < limit || id === feature)
   const visible = feature ? candidates.filter((p) => p.features.includes(feature)) : candidates
   const startSignedIn = feature === "logout"
+  const buttonScope = feature === "buttons" || kind === "button" || buttonQuery
+  const allButtons = pieces.filter((p) => p.kind === "button").length
+  function showAllButtons() {
+    browse(false)
+    choosePart("access")
+    setFeature("buttons")
+  }
   const savedLabel = vi ? "Đã lưu" : "Saved"
   return (
     <div className={"app" + (light ? " light" : "")}>
@@ -480,16 +522,41 @@ function App() {
               <button aria-pressed={!style} onClick={() => setStyle("")}>
                 {vi ? "Tất cả" : "All"}
               </button>
-              {themeIds.map((id) => (
+              {themeIds.map((id) => {
+                const Icon = themeIcons[id]
+                return (
+                  <button
+                    key={id}
+                    aria-pressed={style === id}
+                    onClick={() => setStyle(id === style ? "" : id)}
+                  >
+                    <Icon aria-hidden="true" className="themeIcon14" />
+                    {themes[id][lang]}
+                  </button>
+                )
+              })}
+            </div>
+          </div>
+          <div className="filterRow paletteRow">
+            <b id="paletteLabel">{vi ? "Màu sắc" : "Color"}</b>
+            <div className="paletteFilters" role="group" aria-labelledby="paletteLabel">
+              <button aria-pressed={!color} onClick={() => setColor("")}>
+                {vi ? "Tất cả" : "All"}
+              </button>
+              {colorIds.map((id) => (
                 <button
                   key={id}
-                  aria-pressed={style === id}
-                  onClick={() => setStyle(id === style ? "" : id)}
+                  type="button"
+                  aria-pressed={id === color}
+                  aria-label={colors[id][lang]}
+                  title={colors[id][lang]}
+                  onClick={() => setColor(id === color ? "" : id)}
                 >
-                  <i aria-hidden="true" data-tone={id} />
-                  {themes[id][lang]}
+                  <i style={{ background: colors[id].hex }} />
+                  {id === color && <Check aria-hidden="true" />}
                 </button>
               ))}
+              {color && <span>{colors[color][lang]}</span>}
             </div>
           </div>
           {active && (
@@ -513,6 +580,11 @@ function App() {
               <span role="status">
                 {visible.length} {vi ? "mẫu" : visible.length === 1 ? "result" : "results"}
               </span>
+              {buttonScope && visible.length < allButtons && (
+                <button className="clearExtras14" onClick={showAllButtons}>
+                  {vi ? "Xem cả " + allButtons + " nút" : "Show all " + allButtons + " buttons"}
+                </button>
+              )}
               <button onClick={resetFilters}>
                 <RotateCcw />
                 {vi ? "Xóa lọc" : "Reset filters"}
@@ -557,7 +629,17 @@ function App() {
                     </button>
                     <small>
                       {parts[piece.part][lang]}
-                      <i aria-hidden="true" data-tone={style || piece.themes[0]} />
+                      <span className="swatches14">
+                        {(Object.keys(piece.palette) as Color[]).map((id) => (
+                          <i
+                            key={id}
+                            style={{ backgroundColor: piece.palette[id] }}
+                            title={colors[id][lang] + " · " + piece.palette[id]}
+                            aria-label={colors[id][lang]}
+                            role="img"
+                          />
+                        ))}
+                      </span>
                       {themes[style || piece.themes[0]][lang]}
                     </small>
                   </div>

@@ -20,7 +20,7 @@ test("Kinetic buttons are in Access and keep focus through a reduced motion roun
   await page.locator(".partFilters").getByText("Access", { exact: true }).click()
   const kind = page.getByLabel("Component type")
   await kind.selectOption("button")
-  await expect(page.locator("article")).toHaveCount(15)
+  await expect(page.locator("article")).toHaveCount(23)
   await expect(page.locator('[data-piece="WarpDrive"]')).toHaveCount(1)
   await page.locator(".search input").fill("kinetic")
   await expect(page.locator("article")).toHaveCount(10)
@@ -55,6 +55,8 @@ test("widgets, date pickers, switches and actions do not appear as headers or ba
   const ids = () => page.locator("article").evaluateAll((els) => els.map((e) => e.dataset.piece))
   await selectPart("Header")
   expect(await ids()).toEqual([
+    "MarketHeader",
+    "GrooveHeader",
     "IndexHeader",
     "LucentHeader",
     "GlacierHeader",
