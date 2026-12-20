@@ -79,10 +79,10 @@ export default function ParticleRelay({
   }, [auto, stage, speed, paused])
   const points = useRef(new Float32Array(840 * 2))
   const state = useRef({ t: -1 })
-  const labels = ["Gather", "Scan", "Reason", "Ready"]
+  const labels = ["Koi", "Tide", "Shell", "Lotus"]
   const ref = useFrames(
     (ctx, w, h, t) => {
-      const { cos, sin, PI, sqrt } = Math
+      const { cos, sin, PI } = Math
       const m = state.current
 
       const dt = m.t < 0 ? 0 : t - m.t
@@ -94,63 +94,50 @@ export default function ParticleRelay({
       const s = Math.min(w / 340, h / 186)
       ctx.translate(w / 2, h / 2)
       ctx.scale(s, s)
-      ctx.globalCompositeOperation = "lighter"
-      const rgb = ["151,183,255", "116,230,231", "223,162,255", "165,255,182"][stage]
-      const glow = ctx.createRadialGradient(0, 0, 0, 0, 0, 110)
-      glow.addColorStop(0, "rgba(" + rgb + ",.13)")
-      glow.addColorStop(1, "rgba(" + rgb + ",0)")
-      ctx.fillStyle = glow
-      ctx.fillRect(-110, -110, 220, 220)
-      ctx.fillStyle = "rgb(" + rgb + ")"
+
+      const ink = ["#c33b1a", "#00667c", "#573b86", "#a8004c"][stage]
       for (let i = 0; i < 840; i++) {
-        const u = i / 840,
-          a = i * 2.399963 + t * 0.6
+        const u = (i % 42) / 41,
+          v = Math.floor(i / 42) / 19
+        const a = u * PI * 2,
+          b = v * 2 - 1
         let x = 0,
-          y = 0,
-          z = 0
+          y = 0
         if (stage === 0) {
-          const v = 2 * u - 1,
-            r = sqrt(1 - v * v) * (64 + 6 * sin(t * 2 + 9 * v))
-          const angle = a + sin(3 * v + t)
-          x = r * cos(angle)
-          y = v * 65
-          z = sin(angle) * 0.95
-        } else if (stage === 1) {
-          x = ((i % 42) - 20.5) * 4.9
-          const wave = cos(x * 0.04 + t * 2.6)
-          y = (Math.floor(i / 42) - 9.5) * (2 + 3 * (wave + 1))
-          z = 1 - 1.8 * Math.abs(x / 101 - sin(t * 2))
-        } else if (stage === 2) {
-          const b = u * PI * 2 + t * 0.4
-          const r = 55 + 19 * cos(3 * b + t * 1.5)
-          x = r * cos(2 * b) + sin(a) * 5
-          y = r * sin(2 * b) * 0.87 + cos(a) * 5
-          z = sin(3 * b + t * 1.5)
-        } else {
-          if (i < 500) {
-            const v = i / 500
-            x = v < 0.4 ? -38 + v * 70 : -10 + (v - 0.4) * 83
-            y = v < 0.4 ? 0 + v * 67 : 26.8 - (v - 0.4) * 98
-            x += sin(a) * 5
-            y += cos(a) * 5
-            z = 0.65
-          } else {
-            x = (64 + sin(a) * 2) * sin(u * 31.416 + t * 0.28)
-            y = (64 + sin(a) * 2) * cos(u * 31.416 + t * 0.28)
-            z = cos(u * 25 + t)
+          // Twenty contours travel through the body and fan into a forked tail.
+          const taper =
+            u < 0.75 ? Math.pow(Math.sin((u * PI) / 0.75), 0.73) * 37 + 2 : (u - 0.75) * 158 + 2
+          x = 104 - u * 204 + Math.abs(b) * Math.max(0, u - 0.74) * -55
+          y = taper * b + Math.sin(u * 7 - t * 2) * u * 18
+          if (i >= 756) {
+            const f = ((i - 756) % 42) / 42
+            x = 53 - 57 * f
+            y = (i >= 798 ? 1 : -1) * (14 + 31 * Math.sin(f * 2.35)) + Math.sin(t * 2) * 4
           }
+        } else if (stage === 1) {
+          x = (u - 0.5) * 250
+          y = b * 33 + Math.sin(a * 1.4 + t + v * 2) * 23 + Math.cos(a * 3 - t * 1.8) * 9
+        } else if (stage === 2) {
+          const phi = u * PI * 5 + t * 0.4 + v * 0.08
+          const r = (6 + v * 19) * Math.exp(u * 1.31)
+          x = r * Math.cos(phi)
+          y = r * Math.sin(phi) * 0.88
+        } else {
+          const angle = Math.floor(i / 42) * PI * 0.1 + t * 0.13
+          const len = (v < 0.5 ? 72 : 55) + Math.sin(angle * 3 + t) * 12
+          const l = len * Math.sin(u * PI)
+          x = l * cos(angle) + sin(a) * 16 * sin(angle)
+          y = l * sin(angle) - sin(a) * 16 * cos(angle)
         }
-        const k = i * 2
-        const p = points.current
-        p[k] += (x - p[k]) * smooth
-        p[k + 1] += (y - p[k + 1]) * smooth
-        const radius = 1.41 + 0.65 * z + 0.38 * cos(i + t * 2)
-        ctx.globalAlpha = Math.max(0.12, 0.6 + 0.36 * z)
-        ctx.fillRect(p[k], p[k + 1], radius, radius)
-        if (i % 7 === 0) {
-          ctx.globalAlpha = 0.09
-          ctx.fillRect(p[k] - 1.5, p[k + 1] - 1.5, 5, 5)
-        }
+        const px = i * 2,
+          p = points.current
+        p[px] += (x - p[px]) * smooth
+        p[px + 1] += (y - p[px + 1]) * smooth
+        ctx.fillStyle = i % 7 === 0 ? "#d58917" : ink
+        ctx.globalAlpha = 0.7 + 0.29 * sin(2 * v + t * 1.5)
+        ctx.beginPath()
+        ctx.arc(p[px], p[px + 1], 1.28 + 0.68 * cos(a + t + v), 0, PI * 2)
+        ctx.fill()
       }
     },
     paused,
@@ -158,6 +145,7 @@ export default function ParticleRelay({
   )
   return (
     <div className="fg-particlerelay">
+      <small>FRAGMA &nbsp; / &nbsp; DOT STUDIES &nbsp; 0{stage + 1}</small>
       <canvas ref={ref} aria-hidden="true" />
       <nav aria-label="Particle stages">
         {labels.map((name, i) => (
@@ -177,28 +165,125 @@ export default function ParticleRelay({
           type="button"
           aria-label={auto ? "Pause sequence" : "Run sequence"}
           onClick={() => {
-            if (!auto) select(0)
+            if (!auto && stage === 3) select(0)
             cycle(!auto)
           }}
         >
           {auto ? <Pause size={14} /> : <Play size={14} />}
         </button>
       </nav>
+
       <style>{`
-.fg-particlerelay{
-position:relative;isolation:isolate;display:grid;place-items:center;overflow:hidden;container-type:size;width:100%;height:100%;min-height:180px;font:500 14px/1.35 "Inter Variable",system-ui,sans-serif;color:#fff;
-& *{box-sizing:border-box}& button,& input{font:inherit;color:inherit;border:0;background:none;padding:0}& button{cursor:pointer;display:flex;align-items:center;justify-content:center}& button:focus-visible,& input:focus-visible{outline:2px solid #3885ff;outline-offset:2px}
+.fg-particlerelay {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  container-type: size;
+  width: 100%;
+  height: 100%;
+  min-height: 180px;
+  font:
+    500 14px/1.3 "Inter Variable",
+    system-ui,
+    sans-serif;
+  color: #fff;
+  & * {
+    box-sizing: border-box;
+  }
+  & button,
+  & input {
+    font: inherit;
+    color: inherit;
+    border: 0;
+    background: none;
+    padding: 0;
+    min-width: 0;
+  }
+  & button {
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.54em;
+    transition:
+      background-color 0.24s,
+      color 0.24s;
+  }
+  & button:disabled {
+    opacity: 0.4;
+    cursor: default;
+  }
+  & :focus-visible {
+    outline: 2px solid #39a5ff;
+    outline-offset: 2px;
+  }
+  & input[type="range"] {
+    cursor: pointer;
+    margin: 0;
+  }
+  & svg.lucide {
+    width: 1.36em;
+    height: 1.36em;
+    flex: none;
+  }
+  & section {
+    position: relative;
+    font-size: clamp(9px, min(3.36cqw, 5cqh), 26px);
+  }
 
-background:radial-gradient(ellipse at center,#121522,#050609 73%);
-& canvas{width:100%;height:75%;position:absolute;top:0;pointer-events:none}
-& nav{display:flex;position:absolute;bottom:8%;background:#12121b;border-radius:50px;box-shadow:inset 0 1px 1px #fff2;gap:2px;padding:4px}
-& button{height:clamp(30px,11cqh,48px);border-radius:40px;padding:0 clamp(6px,2.55cqw,21px);font-size:clamp(10px,3cqw,16px);color:#bbbcc5;transition:color .24s,background calc(.35s / var(--fg-rate,1))}
-& button[aria-pressed=true]{background:#eef3ff;color:#101117}
-& button:last-child{border-left:1px solid #fff2}
-
+  background:
+    radial-gradient(#55402e16 0.6px, transparent 0.8px) 0 0/6px 6px,
+    #f9efdc;
+  color: #321f16;
+  & small {
+    position: absolute;
+    top: 6%;
+    letter-spacing: 0.12em;
+    font: 600 clamp(9px, 2.55cqw, 16px) monospace;
+  }
+  & canvas {
+    width: 100%;
+    height: 68%;
+    position: absolute;
+    top: 10%;
+    pointer-events: none;
+  }
+  & nav {
+    display: flex;
+    align-items: center;
+    position: absolute;
+    bottom: 6%;
+    gap: 0.3em;
+    font-size: clamp(10px, 3.23cqw, 20px);
+  }
+  & button {
+    height: 2.7em;
+    min-width: 4.25em;
+    border-bottom: 2px solid transparent;
+  }
+  & button[aria-pressed="true"] {
+    border-color: #b33b23;
+    color: #b33b23;
+    font-weight: 750;
+  }
+  & button:last-child {
+    min-width: 2.8em;
+    border-radius: 50%;
+    background: #29211c;
+    color: #fff;
+  }
 }
 
-@media(prefers-reduced-motion:reduce){.fg-particlerelay *,.fg-particlerelay *::before,.fg-particlerelay *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media (prefers-reduced-motion: reduce) {
+  .fg-particlerelay *,
+  .fg-particlerelay *::before,
+  .fg-particlerelay *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
 `}</style>
     </div>
   )

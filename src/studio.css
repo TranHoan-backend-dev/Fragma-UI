@@ -398,3 +398,10 @@ article:has(.previewAction) {
 .cinema .fg-glaciermap .zoom {
   right: max(7%, 72px);
 }
+
+.cinema .fg-lightconsole .top {
+  padding-right: 50px;
+}
+.cinema .fg-foliostack .full svg {
+  right: max(24px, 5vw);
+}

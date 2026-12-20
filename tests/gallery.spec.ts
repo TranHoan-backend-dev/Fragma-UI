@@ -13,6 +13,7 @@ test("gallery, filtering, preferences and saved items", async ({ page }) => {
     await expect(cards).toHaveCount(
       (
         {
+          "Reworked · 8": 8,
           "New · 32": 32,
           Glass: 41,
           "App Shells": 12,

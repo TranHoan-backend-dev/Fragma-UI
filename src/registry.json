@@ -1,5 +1,130 @@
 [
   {
+    "id": "LightConsole",
+    "name": "Light Console",
+    "group": 9,
+    "glass": true,
+    "background": "immersive",
+    "behavior": "Move five lights on a floor plan with a pointer or arrow keys. Adjust the selected intensity and white point, save a preset per room or recall it. Simulation only.",
+    "vi": "Kéo năm điểm sáng trên mặt bằng hoặc dùng phím mũi tên. Chỉnh cường độ từng đèn, đổi nhiệt độ màu, lưu và gọi lại cảnh từng phòng. Dữ liệu mô phỏng.",
+    "size": "540 × 360",
+    "devices": [
+      "Mobile",
+      "Web",
+      "Desktop"
+    ],
+    "edition": 7
+  },
+  {
+    "id": "FrostTrace",
+    "name": "Frost Trace",
+    "group": 4,
+    "glass": true,
+    "background": "immersive",
+    "behavior": "Scrub 24 sample readings on a temperature histogram to grow a six-arm ice crystal or reveal the sun. Tap the reading to switch units.",
+    "vi": "Kéo qua 24 cột nhiệt độ mẫu để nuôi tinh thể sáu nhánh hoặc làm lộ mặt trời. Chạm nhiệt độ để đổi đơn vị.",
+    "size": "540 × 360",
+    "devices": [
+      "Mobile",
+      "Web",
+      "Desktop"
+    ],
+    "edition": 7
+  },
+  {
+    "id": "MorphRail",
+    "name": "Morph Rail",
+    "group": 2,
+    "glass": true,
+    "background": "immersive",
+    "behavior": "Move along five stations on a workspace rail using the arrow keys or tap. Fold the rail and watch the route diagram change.",
+    "vi": "Chọn một trong năm trạm bằng cách chạm hoặc dùng phím mũi tên. Thu gọn thanh bên và xem sơ đồ tuyến đổi theo mục đang chọn.",
+    "size": "540 × 360",
+    "devices": [
+      "Desktop",
+      "Web"
+    ],
+    "edition": 7
+  },
+  {
+    "id": "VoiceAtlas",
+    "name": "Voice Atlas",
+    "group": 8,
+    "background": "immersive",
+    "behavior": "Choose among eight numbered voice states on a polar scope, adjust gain or enlarge the moving contours. No microphone is used.",
+    "vi": "Chọn một trong tám trạng thái giọng nói trên mặt đo, chỉnh biên độ hoặc phóng to đường sóng. Không dùng micro.",
+    "size": "540 × 360",
+    "devices": [
+      "Mobile",
+      "Web",
+      "Desktop"
+    ],
+    "edition": 7
+  },
+  {
+    "id": "FolioStack",
+    "name": "Folio Stack",
+    "group": 4,
+    "glass": true,
+    "background": "immersive",
+    "behavior": "Browse three film collections. Select a thumbnail on the filmstrip, enlarge the slide, then use left and right arrows to change photos.",
+    "vi": "Duyệt ba bộ phim ảnh. Chọn ảnh trên dải phim, mở lớn rồi dùng phím mũi tên trái và phải để đổi ảnh.",
+    "size": "540 × 360",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "edition": 7
+  },
+  {
+    "id": "RakedSound",
+    "name": "Raked Sound",
+    "group": 4,
+    "glass": true,
+    "background": "immersive",
+    "behavior": "Start a twin-reel cassette to play three local synthesized loops. Switch tracks and adjust the volume.",
+    "vi": "Bật máy cassette hai cuộn để nghe ba bản nhạc tổng hợp cục bộ. Đổi bài và chỉnh âm lượng.",
+    "size": "540 × 360",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "edition": 7
+  },
+  {
+    "id": "ReedGlass",
+    "name": "Reed Glass",
+    "group": 6,
+    "glass": true,
+    "background": "immersive",
+    "behavior": "Sweep across a photo to turn concentric prism rings in opposite directions. Tap to switch prints.",
+    "vi": "Rê hoặc kéo qua ảnh để xoay các vòng lăng kính đồng tâm theo hai chiều ngược nhau. Chạm để đổi ảnh.",
+    "size": "540 × 360",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "edition": 7
+  },
+  {
+    "id": "ParticleRelay",
+    "name": "Particle Relay",
+    "group": 8,
+    "background": "immersive",
+    "behavior": "Morph 840 ink dots between a koi, a tide, a spiral shell and a lotus. Choose a shape or play the sequence.",
+    "vi": "Biến 840 chấm mực thành cá chép, sóng, vỏ ốc và hoa sen. Chọn một hình hoặc phát cả chuỗi.",
+    "size": "540 × 360",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "edition": 7
+  },
+  {
     "id": "RippleType",
     "name": "Ripple Type",
     "group": 6,
@@ -478,123 +603,6 @@
       "Desktop"
     ],
     "edition": 6
-  },
-  {
-    "id": "LightConsole",
-    "name": "Light Console",
-    "group": 9,
-    "glass": true,
-    "background": "immersive",
-    "behavior": "Mix five light beams, tune the color temperature and switch room presets. Save or recall a custom look per room. Simulation only.",
-    "vi": "Kéo năm luồng sáng, đổi nhiệt độ màu và chọn cảnh. Lưu hoặc gọi lại một cảnh riêng trong mỗi phòng. Mẫu mô phỏng ánh sáng.",
-    "size": "600 × 352",
-    "devices": [
-      "Mobile",
-      "Web",
-      "Desktop"
-    ]
-  },
-  {
-    "id": "VoiceAtlas",
-    "name": "Voice Atlas",
-    "group": 8,
-    "background": "immersive",
-    "behavior": "Select one of eight animated voice states to enlarge it. Tap again to return. Simulated levels, no microphone or recording.",
-    "vi": "Chạm để phóng to một trong tám trạng thái giọng nói. Chạm lại để thu gọn. Biên độ mô phỏng, không dùng micro hay ghi âm.",
-    "size": "660 × 420",
-    "devices": [
-      "Mobile",
-      "Web",
-      "Desktop"
-    ]
-  },
-  {
-    "id": "FolioStack",
-    "name": "Folio Stack",
-    "group": 4,
-    "glass": true,
-    "background": "immersive",
-    "behavior": "Open a frosted folder and fan its photos out on springs. Choose a print to enlarge it and browse the collection.",
-    "vi": "Mở bìa kính mờ để ảnh bung ra theo từng nhịp. Chọn ảnh để xem lớn rồi duyệt bộ sưu tập.",
-    "size": "580 × 360",
-    "devices": [
-      "Web",
-      "Mobile",
-      "Desktop"
-    ]
-  },
-  {
-    "id": "RakedSound",
-    "name": "Raked Sound",
-    "group": 4,
-    "glass": true,
-    "background": "immersive",
-    "behavior": "Play a procedural ambient loop, choose a soundscape and adjust its volume over a rippled sand garden. Sound starts on play only.",
-    "vi": "Chọn khung cảnh, nhấn phát để nghe nhạc nền tổng hợp rồi chỉnh âm lượng trên vườn cát gợn sóng.",
-    "size": "580 × 360",
-    "devices": [
-      "Web",
-      "Mobile",
-      "Desktop"
-    ]
-  },
-  {
-    "id": "FrostTrace",
-    "name": "Frost Trace",
-    "group": 4,
-    "glass": true,
-    "background": "immersive",
-    "behavior": "Scrub a sample temperature curve to grow or melt ice crystals at the glass edges. Change temperature units.",
-    "vi": "Kéo dọc biểu đồ nhiệt độ mẫu để tinh thể băng mọc hoặc tan ở rìa kính. Chạm số nhiệt độ để đổi đơn vị.",
-    "size": "360 × 410",
-    "devices": [
-      "Mobile",
-      "Web",
-      "Desktop"
-    ]
-  },
-  {
-    "id": "MorphRail",
-    "name": "Morph Rail",
-    "group": 2,
-    "glass": true,
-    "background": "immersive",
-    "behavior": "Select a workspace row to move a continuous rounded notch, or fold the glass rail into icons.",
-    "vi": "Chuyển mục để di chuyển đường lượn liền khối. Thu gọn thanh bên kính thành dải biểu tượng.",
-    "size": "248 × 318",
-    "devices": [
-      "Desktop",
-      "Web"
-    ]
-  },
-  {
-    "id": "ReedGlass",
-    "name": "Reed Glass",
-    "group": 6,
-    "glass": true,
-    "background": "immersive",
-    "behavior": "Sweep across a fluted optical panel to reveal the original print under the ridges. Tap to change photos.",
-    "vi": "Rê hoặc kéo ngang qua kính sọc để lộ ảnh gốc dưới từng rãnh. Chạm để đổi ảnh.",
-    "size": "480 × 320",
-    "devices": [
-      "Web",
-      "Mobile",
-      "Desktop"
-    ]
-  },
-  {
-    "id": "ParticleRelay",
-    "name": "Particle Relay",
-    "group": 8,
-    "background": "immersive",
-    "behavior": "Animate an assistant status with particles that gather, scan, spiral and settle into a check. Tap a step or replay the sequence.",
-    "vi": "Chọn bước hoặc chạy lại chu trình để hạt sáng tụ lại, quét, xoáy rồi ghép thành dấu xác nhận.",
-    "size": "540 × 360",
-    "devices": [
-      "Web",
-      "Mobile",
-      "Desktop"
-    ]
   },
   {
     "id": "LagoonTabs",

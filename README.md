@@ -2,7 +2,19 @@
 
 100 interactive interface examples for React and TypeScript. Browse by platform, try a component, then take its source, design tokens or an integration prompt into your project. The gallery supports English and Vietnamese.
 
-## New in RC6
+## RC7 · Reworked
+
+Choose **Reworked · 8** or **Thiết kế lại · 8**. The same eight React exports and CLI names now render new designs. All eight are listed first. Total catalog size remains 100.
+
+- **Light Console** places five lamps on a floor plan. Drag a number or use its arrow keys, then edit brightness and white point. The saved look includes positions in the running demo. The existing callbacks report the levels and color temperature.
+- **Frost Trace** uses a 24-hour sample histogram to transform a six-armed crystal into a sun. **Morph Rail** pairs a collapsible navigation line with a route diagram.
+- **Voice Atlas** uses one polar display. Choose a number for a voice mode, adjust gain or enlarge the scope. The standalone VoiceGlyph still supports amplitude and mode.
+- **Folio Stack** is a filmstrip viewer. Choose a slide and press the large image for detail. **Raked Sound** plays three synthesized tracks from a twin-reel cassette deck.
+- **Reed Glass** rotates concentric prisms over landscapes. **Particle Relay** draws a koi, tide, shell and lotus from 840 ink dots.
+
+These replace the previous layouts. If you used custom styles targeting internal markup or automated interactions, update those selectors. None of the lighting, weather or voice examples connect to hardware or live data.
+
+## RC6
 
 Use **New · 32** (Vietnamese **Mới · 32**) to browse the additions. Combine the collection with a device or text search. **Glass** now includes 41 examples. The **App Shells** category includes 12.
 
@@ -12,13 +24,6 @@ Use **New · 32** (Vietnamese **Mới · 32**) to browse the additions. Combine 
 - **Stack Board** supports drag, click and undo. **Drift Inbox** supports swipe and undo. **Crystal Files** is a mock file picker. **Solar Planner** uses fixed UTC offsets. **Glacier Map**, **Island Score**, **Ribbon Trim** and **Courier Lane** use illustrative routes, scores, stills and delivery data.
 
 Each new sample includes standalone React/TypeScript, design settings and English/Vietnamese prompts. Rust remains available for Sliding Tabs. Run the default CLI export from the repository with `node cli.mjs add ripple-type`.
-
-## RC5
-
-- **Light Console** has five adjustable channels, a temperature curve, three rooms and three lighting presets. Save a look in each room and recall it while the demo is mounted. Use `onChange` and `onSave` for application state. This demo has no device connection.
-- **Voice Atlas** has eight animated states. Click one to focus and again to return to the grid. You can also import the named `VoiceGlyph` export and supply a mode and an amplitude. These are visuals only. No recording, microphone or speech recognition is involved.
-- **Folio Stack** opens a fan of prints. **Raked Sound** synthesizes audio locally on request. **Frost Trace** uses sample temperature data. **Morph Rail** moves a curved selection between workspace rows. **Reed Glass** bends a photo through vertical lenses. **Particle Relay** illustrates four assistant states.
-- The demos use original code. The linked photos in the standalone component exports require a network connection. The offline gallery embeds the images.
 
 ## RC4
 

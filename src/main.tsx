@@ -90,6 +90,7 @@ function App() {
     const category = categories[p.group]
     const keywords = [
       p.name,
+      p.edition === 7 ? "reworked thiết kế lại" : "",
       p.id,
       category.en,
       category.vi,
@@ -102,7 +103,13 @@ function App() {
       (!device || p.devices.includes(device)) &&
       (!onlySaved || saved.includes(p.id)) &&
       (group === -1 ||
-        (group === -2 ? p.glass : group === -3 ? p.edition === 6 : group === p.group)) &&
+        (group === -4
+          ? p.edition === 7
+          : group === -2
+            ? p.glass
+            : group === -3
+              ? p.edition === 6
+              : group === p.group)) &&
       normalize(query.trim())
         .split(/\s+/)
         .every((word) => normalize(keywords).includes(word))
@@ -199,17 +206,19 @@ function App() {
           </div>
         </div>
         <div className="filters">
-          {[-1, -3, -2, 7, 6, 8, 9, 0, 1, 2, 3, 4, 5].map((i) => {
+          {[-1, -4, -3, -2, 7, 6, 8, 9, 0, 1, 2, 3, 4, 5].map((i) => {
             const { icon: Icon, ...labels } =
-              i === -3
-                ? { en: "New · " + recent.length, vi: "Mới · " + recent.length, icon: Sparkles }
-                : i === -2
-                  ? { en: "Glass", vi: "Kính", icon: Droplets }
-                  : (categories[i] ?? {
-                      en: "All",
-                      vi: "Tất cả",
-                      icon: LayoutGrid,
-                    })
+              i === -4
+                ? { en: "Reworked · 8", vi: "Thiết kế lại · 8", icon: Sparkles }
+                : i === -3
+                  ? { en: "New · " + recent.length, vi: "Mới · " + recent.length, icon: Sparkles }
+                  : i === -2
+                    ? { en: "Glass", vi: "Kính", icon: Droplets }
+                    : (categories[i] ?? {
+                        en: "All",
+                        vi: "Tất cả",
+                        icon: LayoutGrid,
+                      })
             return (
               <button key={i} aria-pressed={group === i} onClick={() => filter(i)}>
                 <Icon />
@@ -221,13 +230,10 @@ function App() {
         <div className="grid">
           {visible.map((piece) => {
             const marked = saved.includes(piece.id)
-            const shell =
-              piece.edition === 6 ||
-              piece.group === 7 ||
-              ["LightConsole", "VoiceAtlas", "FrostTrace", "ParticleRelay"].includes(piece.id)
+            const shell = piece.edition !== undefined || piece.group === 7
             const enlarge = (
               <button
-                className={piece.edition === 6 ? "icon previewAction" : "float expand"}
+                className={piece.edition !== undefined ? "icon previewAction" : "float expand"}
                 aria-label={"Preview " + piece.name}
                 onClick={() => open({ piece, tab: 0 })}
               >
@@ -249,14 +255,14 @@ function App() {
                 <div className="frame">
                   <Stage piece={piece} paused={!!detail} />
                   {!shell && bookmark}
-                  {piece.edition !== 6 && enlarge}
+                  {piece.edition === undefined && enlarge}
                 </div>
                 <div className="meta">
                   <button className="title" onClick={() => open({ piece, tab: 0 })}>
                     {piece.name}
                   </button>
                   <span>{categories[piece.group][lang]}</span>
-                  {piece.edition === 6 && enlarge}
+                  {piece.edition !== undefined && enlarge}
                   {shell && bookmark}
                   <button
                     className="icon source"

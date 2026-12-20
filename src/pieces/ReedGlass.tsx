@@ -38,30 +38,35 @@ export default function ReedGlass({
       center.current += (target - center.current) * (still ? 1 : 1 - Math.exp(-10 * dt))
       const w = canvas.width,
         h = canvas.height
-      const pitch = Math.max(12, Math.round(w / 31))
+
+      // A circular stack of nested prisms samples alternating angles of the print.
+      const cx = w * (0.5 + 0.26 * center.current),
+        cy = h * 0.49
+      const radius = Math.min(w * 0.33, h * 0.405)
       ctx.drawImage(pane, 0, 0)
-      // Reconstruct a row of convex cylindrical lenses, leaving a clear aperture under the pointer.
-      for (let x = 0; x < w; x += pitch) {
-        const gap = Math.abs((x + pitch * 0.5) / w - center.current)
-        const blend = Math.min(1, Math.max(0, (gap - 0.11) / 0.2))
-        const power = blend * blend * (3 - 2 * blend)
-        if (power < 0.002) continue
-        const height = h * (1 + 0.047 * power)
-        for (let j = 0; j < pitch; j += 2) {
-          const s = (2 * (j + 1)) / pitch - 1
-          const sx = Math.max(0, Math.min(w - 2, x + j - pitch * 0.43 * s * Math.abs(s) * power))
-          ctx.drawImage(pane, sx, 0, 2, h, x + j, (h - height) * 0.5, 2, height)
-        }
-        const g = ctx.createLinearGradient(x, 0, x + pitch, 0)
-        g.addColorStop(0, "#0b0c14a6")
-        g.addColorStop(0.19, "#0e0b1638")
-        g.addColorStop(0.7, "#ffffff06")
-        g.addColorStop(0.91, "#fff4")
-        g.addColorStop(1, "#fff9")
-        ctx.globalAlpha = power
-        ctx.fillStyle = g
-        ctx.fillRect(x, 0, pitch, h)
-        ctx.globalAlpha = 1
+      for (let i = 0; i < 12; i++) {
+        const r = radius * (1 - i * 0.069)
+        ctx.save()
+        ctx.translate(cx, cy)
+        ctx.beginPath()
+        ctx.arc(0, 0, r, 0, Math.PI * 2)
+        ctx.clip()
+        const rotation = ((0.08 + center.current * 1.6) * (i % 2 ? 1 : -1) * (12 - i)) / 12
+        ctx.rotate(rotation)
+        const zoom = 1.09 + (12 - i) * 0.044
+        ctx.scale(zoom, zoom)
+        ctx.drawImage(pane, -cx, -cy)
+        ctx.restore()
+        const g = ctx.createLinearGradient(cx - r, cy - r, cx + r, cy + r)
+        g.addColorStop(0, "#fff")
+        g.addColorStop(0.32, "#ffffff11")
+        g.addColorStop(0.76, "#14102b42")
+        g.addColorStop(1, "#b5fffd")
+        ctx.strokeStyle = g
+        ctx.lineWidth = Math.max(1.2, r * 0.012)
+        ctx.beginPath()
+        ctx.arc(cx, cy, r, 0, Math.PI * 2)
+        ctx.stroke()
       }
     }
     function resize() {
@@ -79,11 +84,7 @@ export default function ReedGlass({
       )
       art.fillStyle = "#09172150"
       art.fillRect(0, 0, w, h)
-      art.font = "italic " + Math.min(0.3 * w, 0.54 * h) + "px Georgia"
-      art.textAlign = "center"
-      art.textBaseline = "middle"
-      art.fillStyle = "#fff9ed"
-      art.fillText(titles[photo], w * 0.5, h * 0.485, w * 0.88)
+
       ready = true
       refresh()
     }
@@ -127,7 +128,7 @@ export default function ReedGlass({
     <div className="fg-reedglass">
       <button
         type="button"
-        aria-label={"Next fluted print, " + titles[photo]}
+        aria-label={"Next prism print, " + titles[photo]}
         onPointerDown={(e) => {
           start.current = e.clientX
           moved.current = false
@@ -144,25 +145,114 @@ export default function ReedGlass({
         }}
       >
         <canvas ref={ref} aria-hidden="true" />
-        <span>FRAGMA &nbsp; / &nbsp; OPTICAL PRINTS</span>
+        <strong key={photo}>{titles[photo]}</strong>
+        <span>RADIAL &nbsp; / &nbsp; OPTICS</span>
         <b>0{photo + 1} &nbsp; — &nbsp; 03</b>
       </button>
+
       <style>{`
-.fg-reedglass{
-position:relative;isolation:isolate;display:grid;place-items:center;overflow:hidden;container-type:size;width:100%;height:100%;min-height:180px;font:500 14px/1.35 "Inter Variable",system-ui,sans-serif;color:#fff;
-& *{box-sizing:border-box}& button,& input{font:inherit;color:inherit;border:0;background:none;padding:0}& button{cursor:pointer;display:flex;align-items:center;justify-content:center}& button:focus-visible,& input:focus-visible{outline:2px solid #3885ff;outline-offset:2px}
+.fg-reedglass {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  container-type: size;
+  width: 100%;
+  height: 100%;
+  min-height: 180px;
+  font:
+    500 14px/1.3 "Inter Variable",
+    system-ui,
+    sans-serif;
+  color: #fff;
+  & * {
+    box-sizing: border-box;
+  }
+  & button,
+  & input {
+    font: inherit;
+    color: inherit;
+    border: 0;
+    background: none;
+    padding: 0;
+    min-width: 0;
+  }
+  & button {
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.54em;
+    transition:
+      background-color 0.24s,
+      color 0.24s;
+  }
+  & button:disabled {
+    opacity: 0.4;
+    cursor: default;
+  }
+  & :focus-visible {
+    outline: 2px solid #39a5ff;
+    outline-offset: 2px;
+  }
+  & input[type="range"] {
+    cursor: pointer;
+    margin: 0;
+  }
+  & svg.lucide {
+    width: 1.36em;
+    height: 1.36em;
+    flex: none;
+  }
+  & section {
+    position: relative;
+    font-size: clamp(9px, min(3.36cqw, 5cqh), 26px);
+  }
 
-background:#181824;
-& button,& canvas{position:absolute;inset:0;width:100%;height:100%}
-& button{overflow:hidden;touch-action:pan-y;cursor:ew-resize}
-& button:focus-visible{outline-offset:-4px}
-& span,& b{position:absolute;bottom:9%;font:500 clamp(8px,2.65cqw,16px) monospace;text-shadow:0 1px 4px #0008;letter-spacing:.1em}
-& span{left:7%}
-& b{right:7%}
-
+  background: #181824;
+  & button,
+  & canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  & button {
+    overflow: hidden;
+    touch-action: pan-y;
+    user-select: none;
+    -webkit-user-select: none;
+    cursor: ew-resize;
+  }
+  & button:focus-visible {
+    outline-offset: -4px;
+  }
+  & strong {position:absolute;left:6%;top:41%;font:italic min(15cqw,21cqh)/1 Georgia;letter-spacing:-.055em;text-shadow:0 .06em .2em #16131b85}
+  & span,
+  & b {
+    position: absolute;
+    bottom: 7%;
+    font: 600 clamp(8px, 2.6cqw, 16px) monospace;
+    text-shadow: 0 1px 4px #0008;
+    letter-spacing: 0.1em;
+  }
+  & span {
+    left: 6%;
+  }
+  & b {
+    right: 6%;
+  }
 }
 
-@media(prefers-reduced-motion:reduce){.fg-reedglass *,.fg-reedglass *::before,.fg-reedglass *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media (prefers-reduced-motion: reduce) {
+  .fg-reedglass *,
+  .fg-reedglass *::before,
+  .fg-reedglass *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
 `}</style>
     </div>
   )
