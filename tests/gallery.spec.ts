@@ -3,7 +3,7 @@ import { test, expect } from "@playwright/test"
 test("gallery, filtering, preferences and saved items", async ({ page }) => {
   await page.goto("/")
   const cards = page.locator("article")
-  await expect(cards).toHaveCount(68)
+  await expect(cards).toHaveCount(100)
   await page.evaluate(() => document.fonts.ready)
   await page.waitForTimeout(900)
   await page.screenshot({ path: "test-results/desktop.jpg" })
@@ -13,17 +13,18 @@ test("gallery, filtering, preferences and saved items", async ({ page }) => {
     await expect(cards).toHaveCount(
       (
         {
-          Glass: 25,
-          "App Shells": 9,
-          "Motion & VFX": 10,
-          Controls: 5,
-          Interactive: 9,
-          Navigation: 5,
-          Headers: 4,
-          Sidebars: 6,
-          Footers: 5,
-          Cards: 10,
-          Buttons: 5,
+          "New · 32": 32,
+          Glass: 41,
+          "App Shells": 12,
+          "Motion & VFX": 14,
+          Controls: 10,
+          Interactive: 14,
+          Navigation: 8,
+          Headers: 7,
+          Sidebars: 8,
+          Footers: 7,
+          Cards: 12,
+          Buttons: 8,
         } as Record<string, number>
       )[name],
     )
@@ -45,7 +46,7 @@ test("gallery, filtering, preferences and saved items", async ({ page }) => {
 test("live interactions", async ({ page }) => {
   await page.goto("/")
   const pieces = page.locator(".demo")
-  await expect(pieces).toHaveCount(68)
+  await expect(pieces).toHaveCount(100)
   for (const piece of await pieces.all()) {
     const first = piece.locator("button,a,select").first()
     if (await first.evaluate((el) => el.tagName === "SELECT")) await first.selectOption("VI")
@@ -63,10 +64,44 @@ test("live interactions", async ({ page }) => {
 })
 test("every code sample and prompt copies, mobile and desktop previews open", async ({ page }) => {
   test.setTimeout(240000)
+  // Clipboard coverage does not need to replay 100 modal entrance animations.
+  await page.emulateMedia({ reducedMotion: "reduce" })
   await page.goto("/")
-  await expect(page.locator("article")).toHaveCount(68)
+  await expect(page.locator("article")).toHaveCount(100)
   const dialog = page.locator("dialog")
   const mapping: Record<string, string> = {
+    "Ripple Type": "RippleType",
+    "Lustre Wallet": "LustreWallet",
+    "Star Thread": "StarThread",
+    "Pearl Bar": "PearlBar",
+    "Plasma Keys": "PlasmaKeys",
+    "Silk Timer": "SilkTimer",
+    "Marble Switch": "MarbleSwitch",
+    "Glacier Map": "GlacierMap",
+    "Vinyl Crate": "VinylCrate",
+    "Archive Lens": "ArchiveLens",
+    "Beacon Rail": "BeaconRail",
+    "Neon Trace": "NeonTrace",
+    "Mosaic Field": "MosaicField",
+    "Wax Seal": "WaxSeal",
+    "Pour Measure": "PourMeasure",
+    "Index Header": "IndexHeader",
+    "Solar Planner": "SolarPlanner",
+    "Tempo Pad": "TempoPad",
+    "Iris Compare": "IrisCompare",
+    "Polar Menu": "PolarMenu",
+    "Relay Toggle": "RelayToggle",
+    "Drift Inbox": "DriftInbox",
+    "Stay Header": "StayHeader",
+    "Ribbon Trim": "RibbonTrim",
+    "Stack Board": "StackBoard",
+    "Stamp Footer": "StampFooter",
+    "Crystal Files": "CrystalFiles",
+    "Courier Lane": "CourierLane",
+    "Focus Rail": "FocusRail",
+    "Contrast Bench": "ContrastBench",
+    "Island Score": "IslandScore",
+    "Atlas Footer": "AtlasFooter",
     "Light Console": "LightConsole",
     "Voice Atlas": "VoiceAtlas",
     "Folio Stack": "FolioStack",
@@ -163,7 +198,7 @@ test("every code sample and prompt copies, mobile and desktop previews open", as
 test("phone viewport and narrow widths", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 })
   await page.goto("/")
-  await expect(page.locator("article")).toHaveCount(68)
+  await expect(page.locator("article")).toHaveCount(100)
   await page.evaluate(() => document.fonts.ready)
   await page.waitForTimeout(900)
   await page.screenshot({ path: "test-results/phone.jpg" })

@@ -1,8 +1,19 @@
 # Fragma UI
 
-68 interactive interface examples for React and TypeScript. Browse by platform, try a component, then take its source, design tokens or an integration prompt into your project. The gallery supports English and Vietnamese.
+100 interactive interface examples for React and TypeScript. Browse by platform, try a component, then take its source, design tokens or an integration prompt into your project. The gallery supports English and Vietnamese.
 
-## New in RC5
+## New in RC6
+
+Use **New · 32** (Vietnamese **Mới · 32**) to browse the additions. Combine the collection with a device or text search. **Glass** now includes 41 examples. The **App Shells** category includes 12.
+
+- **Ripple Type** simulates damped waves on a pixel grid. Drag a finger across the lettering, press Enter or change the print. The stand-alone export needs a CORS-enabled image. **Star Thread** connects seven stars by pointer or keyboard. **Mosaic Field**, **Neon Trace**, **Archive Lens** and **Iris Compare** explore tile transitions, lit type, magnification and film color.
+- **Pearl Bar**, **Marble Switch**, **Beacon Rail** and **Stay Header** use optical bevels. **Lustre Wallet** displays fictional passes. **Polar Menu**, **Focus Rail**, **Index Header**, **Atlas Footer** and **Stamp Footer** include keyboard-friendly navigation and forms. The local examples send no form data.
+- **Silk Timer** measures elapsed time. **Plasma Keys** and **Tempo Pad** use Web Audio only after input. Focus the piano to play A S D F G H J K. **Vinyl Crate** is a sleeve browser. **Contrast Bench** calculates sRGB contrast. **Pour Measure**, **Wax Seal** and **Relay Toggle** handle direct manipulation, hold and Boolean states.
+- **Stack Board** supports drag, click and undo. **Drift Inbox** supports swipe and undo. **Crystal Files** is a mock file picker. **Solar Planner** uses fixed UTC offsets. **Glacier Map**, **Island Score**, **Ribbon Trim** and **Courier Lane** use illustrative routes, scores, stills and delivery data.
+
+Each new sample includes standalone React/TypeScript, design settings and English/Vietnamese prompts. Rust remains available for Sliding Tabs. Run the default CLI export from the repository with `node cli.mjs add ripple-type`.
+
+## RC5
 
 - **Light Console** has five adjustable channels, a temperature curve, three rooms and three lighting presets. Save a look in each room and recall it while the demo is mounted. Use `onChange` and `onSave` for application state. This demo has no device connection.
 - **Voice Atlas** has eight animated states. Click one to focus and again to return to the grid. You can also import the named `VoiceGlyph` export and supply a mode and an amplitude. These are visuals only. No recording, microphone or speech recognition is involved.
@@ -17,7 +28,7 @@ Nine components use `src/fx/Optic.tsx` for bevel displacement. On Chromium the e
 
 ## Glass collection
 
-Choose **Glass** or **Kính** to browse twenty-five examples across categories. Drag the **Liquid Dock** lens between destinations or use the arrow keys. Slide **Dew Switch** to toggle it. Set **Tide Gauge** with a vertical drag, the arrow keys or the two buttons. Open **Vista Rail** to switch landscapes. **Mist Player** synthesizes three ambient loops using Web Audio after pressing play. **Crystal Bloom** refracts the poster through a moving glass flower. Tap to change the cut. It uses WebGL with a CSS fallback.
+Choose **Glass** or **Kính** to browse 41 examples across categories. Drag the **Liquid Dock** lens between destinations or use the arrow keys. Slide **Dew Switch** to toggle it. Set **Tide Gauge** with a vertical drag, the arrow keys or the two buttons. Open **Vista Rail** to switch landscapes. **Mist Player** synthesizes three ambient loops using Web Audio after pressing play. **Crystal Bloom** refracts the poster through a moving glass flower. Tap to change the cut. It uses WebGL with a CSS fallback.
 
 Adjust the glass blur in Playground for Liquid Dock, Mist Player and Vista Rail. React, design specs and prompts follow the selected blur. To use a custom background, pass Liquid Dock a CSS image string via `wallpaper`. The lens magnifies a copy of that layer. Put these demos inside a sized parent, for example 360 × 260 px. Mist Player and Vista Rail use the included images in gallery previews and remote Unsplash URLs in exported code.
 
@@ -66,7 +77,7 @@ node cli.mjs add sliding-tabs --rust --dir src
 To use the packaged CLI in another project, install the local release archive. The package contains the source templates and has no runtime npm dependencies.
 
 ```sh
-npm install -D ./fragma-ui-1.0.0-rc.5.tgz
+npm install -D ./fragma-ui-1.0.0-rc.6.tgz
 npx --no-install fragma-ui list
 npx --no-install fragma-ui add spring-menu
 ```

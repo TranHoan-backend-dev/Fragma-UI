@@ -61,7 +61,7 @@ export function tuned(piece: Piece, settings: Settings) {
     "var(--fg-frost,16px)",
     "var(--fg-frost," + settings.frost + "px)",
   )
-  if (settings.bend !== 32) src = src.replace(/\bpower\s*=\s*32\b/, "power = " + settings.bend)
+  if (settings.bend !== 32) src = src.replace(/\b(power|bend)\s*=\s*32\b/g, "$1 = " + settings.bend)
   if (settings.intensity !== 1)
     src = src.replace(/\bintensity\s*=\s*1\b/, "intensity = " + settings.intensity)
   if (speed !== 1) {

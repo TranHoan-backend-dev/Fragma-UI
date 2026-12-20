@@ -13,6 +13,7 @@ import {
   ArrowLeft,
   MonitorSmartphone,
   Droplets,
+  Sparkles,
 } from "lucide-react"
 import "@fontsource-variable/inter"
 import { categories, pieces, type Piece } from "./catalog"
@@ -40,6 +41,7 @@ function useStored<T>(key: string, initial: T) {
 }
 
 type Language = "en" | "vi"
+const recent = pieces.filter((p) => p.edition === 6)
 function App() {
   const [lang, localize] = useStored<Language>("fragma.lang", "en")
   const [light, theme] = useStored("fragma.light", false)
@@ -99,7 +101,8 @@ function App() {
     return (
       (!device || p.devices.includes(device)) &&
       (!onlySaved || saved.includes(p.id)) &&
-      (group === -1 || (group === -2 ? p.glass : group === p.group)) &&
+      (group === -1 ||
+        (group === -2 ? p.glass : group === -3 ? p.edition === 6 : group === p.group)) &&
       normalize(query.trim())
         .split(/\s+/)
         .every((word) => normalize(keywords).includes(word))
@@ -155,8 +158,8 @@ function App() {
                   ? "Các mẫu đã lưu trên trình duyệt này."
                   : "Your collection in this browser."
                 : vi
-                  ? "Tương tác với từng mẫu, sao chép code hoặc prompt AI."
-                  : "Interactive UI components with ready-to-use code and AI prompts."}
+                  ? pieces.length + " mẫu tương tác, có sẵn mã nguồn và prompt AI."
+                  : pieces.length + " interactive UI components with code and AI prompts."}
             </p>
           </div>
           <div className="find">
@@ -196,15 +199,17 @@ function App() {
           </div>
         </div>
         <div className="filters">
-          {[-1, -2, 7, 6, 8, 9, 0, 1, 2, 3, 4, 5].map((i) => {
+          {[-1, -3, -2, 7, 6, 8, 9, 0, 1, 2, 3, 4, 5].map((i) => {
             const { icon: Icon, ...labels } =
-              i === -2
-                ? { en: "Glass", vi: "Kính", icon: Droplets }
-                : (categories[i] ?? {
-                    en: "All",
-                    vi: "Tất cả",
-                    icon: LayoutGrid,
-                  })
+              i === -3
+                ? { en: "New · " + recent.length, vi: "Mới · " + recent.length, icon: Sparkles }
+                : i === -2
+                  ? { en: "Glass", vi: "Kính", icon: Droplets }
+                  : (categories[i] ?? {
+                      en: "All",
+                      vi: "Tất cả",
+                      icon: LayoutGrid,
+                    })
             return (
               <button key={i} aria-pressed={group === i} onClick={() => filter(i)}>
                 <Icon />
@@ -217,8 +222,18 @@ function App() {
           {visible.map((piece) => {
             const marked = saved.includes(piece.id)
             const shell =
+              piece.edition === 6 ||
               piece.group === 7 ||
               ["LightConsole", "VoiceAtlas", "FrostTrace", "ParticleRelay"].includes(piece.id)
+            const enlarge = (
+              <button
+                className={piece.edition === 6 ? "icon previewAction" : "float expand"}
+                aria-label={"Preview " + piece.name}
+                onClick={() => open({ piece, tab: 0 })}
+              >
+                <Expand />
+              </button>
+            )
             const bookmark = (
               <button
                 className={shell ? "icon mark" : "float mark"}
@@ -234,19 +249,14 @@ function App() {
                 <div className="frame">
                   <Stage piece={piece} paused={!!detail} />
                   {!shell && bookmark}
-                  <button
-                    className="float expand"
-                    aria-label={"Preview " + piece.name}
-                    onClick={() => open({ piece, tab: 0 })}
-                  >
-                    <Expand />
-                  </button>
+                  {piece.edition !== 6 && enlarge}
                 </div>
                 <div className="meta">
                   <button className="title" onClick={() => open({ piece, tab: 0 })}>
                     {piece.name}
                   </button>
                   <span>{categories[piece.group][lang]}</span>
+                  {piece.edition === 6 && enlarge}
                   {shell && bookmark}
                   <button
                     className="icon source"

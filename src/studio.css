@@ -373,3 +373,28 @@ dialog.cinema {
   border-radius: 8px;
   width: 124px;
 }
+
+/* Keep the corners of the interactive previews available for gestures. */
+.meta .previewAction {
+  margin-left: auto;
+}
+.meta .previewAction + .mark {
+  margin-left: 0;
+}
+article:has(.previewAction) {
+  container-type: inline-size;
+}
+@container (max-width: 340px) {
+  .meta:has(.previewAction) span {
+    display: none;
+  }
+}
+.cinema .fg-indexheader header {
+  padding-right: 52px;
+}
+.cinema .fg-rippletype section > div {
+  right: max(7%, 78px);
+}
+.cinema .fg-glaciermap .zoom {
+  right: max(7%, 72px);
+}
