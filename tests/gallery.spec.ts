@@ -3,7 +3,7 @@ import { test, expect } from "@playwright/test"
 test("gallery, filtering, preferences and saved items", async ({ page }) => {
   await page.goto("/")
   const cards = page.locator("article")
-  await expect(cards).toHaveCount(60)
+  await expect(cards).toHaveCount(68)
   await page.evaluate(() => document.fonts.ready)
   await page.waitForTimeout(900)
   await page.screenshot({ path: "test-results/desktop.jpg" })
@@ -13,16 +13,16 @@ test("gallery, filtering, preferences and saved items", async ({ page }) => {
     await expect(cards).toHaveCount(
       (
         {
-          Glass: 19,
+          Glass: 25,
           "App Shells": 9,
-          "Motion & VFX": 9,
-          Controls: 4,
-          Interactive: 7,
+          "Motion & VFX": 10,
+          Controls: 5,
+          Interactive: 9,
           Navigation: 5,
           Headers: 4,
-          Sidebars: 5,
+          Sidebars: 6,
           Footers: 5,
-          Cards: 7,
+          Cards: 10,
           Buttons: 5,
         } as Record<string, number>
       )[name],
@@ -45,7 +45,7 @@ test("gallery, filtering, preferences and saved items", async ({ page }) => {
 test("live interactions", async ({ page }) => {
   await page.goto("/")
   const pieces = page.locator(".demo")
-  await expect(pieces).toHaveCount(60)
+  await expect(pieces).toHaveCount(68)
   for (const piece of await pieces.all()) {
     const first = piece.locator("button,a,select").first()
     if (await first.evaluate((el) => el.tagName === "SELECT")) await first.selectOption("VI")
@@ -64,9 +64,17 @@ test("live interactions", async ({ page }) => {
 test("every code sample and prompt copies, mobile and desktop previews open", async ({ page }) => {
   test.setTimeout(240000)
   await page.goto("/")
-  await expect(page.locator("article")).toHaveCount(60)
+  await expect(page.locator("article")).toHaveCount(68)
   const dialog = page.locator("dialog")
   const mapping: Record<string, string> = {
+    "Light Console": "LightConsole",
+    "Voice Atlas": "VoiceAtlas",
+    "Folio Stack": "FolioStack",
+    "Raked Sound": "RakedSound",
+    "Frost Trace": "FrostTrace",
+    "Morph Rail": "MorphRail",
+    "Reed Glass": "ReedGlass",
+    "Particle Relay": "ParticleRelay",
     "Lagoon Tabs": "LagoonTabs",
     "Lumen Clock": "LumenClock",
     "Halo Mixer": "HaloMixer",
@@ -155,7 +163,7 @@ test("every code sample and prompt copies, mobile and desktop previews open", as
 test("phone viewport and narrow widths", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 })
   await page.goto("/")
-  await expect(page.locator("article")).toHaveCount(60)
+  await expect(page.locator("article")).toHaveCount(68)
   await page.evaluate(() => document.fonts.ready)
   await page.waitForTimeout(900)
   await page.screenshot({ path: "test-results/phone.jpg" })

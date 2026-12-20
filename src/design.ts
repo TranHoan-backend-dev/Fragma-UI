@@ -46,7 +46,8 @@ export function controls(piece: Piece) {
   const src = piece.source
   return {
     accent: src.match(/var\(--fg-accent,(#[\da-f]{6})\)/i)?.[1],
-    rate: src.includes("--fg-rate") || src.includes("function Surface("),
+    rate:
+      piece.id === "ReedGlass" || src.includes("--fg-rate") || src.includes("function Surface("),
     bend: src.includes("function Optic("),
     frost: src.includes("--fg-frost"),
     intensity: src.includes("function Surface("),

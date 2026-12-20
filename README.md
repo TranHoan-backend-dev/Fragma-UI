@@ -1,8 +1,15 @@
 # Fragma UI
 
-60 interactive interface examples for React and TypeScript. Browse by platform, try a component, then take its source, design tokens or an integration prompt into your project. The gallery supports English and Vietnamese.
+68 interactive interface examples for React and TypeScript. Browse by platform, try a component, then take its source, design tokens or an integration prompt into your project. The gallery supports English and Vietnamese.
 
-## New in RC4
+## New in RC5
+
+- **Light Console** has five adjustable channels, a temperature curve, three rooms and three lighting presets. Save a look in each room and recall it while the demo is mounted. Use `onChange` and `onSave` for application state. This demo has no device connection.
+- **Voice Atlas** has eight animated states. Click one to focus and again to return to the grid. You can also import the named `VoiceGlyph` export and supply a mode and an amplitude. These are visuals only. No recording, microphone or speech recognition is involved.
+- **Folio Stack** opens a fan of prints. **Raked Sound** synthesizes audio locally on request. **Frost Trace** uses sample temperature data. **Morph Rail** moves a curved selection between workspace rows. **Reed Glass** bends a photo through vertical lenses. **Particle Relay** illustrates four assistant states.
+- The demos use original code. The linked photos in the standalone component exports require a network connection. The offline gallery embeds the images.
+
+## RC4
 
 The first 15 examples cover photo navigation, world time, quick controls, type refraction, sketching, travel, flight details, chat, image adjustments, an expanding shortcut menu, an entry ticket, a camera dial, a folded footer, LED editing and a swinging pass. The audio and brightness sliders in Halo Mixer only change the demo. Echo Thread keeps messages local. Use its `onSend` callback to connect your own application.
 
@@ -10,7 +17,7 @@ Nine components use `src/fx/Optic.tsx` for bevel displacement. On Chromium the e
 
 ## Glass collection
 
-Choose **Glass** or **Kính** to browse nineteen examples across categories. Drag the **Liquid Dock** lens between destinations or use the arrow keys. Slide **Dew Switch** to toggle it. Set **Tide Gauge** with a vertical drag, the arrow keys or the two buttons. Open **Vista Rail** to switch landscapes. **Mist Player** synthesizes three ambient loops using Web Audio after pressing play. **Crystal Bloom** refracts the poster through a moving glass flower. Tap to change the cut. It uses WebGL with a CSS fallback.
+Choose **Glass** or **Kính** to browse twenty-five examples across categories. Drag the **Liquid Dock** lens between destinations or use the arrow keys. Slide **Dew Switch** to toggle it. Set **Tide Gauge** with a vertical drag, the arrow keys or the two buttons. Open **Vista Rail** to switch landscapes. **Mist Player** synthesizes three ambient loops using Web Audio after pressing play. **Crystal Bloom** refracts the poster through a moving glass flower. Tap to change the cut. It uses WebGL with a CSS fallback.
 
 Adjust the glass blur in Playground for Liquid Dock, Mist Player and Vista Rail. React, design specs and prompts follow the selected blur. To use a custom background, pass Liquid Dock a CSS image string via `wallpaper`. The lens magnifies a copy of that layer. Put these demos inside a sized parent, for example 360 × 260 px. Mist Player and Vista Rail use the included images in gallery previews and remote Unsplash URLs in exported code.
 
@@ -59,7 +66,7 @@ node cli.mjs add sliding-tabs --rust --dir src
 To use the packaged CLI in another project, install the local release archive. The package contains the source templates and has no runtime npm dependencies.
 
 ```sh
-npm install -D ./fragma-ui-1.0.0-rc.4.tgz
+npm install -D ./fragma-ui-1.0.0-rc.5.tgz
 npx --no-install fragma-ui list
 npx --no-install fragma-ui add spring-menu
 ```

@@ -216,7 +216,9 @@ function App() {
         <div className="grid">
           {visible.map((piece) => {
             const marked = saved.includes(piece.id)
-            const shell = piece.group === 7
+            const shell =
+              piece.group === 7 ||
+              ["LightConsole", "VoiceAtlas", "FrostTrace", "ParticleRelay"].includes(piece.id)
             const bookmark = (
               <button
                 className={shell ? "icon mark" : "float mark"}

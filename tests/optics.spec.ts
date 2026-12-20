@@ -39,6 +39,7 @@ test("tab drag, album search, refraction map, custom code and prompts", async ({
 
 test("live world clock, quick controls and freehand drawing", async ({ page }) => {
   const clock = page.locator(".fg-lumenclock")
+  await clock.scrollIntoViewIfNeeded()
   await expect(clock.locator("canvas")).toHaveAttribute("data-ready", "true")
   await clock.locator("button").click()
   await expect(clock).toContainText("Paris")
