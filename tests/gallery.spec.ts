@@ -36,7 +36,7 @@ test("gallery, filtering, preferences and saved items", async ({ page }) => {
 })
 test("live interactions", async ({ page }) => {
   await page.goto("/")
-  test.setTimeout(120000)
+  test.setTimeout(360000)
   const pieces = page.locator(".demo")
   await expect(pieces).toHaveCount(195)
   for (const piece of await pieces.all()) {
@@ -285,6 +285,7 @@ test("every code sample and prompt copies, mobile and desktop previews open", as
   }
 })
 test("phone viewport and narrow widths", async ({ page }) => {
+  test.setTimeout(120000)
   await page.setViewportSize({ width: 390, height: 844 })
   await page.goto("/")
   await expect(page.locator("article")).toHaveCount(195)

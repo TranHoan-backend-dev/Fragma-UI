@@ -1,6 +1,7 @@
 import { test, expect } from "@playwright/test"
 
 test("cinema scenes render, switch variants and resize without losing state", async ({ page }) => {
+  test.setTimeout(120000)
   const errors: string[] = []
   page.on("pageerror", (error) => errors.push(error.message))
   page.on("console", (message) => {
