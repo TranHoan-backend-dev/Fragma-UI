@@ -1,5 +1,94 @@
 [
   {
+    "id": "LiquidDock",
+    "name": "Liquid Dock",
+    "group": 0,
+    "glass": true,
+    "background": "immersive",
+    "behavior": "Drag the liquid glass lens between four destinations, or use the arrow keys. Magnify the selected icon and settle the lens with a spring.",
+    "vi": "Kéo thấu kính qua bốn mục hoặc dùng phím mũi tên. Phóng to biểu tượng được chọn và để kính nảy nhẹ khi thả.",
+    "size": "320 × 72 · Liquid glass",
+    "devices": [
+      "Mobile",
+      "Web",
+      "Desktop"
+    ]
+  },
+  {
+    "id": "CrystalBloom",
+    "name": "Crystal Bloom",
+    "group": 8,
+    "glass": true,
+    "background": "immersive",
+    "behavior": "Steer a fluted glass flower over a graphic poster. Refract the type through its curved surface and tap to change the cut and palette.",
+    "vi": "Di chuyển hoa thủy tinh trên áp phích để bẻ cong chữ bên dưới. Chạm để đổi số cánh và bảng màu.",
+    "size": "480 × 320 · WebGL",
+    "devices": [
+      "Web",
+      "Desktop",
+      "Mobile"
+    ]
+  },
+  {
+    "id": "MistPlayer",
+    "name": "Mist Player",
+    "group": 4,
+    "glass": true,
+    "background": "immersive",
+    "behavior": "Play a synthesized ambient loop from a frosted music panel. Switch tracks, pause and save a favorite. Begin audio only on explicit play.",
+    "vi": "Phát giai điệu tổng hợp trên bảng nhạc kính mờ. Đổi bài, tạm dừng hoặc đánh dấu yêu thích. Chỉ phát âm thanh khi nhấn phát.",
+    "size": "310 × 158 · Soft glass",
+    "devices": [
+      "Mobile",
+      "Web",
+      "Desktop"
+    ]
+  },
+  {
+    "id": "VistaRail",
+    "name": "Vista Rail",
+    "group": 2,
+    "glass": true,
+    "background": "immersive",
+    "behavior": "Expand the smoked glass sidebar, choose a landscape and crossfade between destinations while keeping the selection visible.",
+    "vi": "Mở rộng thanh bên kính khói, chọn phong cảnh và chuyển cảnh mượt trong khi giữ rõ mục đang chọn.",
+    "size": "56 × 188 · Smoked glass",
+    "devices": [
+      "Desktop",
+      "Web"
+    ]
+  },
+  {
+    "id": "DewSwitch",
+    "name": "Dew Switch",
+    "group": 5,
+    "glass": true,
+    "background": "immersive",
+    "behavior": "Toggle a tactile glass switch by dragging or tapping. Magnify the ticks behind a clear knob, change the power state and let the knob settle.",
+    "vi": "Kéo hoặc chạm để bật tắt công tắc kính. Núm trong suốt phóng đại các vạch bên dưới và nảy nhẹ khi thả.",
+    "size": "192 × 88 · Optical glass",
+    "devices": [
+      "Mobile",
+      "Web",
+      "Desktop"
+    ]
+  },
+  {
+    "id": "TideGauge",
+    "name": "Tide Gauge",
+    "group": 8,
+    "glass": true,
+    "background": "immersive",
+    "behavior": "Adjust a spherical glass reservoir by dragging vertically, tapping a level, using arrow keys or pressing plus and minus. Animate two liquid surfaces and rising bubbles.",
+    "vi": "Kéo dọc, chạm, dùng phím mũi tên hoặc nút cộng trừ để điều chỉnh mực nước trong bình kính. Hai lớp sóng và bọt khí chuyển động theo mực nước.",
+    "size": "220 × 220 · Liquid level",
+    "devices": [
+      "Mobile",
+      "Web",
+      "Desktop"
+    ]
+  },
+  {
     "id": "SolarLens",
     "name": "Solar Lens",
     "group": 6,
@@ -81,6 +170,7 @@
   },
   {
     "id": "GlacierHeader",
+    "glass": true,
     "name": "Glacier Header",
     "group": 7,
     "background": "immersive",
@@ -251,6 +341,7 @@
   },
   {
     "id": "FrostForecast",
+    "glass": true,
     "name": "Glass Weather",
     "group": 4,
     "background": "sunset",

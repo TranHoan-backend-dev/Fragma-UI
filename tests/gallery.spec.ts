@@ -3,14 +3,29 @@ import { test, expect } from "@playwright/test"
 test("gallery, filtering, preferences and saved items", async ({ page }) => {
   await page.goto("/")
   const cards = page.locator("article")
-  await expect(cards).toHaveCount(39)
+  await expect(cards).toHaveCount(45)
   await page.evaluate(() => document.fonts.ready)
   await page.waitForTimeout(900)
   await page.screenshot({ path: "test-results/desktop.jpg" })
   for (const filter of (await page.locator(".filters button").all()).slice(1)) {
     await filter.click()
     const name = await filter.innerText()
-    await expect(cards).toHaveCount(name.includes("VFX") || name.includes("Shells") ? 9 : 3)
+    await expect(cards).toHaveCount(
+      (
+        {
+          Glass: 8,
+          "App Shells": 9,
+          "Motion & VFX": 9,
+          Interactive: 5,
+          Navigation: 4,
+          Headers: 3,
+          Sidebars: 4,
+          Footers: 3,
+          Cards: 4,
+          Buttons: 4,
+        } as Record<string, number>
+      )[name],
+    )
   }
   await page.locator(".filters button").first().click()
   await page.keyboard.press("/")
@@ -29,7 +44,7 @@ test("gallery, filtering, preferences and saved items", async ({ page }) => {
 test("live interactions", async ({ page }) => {
   await page.goto("/")
   const pieces = page.locator(".demo")
-  await expect(pieces).toHaveCount(39)
+  await expect(pieces).toHaveCount(45)
   for (const piece of await pieces.all()) {
     const first = piece.locator("button,a,select").first()
     if (await first.evaluate((el) => el.tagName === "SELECT")) await first.selectOption("VI")
@@ -46,11 +61,17 @@ test("live interactions", async ({ page }) => {
   await expect(page.locator(".stage output").filter({ hasText: "Test" })).toBeVisible()
 })
 test("every code sample and prompt copies, mobile and desktop previews open", async ({ page }) => {
-  test.setTimeout(180000)
+  test.setTimeout(240000)
   await page.goto("/")
-  await expect(page.locator("article")).toHaveCount(39)
+  await expect(page.locator("article")).toHaveCount(45)
   const dialog = page.locator("dialog")
   const mapping: Record<string, string> = {
+    "Liquid Dock": "LiquidDock",
+    "Crystal Bloom": "CrystalBloom",
+    "Mist Player": "MistPlayer",
+    "Vista Rail": "VistaRail",
+    "Dew Switch": "DewSwitch",
+    "Tide Gauge": "TideGauge",
     "Solar Lens": "SolarLens",
     "Signal Flag": "SignalFlag",
     "Liquid Chrome": "LiquidChrome",
@@ -118,7 +139,7 @@ test("every code sample and prompt copies, mobile and desktop previews open", as
 test("phone viewport and narrow widths", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 })
   await page.goto("/")
-  await expect(page.locator("article")).toHaveCount(39)
+  await expect(page.locator("article")).toHaveCount(45)
   await page.evaluate(() => document.fonts.ready)
   await page.waitForTimeout(900)
   await page.screenshot({ path: "test-results/phone.jpg" })

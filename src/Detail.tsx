@@ -64,6 +64,7 @@ function Viewport({
   }, [device])
   const vars = {
     "--fg-rate": settings.speed,
+    "--fg-frost": settings.frost + "px",
     "--fg-accent": settings.accent || undefined,
     "--fg-curve": settings.spring ? springCurve(settings) : undefined,
   } as CSSProperties
@@ -97,7 +98,7 @@ function Playground({
 }) {
   const available = controls(piece)
   function slider(
-    key: "speed" | "bounce" | "stiffness" | "damping" | "intensity",
+    key: "speed" | "bounce" | "stiffness" | "damping" | "intensity" | "frost",
     label: string,
     min: number,
     max: number,
@@ -117,7 +118,7 @@ function Playground({
         />
         <b>
           {value[key]}
-          {key === "speed" ? "×" : ""}
+          {key === "speed" ? "×" : key === "frost" ? "px" : ""}
         </b>
       </label>
     )
@@ -125,6 +126,7 @@ function Playground({
   return (
     <div className="adjust">
       {available.rate && slider("speed", vi ? "Tốc độ" : "Speed", 0.25, 2, 0.25)}
+      {available.frost && slider("frost", vi ? "Độ mờ kính" : "Glass blur", 0, 40, 1)}
       {available.intensity && slider("intensity", vi ? "Độ nhạy" : "Pointer gain", 0, 1.5, 0.1)}
       {piece.id === "SignalFlag" && (
         <label>

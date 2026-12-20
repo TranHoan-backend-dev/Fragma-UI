@@ -12,6 +12,7 @@ import {
   Expand,
   ArrowLeft,
   MonitorSmartphone,
+  Droplets,
 } from "lucide-react"
 import "@fontsource-variable/inter"
 import { categories, pieces, type Piece } from "./catalog"
@@ -85,13 +86,20 @@ function App() {
     s.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "").replaceAll("đ", "d")
   const visible = pieces.filter((p) => {
     const category = categories[p.group]
-    const keywords = [p.name, p.id, category.en, category.vi, p.vi, ...p.devices, p.behavior].join(
-      " ",
-    )
+    const keywords = [
+      p.name,
+      p.id,
+      category.en,
+      category.vi,
+      p.vi,
+      ...p.devices,
+      p.behavior,
+      p.glass ? "liquid soft glass kính chất lỏng" : "",
+    ].join(" ")
     return (
       (!device || p.devices.includes(device)) &&
       (!onlySaved || saved.includes(p.id)) &&
-      (group === -1 || group === p.group) &&
+      (group === -1 || (group === -2 ? p.glass : group === p.group)) &&
       normalize(query.trim())
         .split(/\s+/)
         .every((word) => normalize(keywords).includes(word))
@@ -188,12 +196,15 @@ function App() {
           </div>
         </div>
         <div className="filters">
-          {[-1, 7, 6, 8, 0, 1, 2, 3, 4, 5].map((i) => {
-            const { icon: Icon, ...labels } = categories[i] ?? {
-              en: "All",
-              vi: "Tất cả",
-              icon: LayoutGrid,
-            }
+          {[-1, -2, 7, 6, 8, 0, 1, 2, 3, 4, 5].map((i) => {
+            const { icon: Icon, ...labels } =
+              i === -2
+                ? { en: "Glass", vi: "Kính", icon: Droplets }
+                : (categories[i] ?? {
+                    en: "All",
+                    vi: "Tất cả",
+                    icon: LayoutGrid,
+                  })
             return (
               <button key={i} aria-pressed={group === i} onClick={() => filter(i)}>
                 <Icon />
