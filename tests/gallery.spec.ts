@@ -3,12 +3,13 @@ import { test, expect } from "@playwright/test"
 test("gallery, filtering, preferences and saved items", async ({ page }) => {
   await page.goto("/")
   const cards = page.locator("article")
-  await expect(cards).toHaveCount(18)
+  await expect(cards).toHaveCount(24)
   await page.evaluate(() => document.fonts.ready)
+  await page.waitForTimeout(900)
   await page.screenshot({ path: "test-results/desktop.jpg" })
   for (const filter of (await page.locator(".filters button").all()).slice(1)) {
     await filter.click()
-    await expect(cards).toHaveCount(3)
+    await expect(cards).toHaveCount((await filter.innerText()).includes("VFX") ? 6 : 3)
   }
   await page.locator(".filters button").first().click()
   await page.keyboard.press("/")
@@ -27,7 +28,7 @@ test("gallery, filtering, preferences and saved items", async ({ page }) => {
 test("live interactions", async ({ page }) => {
   await page.goto("/")
   const pieces = page.locator(".demo")
-  await expect(pieces).toHaveCount(18)
+  await expect(pieces).toHaveCount(24)
   for (const piece of await pieces.all()) {
     const first = piece.locator("button,a,select").first()
     if (await first.evaluate((el) => el.tagName === "SELECT")) await first.selectOption("VI")
@@ -46,9 +47,15 @@ test("live interactions", async ({ page }) => {
 test("every code sample and prompt copies, mobile and desktop previews open", async ({ page }) => {
   test.setTimeout(90000)
   await page.goto("/")
-  await expect(page.locator("article")).toHaveCount(18)
+  await expect(page.locator("article")).toHaveCount(24)
   const dialog = page.locator("dialog")
   const mapping: Record<string, string> = {
+    "Flux Orb": "FluxOrb",
+    "Prism Pass": "PrismPass",
+    "Slice Gallery": "SliceGallery",
+    "Spring Menu": "SpringMenu",
+    "Warp Drive": "WarpDrive",
+    "Flip Clock": "FlipClock",
     "Orbit Dock": "OrbitDock",
     "Photo Stack": "PhotoStack",
     "Copy Link": "CopyLink",
@@ -94,8 +101,9 @@ test("every code sample and prompt copies, mobile and desktop previews open", as
 test("phone viewport and narrow widths", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 })
   await page.goto("/")
-  await expect(page.locator("article")).toHaveCount(18)
+  await expect(page.locator("article")).toHaveCount(24)
   await page.evaluate(() => document.fonts.ready)
+  await page.waitForTimeout(900)
   await page.screenshot({ path: "test-results/phone.jpg" })
   for (const width of [320, 375, 640, 768, 1024, 1120, 1440]) {
     await page.setViewportSize({ width, height: 840 })

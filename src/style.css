@@ -292,6 +292,49 @@ kbd {
   transform: scale(var(--scale, 1));
   width: max-content;
 }
+.immersive .demo {
+  width: 100%;
+  height: 100%;
+  transform: none;
+  isolation: isolate;
+}
+.immersive {
+  container-type: size;
+}
+body:has(dialog[open]) .grid .immersive * {
+  animation-play-state: paused !important;
+}
+.grid .immersive {
+  content-visibility: auto;
+}
+@media (prefers-reduced-motion: no-preference) {
+  dialog[open] {
+    animation: fgOpen 0.26s cubic-bezier(0.23, 0.96, 0.33, 1);
+  }
+  .frame {
+    animation: fgReveal 0.38s ease-out;
+  }
+  .mark[aria-pressed="true"] svg {
+    animation: fgSave 0.34s ease-out;
+  }
+}
+@keyframes fgReveal {
+  from {
+    opacity: 0.4;
+    translate: 0 6px;
+  }
+}
+@keyframes fgOpen {
+  from {
+    opacity: 0.1;
+    transform: translateY(12px) scale(0.98);
+  }
+}
+@keyframes fgSave {
+  50% {
+    transform: scale(1.28) rotate(-12deg);
+  }
+}
 .float {
   position: absolute;
   top: 14px;

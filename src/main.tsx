@@ -42,7 +42,15 @@ function useStored<T>(key: string, initial: T) {
   return [value, set] as const
 }
 
-function Stage({ piece, wide = false }: { piece: Piece; wide?: boolean }) {
+function Stage({
+  piece,
+  wide = false,
+  paused = false,
+}: {
+  piece: Piece
+  wide?: boolean
+  paused?: boolean
+}) {
   const [event, report] = useState("")
   const canvas = useRef<HTMLDivElement>(null)
   useEffect(() => {
@@ -77,7 +85,7 @@ function Stage({ piece, wide = false }: { piece: Piece; wide?: boolean }) {
       }}
     >
       <div className="demo">
-        <piece.View {...props} />
+        <piece.View {...props} paused={paused} />
       </div>
       {event && <output>{event}</output>}
     </div>
@@ -361,14 +369,19 @@ function App() {
           </label>
         </div>
         <div className="filters">
-          {[{ en: "All", vi: "Tất cả", icon: LayoutGrid }, ...categories].map(
-            ({ icon: Icon, ...labels }, i) => (
-              <button key={i} aria-pressed={group === i - 1} onClick={() => filter(i - 1)}>
+          {[-1, 6, 0, 1, 2, 3, 4, 5].map((i) => {
+            const { icon: Icon, ...labels } = categories[i] ?? {
+              en: "All",
+              vi: "Tất cả",
+              icon: LayoutGrid,
+            }
+            return (
+              <button key={i} aria-pressed={group === i} onClick={() => filter(i)}>
                 <Icon />
                 {labels[lang]}
               </button>
-            ),
-          )}
+            )
+          })}
         </div>
         <div className="grid">
           {visible.map((piece) => {
@@ -376,7 +389,7 @@ function App() {
             return (
               <article key={piece.id}>
                 <div className="frame">
-                  <Stage piece={piece} />
+                  <Stage piece={piece} paused={!!detail} />
                   <button
                     className="float mark"
                     aria-label={(vi ? "Lưu " : "Save ") + piece.name}

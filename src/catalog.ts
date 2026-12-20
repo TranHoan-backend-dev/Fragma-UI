@@ -6,6 +6,7 @@ import {
   GalleryVerticalEnd,
   MousePointer2,
   Compass,
+  Sparkles,
 } from "lucide-react"
 
 export const categories = [
@@ -15,18 +16,60 @@ export const categories = [
   { en: "Footers", vi: "Chân trang", icon: PanelBottom },
   { en: "Cards", vi: "Thẻ", icon: GalleryVerticalEnd },
   { en: "Buttons", vi: "Nút", icon: MousePointer2 },
+  { en: "Motion & VFX", vi: "Chuyển động & VFX", icon: Sparkles },
 ]
 
-const views = import.meta.glob<ComponentType<{ onSearch?: (query: string) => void }>>(
-  "./pieces/*.tsx",
-  { eager: true, import: "default" },
-)
+const views = import.meta.glob<
+  ComponentType<{ onSearch?: (query: string) => void; paused?: boolean }>
+>("./pieces/*.tsx", { eager: true, import: "default" })
 const sources = import.meta.glob<string>("./pieces/*.tsx", {
   eager: true,
   query: "?raw",
   import: "default",
 })
 const entries: [number, string, string, string, string][] = [
+  [
+    6,
+    "Flux Orb",
+    "immersive",
+    "Build a glowing particle orb as an activity switch. Deform the luminous ribbon around the pointer and intensify the waveform when toggled. Connect the pressed state to the app action. Give the parent a definite height.",
+    "FluxOrb",
+  ],
+  [
+    6,
+    "Prism Pass",
+    "immersive",
+    "Build a holographic membership card that tilts with pointer movement. Project a metallic knot on the front, shift the specular highlight and flip to reveal the member details on tap. Supply a parent with a definite height.",
+    "PrismPass",
+  ],
+  [
+    6,
+    "Slice Gallery",
+    "immersive",
+    "Transition between landscape photos in seven staggered alternating vertical strips. Support horizontal swipe, arrows and keyboard navigation. Replace images with local assets and set an explicit parent height.",
+    "SliceGallery",
+  ],
+  [
+    6,
+    "Spring Menu",
+    "immersive",
+    "Fan out five quick actions in a semicircle with staggered spring motion, then fold them back on selection. Connect the selection callback to real creation tools. Give the parent a definite height.",
+    "SpringMenu",
+  ],
+  [
+    6,
+    "Warp Drive",
+    "immersive",
+    "Use a pointer-responsive radial star field for a launch button. Accelerate the particle streaks on activation and run the action once per launch. Give the parent a definite height.",
+    "WarpDrive",
+  ],
+  [
+    6,
+    "Flip Clock",
+    "immersive",
+    "Display the user's current local time with physically hinged split-flap digits. Flip only changed digits, align to the second, and let the user switch 12/24 hour formats. Give the parent a definite height.",
+    "FlipClock",
+  ],
   [
     0,
     "Orbit Dock",

@@ -1,6 +1,10 @@
 # Fragma UI
 
-Interactive React components with copyable TypeScript, scoped CSS and integration prompts. The gallery includes 18 examples across navigation, headers, sidebars, footers, cards and buttons. Sliding Tabs also includes a Rust implementation for Dioxus 0.7.
+Interactive React components with copyable TypeScript, scoped CSS and integration prompts. The gallery includes 24 examples across Motion & VFX, navigation, headers, sidebars, footers, cards and buttons. Sliding Tabs also includes a Rust implementation for Dioxus 0.7.
+
+## Motion & VFX
+
+Try the pulse switch in Flux Orb, flip the Prism Pass, swipe through Slice Gallery, pick an action in Spring Menu, trigger Warp Drive or switch time formats in Flip Clock. These components fill their parent. For a standalone demo wrap one in a container with a height of 280px or more. The examples respect the system reduced-motion setting. The canvases and clock suspend updates while offscreen or when the tab is hidden.
 
 ## Local development
 
@@ -30,7 +34,7 @@ The Rust example can be checked separately with `cargo check --manifest-path rus
 
 Each example in `src/pieces/` includes its styles. The gallery imports that file both as a React component and as source text. Add the component name, category and prompt instructions to `src/catalog.ts` and update the name mapping in the gallery test when adding a sample.
 
-The gallery intercepts example links and displays their targets. Replace placeholder routes, contact details, sample data and callbacks when integrating a component. The copied Photo Stack code references Unsplash URLs so it can run outside this repository. The gallery uses local WebP copies for offline previews.
+The gallery intercepts example links and displays their targets. Replace placeholder routes, contact details, sample data and callbacks when integrating a component. The copied Photo Stack and Slice Gallery code references Unsplash URLs so it can run outside this repository. The gallery uses local WebP copies for offline previews.
 
 ## Assets
 
