@@ -97,8 +97,8 @@
     },
     "media": {
       "part": "content",
-      "en": "Media & time",
-      "vi": "Đa phương tiện & giờ"
+      "en": "Media",
+      "vi": "Đa phương tiện"
     },
     "interactive": {
       "part": "content",
@@ -164,6 +164,11 @@
       "part": "background",
       "en": "Textures",
       "vi": "Chất liệu"
+    },
+    "widget": {
+      "part": "access",
+      "en": "Status & time",
+      "vi": "Trạng thái & đồng hồ"
     }
   }
 }

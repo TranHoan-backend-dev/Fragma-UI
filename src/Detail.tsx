@@ -334,7 +334,7 @@ export default function Detail({
               className="devices"
               data-caption={
                 cinema &&
-                (piece.edition === 9 || piece.edition === 11) &&
+                (piece.edition === 9 || piece.edition === 11 || piece.edition === 12) &&
                 piece.part !== "background"
                   ? piece.name
                   : undefined

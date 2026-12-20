@@ -1,5 +1,205 @@
 [
   {
+    "id": "ReelRoll",
+    "name": "Reel Roll",
+    "part": "access",
+    "kind": "button",
+    "themes": [
+      "retro",
+      "playful"
+    ],
+    "edition": 12,
+    "background": "immersive",
+    "behavior": "Press the sleeve. The label retracts into a vinyl disc that rolls off the edge and uncovers a record player. Back resets it.",
+    "vi": "Bấm nhãn đĩa để thu thành đĩa than, lăn qua mép và mở trình phát nhạc. Quay lại để thử lần nữa.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ]
+  },
+  {
+    "id": "IonBurst",
+    "name": "Ion Burst",
+    "part": "access",
+    "kind": "button",
+    "themes": [
+      "cosmos",
+      "light"
+    ],
+    "edition": 12,
+    "background": "immersive",
+    "behavior": "Ignite a compressed energy core. A shock wave grows from the button and reveals a solar observatory. Back returns to the core.",
+    "vi": "Nén lõi năng lượng rồi phóng sóng xung kích từ nút để mở đài quan sát. Bấm quay lại để thử tiếp.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ]
+  },
+  {
+    "id": "ZipTrail",
+    "name": "Zip Trail",
+    "part": "access",
+    "kind": "button",
+    "themes": [
+      "nature",
+      "playful"
+    ],
+    "edition": 12,
+    "background": "immersive",
+    "behavior": "The zipper head races down the fabric and parts the two sides to reveal a mountain trail.",
+    "vi": "Khóa kéo trượt xuống, tách hai nửa vải để lộ đường lên núi.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ]
+  },
+  {
+    "id": "GridShift",
+    "name": "Grid Shift",
+    "part": "access",
+    "kind": "button",
+    "themes": [
+      "minimal",
+      "light"
+    ],
+    "edition": 12,
+    "background": "immersive",
+    "behavior": "The four tiles leave the button and unfold into a live-looking project overview. Back rebuilds the launch pad.",
+    "vi": "Bốn ô tách khỏi nút rồi mở thành bảng tổng quan dự án. Quay lại để ghép nút.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ]
+  },
+  {
+    "id": "VelvetCue",
+    "name": "Velvet Cue",
+    "part": "access",
+    "kind": "button",
+    "themes": [
+      "editorial",
+      "retro"
+    ],
+    "edition": 12,
+    "background": "immersive",
+    "behavior": "Break a gold theatre seal to draw back pleated curtains and reveal the evening programme.",
+    "vi": "Tách huy hiệu vàng để mở rèm nhung và xem chương trình biểu diễn.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ]
+  },
+  {
+    "id": "LemonPress",
+    "name": "Lemon Press",
+    "part": "access",
+    "kind": "button",
+    "themes": [
+      "playful",
+      "nature"
+    ],
+    "edition": 12,
+    "background": "immersive",
+    "behavior": "Squash a citrus button and spray droplets outward. Liquid rises into a drink recipe.",
+    "vi": "Ép nút chanh cho nước bắn thành giọt rồi dâng lên thành thẻ công thức.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ]
+  },
+  {
+    "id": "PixelDive",
+    "name": "Pixel Dive",
+    "part": "access",
+    "kind": "button",
+    "themes": [
+      "retro",
+      "playful"
+    ],
+    "edition": 12,
+    "background": "immersive",
+    "behavior": "Punch the arcade key. Rows of pixel shutters cascade down into a tiny nighttime skyline.",
+    "vi": "Bấm phím máy game, các dải pixel rơi xuống để mở phố đêm.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ]
+  },
+  {
+    "id": "TideLens",
+    "name": "Tide Lens",
+    "part": "access",
+    "kind": "button",
+    "themes": [
+      "glass",
+      "light"
+    ],
+    "edition": 12,
+    "background": "immersive",
+    "behavior": "Expand a glass porthole into an underwater dive log. Ripples follow the circular reveal.",
+    "vi": "Mở rộng ô kính thành nhật ký lặn, các vòng nước lan theo viền kính.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ]
+  },
+  {
+    "id": "CarbonPrint",
+    "name": "Carbon Print",
+    "part": "access",
+    "kind": "button",
+    "themes": [
+      "editorial",
+      "minimal"
+    ],
+    "edition": 12,
+    "background": "immersive",
+    "behavior": "A mechanical key sinks into a slot and feeds a perforated paper receipt with an itemized total.",
+    "vi": "Nút cơ thụt vào khe, máy in đẩy ra hóa đơn giấy có viền răng cưa.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ]
+  },
+  {
+    "id": "AirSpring",
+    "name": "Air Spring",
+    "part": "access",
+    "kind": "button",
+    "themes": [
+      "minimal",
+      "playful"
+    ],
+    "edition": 12,
+    "background": "immersive",
+    "behavior": "Compress a spring and launch a paper rocket upward. A cloud bank wipes into a flight summary.",
+    "vi": "Nén lò xo, phóng tên lửa giấy lên cao rồi xuyên qua mây để xem hành trình.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ]
+  },
+  {
     "id": "FusionOtp",
     "name": "Fusion OTP",
     "part": "content",
@@ -642,8 +842,8 @@
   {
     "id": "LoopStatus",
     "name": "Loop Status",
-    "part": "header",
-    "kind": "app-bar",
+    "part": "access",
+    "kind": "widget",
     "themes": [
       "minimal"
     ],
@@ -1033,7 +1233,7 @@
     "id": "SilkTimer",
     "name": "Silk Timer",
     "part": "access",
-    "kind": "controls",
+    "kind": "widget",
     "themes": [
       "glass",
       "minimal"
@@ -1369,15 +1569,15 @@
   {
     "id": "StayHeader",
     "name": "Stay Header",
-    "part": "header",
-    "kind": "site-header",
+    "part": "access",
+    "kind": "overlay",
     "themes": [
       "glass",
       "minimal",
       "nature"
     ],
     "background": "immersive",
-    "behavior": "Open a frosted booking header. Choose a date, adjust party size and apply the selection. No booking is sent.",
+    "behavior": "Open a frosted booking picker. Choose a date, adjust party size and apply the selection. No booking is sent.",
     "vi": "Mở thanh đặt chỗ kính mờ. Chọn ngày, chỉnh số khách rồi áp dụng. Mẫu không gửi yêu cầu đặt chỗ.",
     "size": "520 × 300",
     "devices": [
@@ -1516,14 +1716,14 @@
   {
     "id": "IslandScore",
     "name": "Island Score",
-    "part": "header",
-    "kind": "app-bar",
+    "part": "access",
+    "kind": "widget",
     "themes": [
       "glass",
       "minimal"
     ],
     "background": "immersive",
-    "behavior": "Expand the match header. Scrub through 90 minutes to replay sample goals or jump to the final whistle.",
+    "behavior": "Expand the score widget. Scrub through 90 minutes to replay sample goals or jump to the final whistle.",
     "vi": "Mở rộng thanh tỉ số. Tua trận đấu mẫu 90 phút để xem từng bàn thắng hoặc nhảy đến cuối trận.",
     "size": "400 × 260",
     "devices": [
@@ -1572,8 +1772,8 @@
   {
     "id": "LumenClock",
     "name": "Lumen Clock",
-    "part": "content",
-    "kind": "media",
+    "part": "access",
+    "kind": "widget",
     "themes": [
       "glass",
       "light",
@@ -1670,8 +1870,8 @@
   {
     "id": "AeroIsland",
     "name": "Aero Island",
-    "part": "content",
-    "kind": "card",
+    "part": "access",
+    "kind": "widget",
     "themes": [
       "glass",
       "minimal"
@@ -2213,8 +2413,8 @@
   {
     "id": "FluxOrb",
     "name": "Flux Orb",
-    "part": "background",
-    "kind": "scene",
+    "part": "access",
+    "kind": "switch",
     "themes": [
       "light"
     ],
@@ -2284,8 +2484,8 @@
   {
     "id": "WarpDrive",
     "name": "Warp Drive",
-    "part": "background",
-    "kind": "scene",
+    "part": "access",
+    "kind": "button",
     "themes": [
       "cosmos",
       "light"
@@ -2302,8 +2502,8 @@
   {
     "id": "FlipClock",
     "name": "Flip Clock",
-    "part": "content",
-    "kind": "media",
+    "part": "access",
+    "kind": "widget",
     "themes": [
       "retro"
     ],

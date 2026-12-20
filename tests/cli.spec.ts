@@ -6,7 +6,7 @@ test("CLI registry, install and overwrite protection", async ({}, info) => {
   const dir = info.outputPath("app")
   const run = (...args: string[]) =>
     spawnSync(process.execPath, ["cli.mjs", ...args], { encoding: "utf8" })
-  expect(run("list").stdout.trim().split("\n")).toHaveLength(140)
+  expect(run("list").stdout.trim().split("\n")).toHaveLength(150)
   expect(run("add", "fusion-otp", "--dir", dir).status).toBe(0)
   const otp = readFileSync(join(dir, "FusionOtp.tsx"), "utf8")
   expect(otp).toContain("function useDemoCode(")

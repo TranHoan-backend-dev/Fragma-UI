@@ -21,13 +21,8 @@ test("part, type, theme and language remain independent", async ({ page }) => {
   ])
   await part.getByText("Header").click()
   await expect(type).toHaveValue("")
-  await expect(cards).toHaveCount(4)
-  await expect(cards.locator(".title")).toHaveText([
-    "Stay Header",
-    "Island Score",
-    "Lucent Header",
-    "Glacier Header",
-  ])
+  await expect(cards).toHaveCount(2)
+  await expect(cards.locator(".title")).toHaveText(["Lucent Header", "Glacier Header"])
   await page.locator(".locale").click()
   await expect(themes.getByText("Kính")).toHaveAttribute("aria-pressed", "true")
   await part.getByText("Chân trang").click()
@@ -35,7 +30,7 @@ test("part, type, theme and language remain independent", async ({ page }) => {
   await themes.getByText("Vũ trụ").click()
   await expect(cards).toHaveCount(0)
   await page.getByRole("button", { name: "Xóa lọc" }).click()
-  await expect(cards).toHaveCount(140)
+  await expect(cards).toHaveCount(150)
   await page.locator(".search input").fill("anh sang vu tru")
   await expect(page.locator('[data-piece="EventHorizon"]')).toHaveCount(1)
   await page.locator('[data-piece="EventHorizon"] .title').click()

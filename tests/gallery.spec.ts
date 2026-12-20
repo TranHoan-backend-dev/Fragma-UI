@@ -4,18 +4,18 @@ import { test, expect } from "@playwright/test"
 test("gallery, filtering, preferences and saved items", async ({ page }) => {
   await page.goto("/")
   const cards = page.locator("article")
-  await expect(cards).toHaveCount(140)
+  await expect(cards).toHaveCount(150)
   await page.evaluate(() => document.fonts.ready)
   await page.waitForTimeout(900)
   await page.screenshot({ path: "test-results/desktop.jpg" })
   const parts = page.getByRole("group", { name: "UI part", exact: true })
   for (const [name, count] of Object.entries({
-    Header: 10,
-    Content: 62,
+    Header: 7,
+    Content: 59,
     Footer: 8,
     "Menu Bar": 23,
-    Access: 23,
-    Background: 14,
+    Access: 41,
+    Background: 12,
   })) {
     await parts.getByRole("button", { name, exact: true }).click()
     await expect(cards).toHaveCount(count)
@@ -38,7 +38,7 @@ test("live interactions", async ({ page }) => {
   await page.goto("/")
   test.setTimeout(120000)
   const pieces = page.locator(".demo")
-  await expect(pieces).toHaveCount(140)
+  await expect(pieces).toHaveCount(150)
   for (const piece of await pieces.all()) {
     await piece.locator("..").scrollIntoViewIfNeeded()
     const first = piece.locator("button,a,select,input[type=radio]").first()
@@ -57,12 +57,22 @@ test("live interactions", async ({ page }) => {
 })
 test("every code sample and prompt copies, mobile and desktop previews open", async ({ page }) => {
   test.setTimeout(360000)
-  // Clipboard coverage does not need to replay 140 modal entrance animations.
+  // Clipboard coverage does not need to replay 150 modal entrance animations.
   await page.emulateMedia({ reducedMotion: "reduce" })
   await page.goto("/")
-  await expect(page.locator("article")).toHaveCount(140)
+  await expect(page.locator("article")).toHaveCount(150)
   const dialog = page.locator("dialog")
   const mapping: Record<string, string> = {
+    "Reel Roll": "ReelRoll",
+    "Ion Burst": "IonBurst",
+    "Zip Trail": "ZipTrail",
+    "Grid Shift": "GridShift",
+    "Velvet Cue": "VelvetCue",
+    "Lemon Press": "LemonPress",
+    "Pixel Dive": "PixelDive",
+    "Tide Lens": "TideLens",
+    "Carbon Print": "CarbonPrint",
+    "Air Spring": "AirSpring",
     "Fusion OTP": "FusionOtp",
     "Airfold Mail": "AirfoldMail",
     "Runway OTP": "RunwayOtp",
@@ -232,7 +242,7 @@ test("every code sample and prompt copies, mobile and desktop previews open", as
 test("phone viewport and narrow widths", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 })
   await page.goto("/")
-  await expect(page.locator("article")).toHaveCount(140)
+  await expect(page.locator("article")).toHaveCount(150)
   await page.evaluate(() => document.fonts.ready)
   await page.waitForTimeout(900)
   await page.screenshot({ path: "test-results/phone.jpg" })

@@ -1,6 +1,12 @@
 # Fragma UI
 
-140 interactive interface examples for React and TypeScript. Browse by platform, try a component, then take its source, design tokens or an integration prompt into your project. The gallery supports English and Vietnamese.
+150 interactive interface examples for React and TypeScript. Browse by platform, try a component, then take its source, design tokens or an integration prompt into your project. The gallery supports English and Vietnamese.
+
+## RC12 · Kinetic
+
+Search `kinetic` or open **Access → Buttons** for ten button transitions. Try Reel Roll or Ion Burst, then use Back to replay. Pass React children to replace the sample destination, and use `onOpenChange(open)` for local state. The callback fires on activation, including when motion is reduced. Provide a parent with a definite width and height. The sample screens are visual examples.
+
+Classify by the component's main job. Site and app bars belong in Header. Buttons, switches, pickers, status widgets and timers belong in Access. Background holds visual scenes and textures, even when a small control adjusts the scene. Themes describe how a component looks. Existing links and saved IDs are unchanged.
 
 ## RC11 · Keylight
 
@@ -114,7 +120,7 @@ node cli.mjs add sliding-tabs --rust --dir src
 To use the packaged CLI in another project, install the local release archive. The package contains the source templates and has no runtime npm dependencies.
 
 ```sh
-npm install -D ./fragma-ui-1.0.0-rc.11.tgz
+npm install -D ./fragma-ui-1.0.0-rc.12.tgz
 npx --no-install fragma-ui list
 npx --no-install fragma-ui add spring-menu
 ```
