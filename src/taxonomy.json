@@ -560,6 +560,11 @@
       "part": "background",
       "en": "Metal",
       "vi": "Kim loại"
+    },
+    "snow": {
+      "part": "background",
+      "en": "Snowfall",
+      "vi": "Tuyết rơi"
     }
   },
   "colors": {

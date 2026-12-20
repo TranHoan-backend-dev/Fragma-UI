@@ -49,6 +49,10 @@ export async function loadPiece(piece: Piece) {
     piece.rust ? rustSources["../rust/src/" + piece.rust]() : undefined,
   ])
   let source = raw
+  if (raw.includes("../fx/Snowfall")) {
+    const { default: snow } = await import("./fx/Snowfall.tsx?raw")
+    source = source.replace(/^import .* from ["']\.\.\/fx\/Snowfall["']$/m, () => snow)
+  }
   if (raw.includes("../fx/Observatory")) {
     const { default: sky } = await import("./fx/Observatory.tsx?raw")
     source = source.replace(/^import .* from ["']\.\.\/fx\/Observatory["']$/m, () => sky)

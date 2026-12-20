@@ -2,7 +2,11 @@
 
 [Gallery](https://fragmaui.io.vn/) · [Christmas collection](https://fragmaui.io.vn/?theme=christmas) · Created and maintained by [Pham Hoang Bao Minh](https://github.com/minh-kendo25) at [The Ocean Dev](https://theoceandev.com/).
 
-186 interactive interface examples for React and TypeScript. Browse by platform, try a component, then take its source, design tokens or an integration prompt into your project. The gallery supports English and Vietnamese.
+195 interactive interface examples for React and TypeScript. Browse by platform, try a component, then take its source, design tokens or an integration prompt into your project. The gallery supports English and Vietnamese.
+
+## RC16 · Snowfall
+
+[Browse 15 Christmas pieces](https://fragmaui.io.vn/?theme=christmas). The nine new examples include three backgrounds, three menu bars and three headers. Search for `rc16` or filter by **Background → Snowfall**. Snow stays still with reduced motion. Copied React files include the snowfall effect. The menus expose an optional onNavigate callback and Santa Search uses onSelect with a local list.
 
 ## RC15 · Christmas
 
@@ -89,7 +93,7 @@ Nine components use `src/fx/Optic.tsx` for bevel displacement. On Chromium the e
 
 ## Glass collection
 
-Choose **Glass** or **Kính** to browse 44 examples across categories. Drag the **Liquid Dock** lens between destinations or use the arrow keys. Slide **Dew Switch** to toggle it. Set **Tide Gauge** with a vertical drag, the arrow keys or the two buttons. Open **Vista Rail** to switch landscapes. **Mist Player** synthesizes three ambient loops using Web Audio after pressing play. **Crystal Bloom** refracts the poster through a moving glass flower. Tap to change the cut. It uses WebGL with a CSS fallback.
+Choose **Glass** or **Kính** to browse 45 examples across categories. Drag the **Liquid Dock** lens between destinations or use the arrow keys. Slide **Dew Switch** to toggle it. Set **Tide Gauge** with a vertical drag, the arrow keys or the two buttons. Open **Vista Rail** to switch landscapes. **Mist Player** synthesizes three ambient loops using Web Audio after pressing play. **Crystal Bloom** refracts the poster through a moving glass flower. Tap to change the cut. It uses WebGL with a CSS fallback.
 
 Adjust the glass blur in Playground for Liquid Dock, Mist Player and Vista Rail. React, design specs and prompts follow the selected blur. To use a custom background, pass Liquid Dock a CSS image string via `wallpaper`. The lens magnifies a copy of that layer. Put these demos inside a sized parent, for example 360 × 260 px. Mist Player and Vista Rail use the included images in gallery previews and remote Unsplash URLs in exported code.
 
@@ -138,7 +142,7 @@ node cli.mjs add sliding-tabs --rust --dir src
 To use the packaged CLI in another project, install the local release archive. The package contains the source templates and has no runtime npm dependencies.
 
 ```sh
-npm install -D ./fragma-ui-1.0.0-rc.15.tgz
+npm install -D ./fragma-ui-1.0.0-rc.16.tgz
 npx --no-install fragma-ui list
 npx --no-install fragma-ui add spring-menu
 ```

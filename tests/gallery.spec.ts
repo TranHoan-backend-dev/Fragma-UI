@@ -4,18 +4,18 @@ import { test, expect } from "@playwright/test"
 test("gallery, filtering, preferences and saved items", async ({ page }) => {
   await page.goto("/")
   const cards = page.locator("article")
-  await expect(cards).toHaveCount(186)
+  await expect(cards).toHaveCount(195)
   await page.evaluate(() => document.fonts.ready)
   await page.waitForTimeout(900)
   await page.screenshot({ path: "test-results/desktop.jpg" })
   const parts = page.getByRole("group", { name: "UI part", exact: true })
   for (const [name, count] of Object.entries({
-    Header: 9,
+    Header: 12,
     Content: 70,
     Footer: 10,
-    "Menu Bar": 27,
+    "Menu Bar": 30,
     Access: 55,
-    Background: 15,
+    Background: 18,
   })) {
     await parts.getByRole("button", { name, exact: true }).click()
     await expect(cards).toHaveCount(count)
@@ -38,7 +38,7 @@ test("live interactions", async ({ page }) => {
   await page.goto("/")
   test.setTimeout(120000)
   const pieces = page.locator(".demo")
-  await expect(pieces).toHaveCount(186)
+  await expect(pieces).toHaveCount(195)
   for (const piece of await pieces.all()) {
     await piece.locator("..").scrollIntoViewIfNeeded()
     const first = piece.locator("button,a,select,input[type=radio]").first()
@@ -57,12 +57,21 @@ test("live interactions", async ({ page }) => {
 })
 test("every code sample and prompt copies, mobile and desktop previews open", async ({ page }) => {
   test.setTimeout(540000)
-  // Clipboard coverage does not need to replay 186 modal entrance animations.
+  // Clipboard coverage does not need to replay 195 modal entrance animations.
   await page.emulateMedia({ reducedMotion: "reduce" })
   await page.goto("/")
-  await expect(page.locator("article")).toHaveCount(186)
+  await expect(page.locator("article")).toHaveCount(195)
   const dialog = page.locator("dialog")
   const mapping: Record<string, string> = {
+    "Midnight Express": "MidnightExpress",
+    "Stocking Dock": "StockingDock",
+    "Holly Market": "HollyMarket",
+    "Solstice Vale": "SolsticeVale",
+    "Ginger Tabs": "GingerTabs",
+    "Santa Search": "SantaSearch",
+    "Brass Noel": "BrassNoel",
+    "Bauble Bar": "BaubleBar",
+    "Alpine Header": "AlpineHeader",
     "Snow Globe": "SnowGlobe",
     "Velvet Parcel": "VelvetParcel",
     "Fir Lights": "FirLights",
@@ -278,7 +287,7 @@ test("every code sample and prompt copies, mobile and desktop previews open", as
 test("phone viewport and narrow widths", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 })
   await page.goto("/")
-  await expect(page.locator("article")).toHaveCount(186)
+  await expect(page.locator("article")).toHaveCount(195)
   await page.evaluate(() => document.fonts.ready)
   await page.waitForTimeout(900)
   await page.screenshot({ path: "test-results/phone.jpg" })

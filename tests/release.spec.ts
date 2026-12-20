@@ -7,7 +7,7 @@ test("previews defer offscreen modules and fetch source on inspection", async ({
     if (r.url().includes("/src/pieces/")) files.push(r.url())
   })
   await page.goto("/")
-  await expect(page.locator(".fg-snowglobe")).toBeVisible()
+  await expect(page.locator(".fg-midnightexpress")).toBeVisible()
   expect(files.length).toBeLessThan(25)
   expect(files.some((f) => f.includes("?raw") || f.includes("SegmentTabs"))).toBe(false)
   await page.locator('[data-piece="SegmentTabs"] .title').click()
@@ -74,7 +74,7 @@ test("links open directly, support history and avoid leaking query strings", asy
   await page.goForward()
   await expect(page.locator("pre")).toContainText("function LightConsole")
   await page.goto("/?piece=missing")
-  await expect(page.locator("article")).toHaveCount(186)
+  await expect(page.locator("article")).toHaveCount(195)
   await expect(modal).toHaveCount(0)
 })
 

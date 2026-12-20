@@ -271,8 +271,9 @@
   min-width: 0;
 }
 .cardName small {
+  flex-wrap: wrap;
   display: flex;
-  gap: 6px;
+  gap: 3px 6px;
   align-items: center;
   margin-top: 4px;
   color: var(--muted);

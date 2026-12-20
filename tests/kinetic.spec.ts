@@ -55,6 +55,9 @@ test("widgets, date pickers, switches and actions do not appear as headers or ba
   const ids = () => page.locator("article").evaluateAll((els) => els.map((e) => e.dataset.piece))
   await selectPart("Header")
   expect(await ids()).toEqual([
+    "HollyMarket",
+    "SantaSearch",
+    "AlpineHeader",
     "MarketHeader",
     "GrooveHeader",
     "IndexHeader",

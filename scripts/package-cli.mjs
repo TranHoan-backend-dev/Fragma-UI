@@ -10,6 +10,7 @@ const files = [
   "THIRD_PARTY.md",
   "src/registry.json",
   "src/taxonomy.json",
+  "src/fx/Snowfall.tsx",
   "src/fx/Surface.tsx",
   "src/fx/Observatory.tsx",
   "src/fx/DemoCode.tsx",

@@ -1,5 +1,262 @@
 [
   {
+    "id": "MidnightExpress",
+    "name": "Midnight Express",
+    "part": "background",
+    "kind": "scene",
+    "features": [
+      "snow"
+    ],
+    "themes": [
+      "christmas",
+      "retro"
+    ],
+    "edition": 16,
+    "background": "immersive",
+    "behavior": "Switch between drifting snow and a blizzard as a steam train crosses the viaduct.",
+    "vi": "Chuyển từ tuyết nhẹ sang bão tuyết khi đoàn tàu hơi nước băng qua cầu.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "blue": "#191337",
+      "purple": "#56447f",
+      "pink": "#f9a79b",
+      "cream": "#ffefcc"
+    }
+  },
+  {
+    "id": "StockingDock",
+    "name": "Stocking Dock",
+    "part": "menu",
+    "kind": "dock",
+    "features": [
+      "bottom"
+    ],
+    "themes": [
+      "christmas",
+      "playful"
+    ],
+    "edition": 16,
+    "background": "immersive",
+    "behavior": "Choose a destination to swing its Christmas stocking beneath a snow-capped dock.",
+    "vi": "Chọn mục trên thanh dưới phủ tuyết để chiếc tất Giáng sinh đung đưa.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "teal": "#184e49",
+      "red": "#d83343",
+      "white": "#fff8ef"
+    }
+  },
+  {
+    "id": "HollyMarket",
+    "name": "Holly Market",
+    "part": "header",
+    "kind": "site-header",
+    "features": [
+      "title",
+      "cart"
+    ],
+    "themes": [
+      "christmas",
+      "retro"
+    ],
+    "edition": 16,
+    "background": "immersive",
+    "behavior": "Open the gift bag under the snow and fairy lights, then adjust the number of presents.",
+    "vi": "Mở giỏ dưới dải đèn và tuyết, thêm hoặc bớt hộp quà.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "green": "#104434",
+      "cream": "#fff5dc",
+      "red": "#b31930"
+    }
+  },
+  {
+    "id": "SolsticeVale",
+    "name": "Solstice Vale",
+    "part": "background",
+    "kind": "scene",
+    "features": [
+      "snow",
+      "aurora"
+    ],
+    "themes": [
+      "christmas",
+      "nature"
+    ],
+    "edition": 16,
+    "background": "immersive",
+    "behavior": "Change the northern lights from jade to rose above a snowy cabin and its reflection.",
+    "vi": "Đổi màu cực quang từ ngọc sang hồng trên mái nhà phủ tuyết và mặt hồ.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "blue": "#153765",
+      "teal": "#64e6e3",
+      "white": "#edf9ff"
+    }
+  },
+  {
+    "id": "GingerTabs",
+    "name": "Ginger Tabs",
+    "part": "menu",
+    "kind": "tabs",
+    "features": [
+      "tabs"
+    ],
+    "themes": [
+      "christmas",
+      "playful"
+    ],
+    "edition": 16,
+    "background": "immersive",
+    "behavior": "Slide vanilla icing between bakery sections on a snowy gingerbread menu.",
+    "vi": "Chuyển mục trên thanh bánh gừng phủ tuyết để lớp kem trượt theo.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "pink": "#ca696e",
+      "brown": "#ac5629",
+      "cream": "#fff8e6"
+    }
+  },
+  {
+    "id": "SantaSearch",
+    "name": "Santa Search",
+    "part": "header",
+    "kind": "app-bar",
+    "features": [
+      "title",
+      "search"
+    ],
+    "themes": [
+      "christmas",
+      "playful"
+    ],
+    "edition": 16,
+    "background": "immersive",
+    "behavior": "Search a local North Pole address book under falling snow and select a recipient.",
+    "vi": "Tìm và chọn người nhận trong danh bạ Bắc Cực giữa những bông tuyết rơi.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "red": "#aa0826",
+      "cream": "#fff4db",
+      "green": "#106352"
+    }
+  },
+  {
+    "id": "BrassNoel",
+    "name": "Brass Noel",
+    "part": "background",
+    "kind": "scene",
+    "features": [
+      "snow"
+    ],
+    "themes": [
+      "christmas",
+      "light"
+    ],
+    "edition": 16,
+    "background": "immersive",
+    "behavior": "Dim or relight the golden bokeh behind swinging ornaments and drifting snow.",
+    "vi": "Bật tắt ánh đèn vàng sau những quả châu đung đưa giữa tuyết.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "green": "#043936",
+      "yellow": "#efbc63",
+      "red": "#f04239"
+    }
+  },
+  {
+    "id": "BaubleBar",
+    "name": "Bauble Bar",
+    "part": "menu",
+    "kind": "tabs",
+    "features": [
+      "tabs"
+    ],
+    "themes": [
+      "christmas",
+      "light"
+    ],
+    "edition": 16,
+    "background": "immersive",
+    "behavior": "Choose a festival section to ring and light up its ornament under a snowy garland.",
+    "vi": "Chọn mục để quả châu lắc nhẹ và sáng lên dưới dây đèn phủ tuyết.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "purple": "#231640",
+      "red": "#c01f44",
+      "yellow": "#ffe391"
+    }
+  },
+  {
+    "id": "AlpineHeader",
+    "name": "Alpine Header",
+    "part": "header",
+    "kind": "site-header",
+    "features": [
+      "title",
+      "menu"
+    ],
+    "themes": [
+      "christmas",
+      "glass",
+      "nature"
+    ],
+    "edition": 16,
+    "background": "immersive",
+    "behavior": "Open a frosted navigation menu above snowy mountains and choose a destination. Escape closes the menu.",
+    "vi": "Mở menu kính mờ trên dãy núi tuyết và chọn điểm đến. Nhấn Escape để đóng.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "blue": "#5778ae",
+      "white": "#edf9ff"
+    }
+  },
+  {
     "id": "SnowGlobe",
     "name": "Snow Globe",
     "part": "content",

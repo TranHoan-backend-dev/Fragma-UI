@@ -50,6 +50,10 @@ async function main() {
         /\/images\/([\w-]+)\.webp/g,
         "https://images.unsplash.com/photo-$1?w=900&q=85&fit=crop&fm=jpg",
       )
+  if (code.includes("../fx/Snowfall")) {
+    const snow = await read("./src/fx/Snowfall.tsx")
+    code = code.replace(/^import .* from ["']\.\.\/fx\/Snowfall["']$/m, () => snow)
+  }
   if (code.includes("../fx/Observatory")) {
     const sky = await read("./src/fx/Observatory.tsx")
     code = code.replace(/^import .* from ["']\.\.\/fx\/Observatory["']$/m, () => sky)

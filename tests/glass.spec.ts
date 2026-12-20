@@ -8,7 +8,7 @@ test.beforeEach(async ({ page }) => {
 })
 
 test("glass collection, navigation, keyboard and blur exports", async ({ page }) => {
-  await expect(page.locator("article")).toHaveCount(44)
+  await expect(page.locator("article")).toHaveCount(45)
   const dock = page.locator(".fg-liquiddock")
   await dock.getByLabel("Favorites").click()
   await expect(dock.getByLabel("Favorites")).toHaveAttribute("aria-pressed", "true")
@@ -41,7 +41,7 @@ test("glass collection, navigation, keyboard and blur exports", async ({ page })
     "true",
   )
   await page.getByLabel("Platform", { exact: true }).selectOption("Mobile")
-  await expect(page.locator("article")).toHaveCount(38)
+  await expect(page.locator("article")).toHaveCount(39)
 })
 
 test("drag the glass lens, toggle power and set water level on touch screens", async ({
