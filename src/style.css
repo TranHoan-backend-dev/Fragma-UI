@@ -29,17 +29,18 @@ a:focus-visible {
   --hover: #232327;
   --line: #29292e;
   --text: #f7f7f8;
-  --muted: #a1a1aa;
+  --heading: "Fraunces Variable", Georgia, serif;
+  --ui: "Inter Variable", system-ui, sans-serif;
+  --mono: "JetBrains Mono Variable", ui-monospace, Consolas, monospace;
+  --secondary: #bdbdc6;
+  --muted: #a4a4ae;
   --sub: #85858e;
   --lime: #bafb66;
   --accent: var(--lime);
   background: var(--base);
   color: var(--text);
   min-height: 100vh;
-  font:
-    500 14px/1.5 "Inter Variable",
-    system-ui,
-    sans-serif;
+  font: 500 14px/1.5 var(--ui);
 }
 .light {
   --base: #f8f8fa;
@@ -47,6 +48,7 @@ a:focus-visible {
   --hover: #ececf1;
   --line: #dedee4;
   --text: #141417;
+  --secondary: #50505c;
   --muted: #62626d;
   --sub: #696975;
   --accent: #43700a;
@@ -92,9 +94,9 @@ a:focus-visible {
   stroke-width: 1.8;
 }
 .brand {
-  font-size: 22px;
-  letter-spacing: -1.15px;
-  font-weight: 720;
+  font-size: 23px;
+  letter-spacing: -0.045em;
+  font-weight: 735;
   gap: 0 !important;
 }
 .brand span {
@@ -116,6 +118,9 @@ a:focus-visible {
 }
 .bar nav button {
   height: 100%;
+  font-size: 15px;
+  font-weight: 530;
+  letter-spacing: -0.015em;
   color: var(--muted);
   position: relative;
 }
@@ -123,6 +128,9 @@ a:focus-visible {
 .bar nav button:hover,
 .locale:hover {
   color: var(--text);
+}
+.bar nav button[aria-pressed="true"] {
+  font-weight: 650;
 }
 .bar nav button[aria-pressed="true"]:after {
   content: "";
@@ -137,10 +145,11 @@ a:focus-visible {
   color: var(--accent);
 }
 .bar small {
+  font: 550 12px/1.4 var(--mono);
   color: var(--accent);
 }
 .locale {
-  font-size: 13px;
+  font: 550 13px/1.4 var(--mono);
   color: var(--muted);
   margin-right: 18px;
 }
@@ -167,7 +176,7 @@ a:focus-visible {
   color: var(--text);
 }
 main {
-  padding: 53px 0 80px;
+  padding: 42px 0 80px;
 }
 .intro {
   display: flex;
@@ -180,11 +189,12 @@ h2,
 p {
   margin: 0;
 }
-h1 {
-  font-size: clamp(40px, 4vw, 58px);
-  letter-spacing: -0.065em;
-  font-weight: 640;
-  line-height: 1.12;
+.intro h1 {
+  font: 520 clamp(3.625rem, 5.35vw, 4.75rem)/1.08 var(--heading);
+  letter-spacing: -0.048em;
+}
+.intro h1 em {
+  margin-left: 0.012em;
 }
 em {
   color: var(--accent);
@@ -196,6 +206,20 @@ p {
   font-size: 15px;
   font-weight: 400;
   letter-spacing: -0.15px;
+}
+.intro p {
+  margin-top: 9px;
+  color: var(--secondary);
+  font-size: 1rem;
+  line-height: 1.55;
+  font-weight: 425;
+  letter-spacing: -0.012em;
+  text-wrap: pretty;
+}
+.intro p strong {
+  font-weight: 660;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
 }
 .search {
   background: var(--surface);
@@ -215,7 +239,8 @@ p {
   min-width: 0;
   flex: 1;
   color: var(--text);
-  font-weight: 400;
+  font-size: 15px;
+  font-weight: 425;
 }
 .search input::placeholder {
   color: var(--sub);
@@ -228,7 +253,7 @@ kbd {
   background: var(--hover);
   border-radius: 5px;
   padding: 2px 7px;
-  font-size: 12px;
+  font: 500 12px/1.4 var(--mono);
 }
 .filters {
   display: flex;
@@ -239,10 +264,11 @@ kbd {
 .filters button {
   padding: 0 16px;
   height: 38px;
-  font-size: 13px;
+  font-size: 14px;
+  letter-spacing: -0.01em;
   border: 1px solid var(--line);
   border-radius: 30px;
-  color: var(--muted);
+  color: var(--secondary);
   white-space: nowrap;
 }
 .filters button:hover {
@@ -254,7 +280,7 @@ kbd {
   color: #161c0f;
   background: var(--lime);
   border-color: transparent;
-  font-weight: 620;
+  font-weight: 650;
 }
 .grid {
   display: grid;
@@ -366,10 +392,14 @@ body:has(dialog[open]) .grid .immersive * {
   gap: 12px;
   padding: 11px 1px 0;
 }
-.title {
-  font-size: 16px;
-  letter-spacing: -0.45px;
-  font-weight: 590;
+.cardName h2 {
+  font: 555 clamp(1.25rem, 1.65vw, 1.4375rem)/1.25 var(--heading);
+  letter-spacing: -0.03em;
+}
+.cardName .title {
+  display: block;
+  max-width: 100%;
+  letter-spacing: inherit;
   text-align: left;
 }
 .title:hover,
@@ -491,15 +521,19 @@ dialog::backdrop {
 .line {
   gap: 8px;
 }
-.line h2 {
-  margin-right: auto;
-  font-size: 21px;
-  letter-spacing: -0.6px;
+.identity h2,
+.empty h2 {
+  font: 550 clamp(1.5rem, 3vw, 2rem)/1.2 var(--heading);
+  letter-spacing: -0.035em;
+  overflow-wrap: anywhere;
 }
 .tools,
 .devices {
   gap: 5px;
   margin: 18px 0;
+}
+.tools button[aria-pressed="true"] {
+  font-weight: 660;
 }
 .tools button {
   padding: 9px 14px;
@@ -544,9 +578,8 @@ pre {
   overflow: auto;
   overflow-wrap: anywhere;
   border-radius: 14px;
-  font:
-    13px/1.7 Consolas,
-    monospace;
+  font: 425 13px/1.75 var(--mono);
+  font-variant-ligatures: none;
 }
 .empty {
   display: grid;
@@ -589,8 +622,8 @@ pre {
   .meta {
     gap: 7px;
   }
-  .title {
-    font-size: 15px;
+  .intro p {
+    font-size: 0.9375rem;
   }
   .panel {
     padding: 14px;
@@ -649,7 +682,15 @@ pre {
     font-size: 14px;
   }
   .intro h1 {
-    font-size: 39px;
+    font-size: clamp(2.5rem, 11.7vw, 3.625rem);
+  }
+  .intro p {
+    font-size: 0.875rem;
+    margin-top: 7px;
+    text-wrap: balance;
+  }
+  .cardName h2 {
+    font-size: 1.3125rem;
   }
   .meta {
     padding-top: 7px;

@@ -38,14 +38,17 @@ test("part, type, theme and language remain independent", async ({ page }) => {
   await expect(page.locator(".identity")).toContainText("Vũ trụ · Ánh sáng")
 })
 
-test("the two filter groups fit without horizontal scrolling", async ({ page }) => {
+test("headings, captions and filter labels fit in both languages", async ({ page }) => {
   await page.goto("/")
   for (const lang of ["en", "vi"]) {
     if (lang === "vi") await page.locator(".locale").click()
-    for (const width of [320, 360, 375, 414, 600, 768, 1024, 1280]) {
+    await page.evaluate(() => document.fonts.ready)
+    for (const width of [320, 360, 375, 414, 600, 768, 1024, 1101, 1280, 1536]) {
       await page.setViewportSize({ width, height: 760 })
       const overflowing = await page
-        .locator(".browsePanel,.filters,.filters button")
+        .locator(
+          ".intro h1, .cardName, .cardName .title, .cardName small, .browsePanel, .filterRow > b, .filters, .filters button",
+        )
         .evaluateAll((elements) =>
           elements.filter((el) => el.scrollWidth > el.clientWidth + 1).map((el) => el.textContent),
         )

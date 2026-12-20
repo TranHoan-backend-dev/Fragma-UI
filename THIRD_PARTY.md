@@ -4,7 +4,7 @@ The MIT grant for Fragma UI covers original project code. Third-party materials 
 
 - React, React DOM, Scheduler — MIT
 - Lucide React — ISC and MIT (includes Feather)
-- Inter Variable — SIL Open Font License 1.1
+- Fraunces, Inter and JetBrains Mono (variable fonts) — SIL Open Font License 1.1
 - Sample photos — [Unsplash License](https://unsplash.com/license). The gallery includes resized WebP files. Replace these with your own images when integrating an example. The CLI uses external photo URLs.
 
 The gallery includes the applicable library and font notices in `NOTICE.txt`. Source photographs are linked below.

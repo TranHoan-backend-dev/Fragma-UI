@@ -30,7 +30,9 @@ import {
   ChevronDown,
   RotateCcw,
 } from "lucide-react"
+import "@fontsource-variable/fraunces"
 import "@fontsource-variable/inter"
+import "@fontsource-variable/jetbrains-mono"
 import {
   parts,
   themes,
@@ -393,13 +395,20 @@ function App() {
               <em>.</em>
             </h1>
             <p>
-              {onlySaved
-                ? vi
-                  ? "Các mẫu đã lưu trên trình duyệt này."
-                  : "Your collection in this browser."
-                : vi
-                  ? pieces.length + " mẫu tương tác, có sẵn mã nguồn và prompt AI."
-                  : pieces.length + " interactive UI components with code and AI prompts."}
+              {onlySaved ? (
+                vi ? (
+                  "Các mẫu đã lưu trên trình duyệt này."
+                ) : (
+                  "Your collection in this browser."
+                )
+              ) : (
+                <>
+                  <strong>{pieces.length}</strong>{" "}
+                  {vi
+                    ? "mẫu tương tác, có sẵn mã nguồn và prompt AI."
+                    : "interactive UI components with code and AI prompts."}
+                </>
+              )}
             </p>
           </div>
           <div className="find">
@@ -624,9 +633,11 @@ function App() {
                 </div>
                 <div className="meta">
                   <div className="cardName">
-                    <button className="title" onClick={() => open({ piece, tab: 0 })}>
-                      {piece.name}
-                    </button>
+                    <h2>
+                      <button className="title" onClick={() => open({ piece, tab: 0 })}>
+                        {piece.name}
+                      </button>
+                    </h2>
                     <small>
                       {parts[piece.part][lang]}
                       <span className="swatches14">

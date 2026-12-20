@@ -5,7 +5,9 @@ for (const dep of [
   "react-dom",
   "scheduler",
   "lucide-react",
+  "@fontsource-variable/fraunces",
   "@fontsource-variable/inter",
+  "@fontsource-variable/jetbrains-mono",
 ]) {
   sections.push(dep + "\n\n" + (await readFile("node_modules/" + dep + "/LICENSE", "utf8")))
 }
