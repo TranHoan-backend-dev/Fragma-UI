@@ -35,14 +35,14 @@ export default function StudioRail({ onChange }: { onChange?: (tab: string) => v
   & button, & a { color: inherit; font: inherit; cursor: pointer; text-decoration: none; }
   & button { border: 0; padding: 0; background: transparent; }
   & svg { flex-shrink: 0; }
-  & aside { background:white; padding:10px; width:190px; border-radius:16px; color:#63636a; box-shadow:0 12px 32px #2d335722,0 1px 3px #24284b24; transition:width .3s; overflow:hidden }
+  & aside { background:white; padding:10px; width:190px; border-radius:16px; color:#63636a; box-shadow:0 12px 32px #2d335722,0 1px 3px #24284b24; transition:width calc(.3s / var(--fg-rate,1)); overflow:hidden }
   & button { width:100%; display:flex; align-items:center; text-align:left; gap:11px; padding:9px 11px; border-radius:8px; font-size:13px }
   & button:first-child { color:#141419; margin-bottom:8px; font-weight:700; font-size:15px }
   & span { flex:1 }
   & [data-open=false] { width:62px }
   & [data-open=false] span { display:none }
   & button:hover { background:#f6f6f9 }
-  & [aria-pressed=true] { color:#5842df; background:#efedff }
+  & [aria-pressed=true] { color:var(--fg-accent,#5842df); background:#efedff }
 }
 @media(prefers-reduced-motion:reduce){ .fg-studiorail * { transition:none!important; animation:none!important } }
       `}</style>

@@ -1,0 +1,362 @@
+[
+  {
+    "id": "SilkField",
+    "name": "Silk Field",
+    "group": 8,
+    "background": "immersive",
+    "behavior": "Pointer bends silk folds. Tap to change violet and aqua palettes. Fall back to a gradient without WebGL.",
+    "vi": "Di chuyển để uốn lụa. Chạm đổi tím và xanh ngọc. Dùng nền chuyển màu khi thiếu WebGL.",
+    "size": "350 × 230 · WebGL 1",
+    "devices": ["Web"]
+  },
+  {
+    "id": "AtlasWorkspace",
+    "name": "Atlas Workspace",
+    "group": 7,
+    "background": "immersive",
+    "behavior": "Toggle the sidebar, create tasks and mark each complete. Preserve each list when switching views.",
+    "vi": "Thu gọn thanh bên, thêm việc và đánh dấu hoàn tất. Giữ từng danh sách khi chuyển mục.",
+    "size": "720 × 420 · 43–164px",
+    "devices": ["Desktop"]
+  },
+  {
+    "id": "ReelDeck",
+    "name": "Reel Deck",
+    "group": 8,
+    "background": "immersive",
+    "behavior": "Drag the 3D deck. Fast swipes skip two images. Support arrow keys and wrapping.",
+    "vi": "Kéo chồng ảnh 3D. Vuốt nhanh để bỏ qua một ảnh. Hỗ trợ phím mũi tên và cuộn vòng.",
+    "size": "350 × 240 · 5 prints",
+    "devices": ["Mobile", "Web"]
+  },
+  {
+    "id": "DriftTabs",
+    "name": "Drift Tabs",
+    "group": 7,
+    "background": "immersive",
+    "behavior": "Move the selection pill between four destinations, crossfade travel imagery and respect the bottom safe area.",
+    "vi": "Di chuyển nền chọn giữa bốn mục, đổi ảnh nền và chừa vùng an toàn dưới màn hình.",
+    "size": "360 × 640 · 44px",
+    "devices": ["Mobile"]
+  },
+  {
+    "id": "GravityWell",
+    "name": "Gravity Well",
+    "group": 8,
+    "background": "immersive",
+    "behavior": "Drag and release nine marbles. Reverse gravity with a button. Resolve circle collisions in small time steps.",
+    "vi": "Kéo thả chín viên bi. Nhấn nút để đảo trọng lực. Tính va chạm theo bước thời gian nhỏ.",
+    "size": "350 × 225 · 120 Hz",
+    "devices": ["Mobile", "Desktop", "Web"]
+  },
+  {
+    "id": "GlacierHeader",
+    "name": "Glacier Header",
+    "group": 7,
+    "background": "immersive",
+    "behavior": "Shrink a sticky glass navigation bar after 30px of scrolling. Cycle through three sections.",
+    "vi": "Thu gọn thanh kính khi cuộn qua 30px. Chuyển lần lượt qua ba phần.",
+    "size": "720 × 420 · 52→42px",
+    "devices": ["Web"]
+  },
+  {
+    "id": "CommandDeck",
+    "name": "Command Deck",
+    "group": 7,
+    "background": "immersive",
+    "behavior": "Open quick commands with Ctrl or Cmd + K while focused. Filter, use arrows, Enter and Escape. Restore focus to the trigger.",
+    "vi": "Khi có tiêu điểm, dùng Ctrl hoặc Cmd + K để lọc lệnh. Dùng phím mũi tên, Enter và Escape. Trả tiêu điểm về nút mở.",
+    "size": "720 × 420 · Ctrl/⌘ K",
+    "devices": ["Desktop"]
+  },
+  {
+    "id": "WindowFrame",
+    "name": "Window Frame",
+    "group": 7,
+    "background": "immersive",
+    "behavior": "Toggle macOS and Windows controls. Simulate minimize, maximize, close and restore. Connect the callback to the host window for native behavior.",
+    "vi": "Đổi kiểu macOS và Windows. Mô phỏng thu nhỏ, phóng to, đóng và khôi phục. Nối callback với cửa sổ thật khi tích hợp.",
+    "size": "720 × 420 · 32px",
+    "devices": ["Desktop"]
+  },
+  {
+    "id": "StudioMenu",
+    "name": "Studio Menu",
+    "group": 7,
+    "background": "immersive",
+    "behavior": "Expand a three-column resource menu above 500px. Stack on narrow screens. Dismiss with Escape or focus out.",
+    "vi": "Mở menu tài nguyên ba cột từ 500px. Xếp dọc trên màn hình hẹp. Đóng bằng Escape hoặc khi mất tiêu điểm.",
+    "size": "720 × 420 · 500px",
+    "devices": ["Web"]
+  },
+  {
+    "id": "FolioFooter",
+    "name": "Folio Footer",
+    "group": 7,
+    "background": "immersive",
+    "behavior": "Reveal two extra editorial footer links with the Index toggle. Wire links to actual routes.",
+    "vi": "Dùng nút Index để mở thêm hai liên kết cuối trang. Nối liên kết vào các trang thật.",
+    "size": "720 × 420 · 4 links",
+    "devices": ["Web"]
+  },
+  {
+    "id": "TideSheet",
+    "name": "Tide Sheet",
+    "group": 7,
+    "background": "immersive",
+    "behavior": "Swipe the handle vertically past 22px or tap to open the trip sheet. Save a trip or dismiss with Escape.",
+    "vi": "Kéo tay nắm dọc quá 22px hoặc chạm để mở bảng chuyến đi. Lưu chuyến đi hoặc nhấn Escape để đóng.",
+    "size": "360 × 640 · 66→162px",
+    "devices": ["Mobile"]
+  },
+  {
+    "id": "SummitBar",
+    "name": "Summit Bar",
+    "group": 7,
+    "background": "immersive",
+    "behavior": "Collapse a trail title after 45px of scroll. Support saving and returning to the top.",
+    "vi": "Thu tiêu đề sau khi cuộn 45px. Cho phép lưu và quay về đầu trang.",
+    "size": "360 × 640 · 100→50px",
+    "devices": ["Mobile"]
+  },
+  {
+    "id": "FluxOrb",
+    "name": "Flux Orb",
+    "group": 6,
+    "background": "immersive",
+    "behavior": "Build a glowing particle orb as an activity switch. Deform the luminous ribbon around the pointer and intensify the waveform when toggled. Connect the pressed state to the app action. Give the parent a definite height.",
+    "vi": "Bật tắt nhịp sáng. Dải hạt uốn theo con trỏ và tăng biên độ khi bật.",
+    "size": "350 × 240",
+    "devices": ["Mobile", "Desktop", "Web"]
+  },
+  {
+    "id": "PrismPass",
+    "name": "Prism Pass",
+    "group": 6,
+    "background": "immersive",
+    "behavior": "Build a holographic membership card that tilts with pointer movement. Project a metallic knot on the front, shift the specular highlight and flip to reveal the member details on tap. Supply a parent with a definite height.",
+    "vi": "Nghiêng thẻ theo con trỏ, dịch vùng phản quang. Chạm để lật mặt sau.",
+    "size": "350 × 240 · 1.64:1",
+    "devices": ["Mobile", "Desktop", "Web"]
+  },
+  {
+    "id": "SliceGallery",
+    "name": "Slice Gallery",
+    "group": 6,
+    "background": "immersive",
+    "behavior": "Transition between landscape photos in seven staggered alternating vertical strips. Support horizontal swipe, arrows and keyboard navigation. Replace images with local assets and set an explicit parent height.",
+    "vi": "Vuốt ngang hoặc dùng phím mũi tên để đổi ảnh theo bảy dải trượt xen kẽ.",
+    "size": "350 × 240 · 7",
+    "devices": ["Mobile", "Web"]
+  },
+  {
+    "id": "SpringMenu",
+    "name": "Spring Menu",
+    "group": 6,
+    "background": "immersive",
+    "behavior": "Fan out five quick actions in a semicircle with staggered spring motion, then fold them back on selection. Connect the selection callback to real creation tools. Give the parent a definite height.",
+    "vi": "Bung năm nút theo hình quạt khi chạm. Thu lại sau khi chọn và gọi tác vụ tương ứng.",
+    "size": "350 × 240 · 5",
+    "devices": ["Mobile", "Web"]
+  },
+  {
+    "id": "WarpDrive",
+    "name": "Warp Drive",
+    "group": 6,
+    "background": "immersive",
+    "behavior": "Use a pointer-responsive radial star field for a launch button. Accelerate the particle streaks on activation and run the action once per launch. Give the parent a definite height.",
+    "vi": "Nhấn để tăng tốc các vệt sáng và gọi hành động một lần. Khóa nút trong lúc chạy.",
+    "size": "350 × 240",
+    "devices": ["Desktop", "Web"]
+  },
+  {
+    "id": "FlipClock",
+    "name": "Flip Clock",
+    "group": 6,
+    "background": "immersive",
+    "behavior": "Display the user's current local time with physically hinged split-flap digits. Flip only changed digits, align to the second, and let the user switch 12/24 hour formats. Give the parent a definite height.",
+    "vi": "Lật các chữ số thay đổi theo giờ địa phương. Nhấn đổi định dạng 12 và 24 giờ.",
+    "size": "350 × 240",
+    "devices": ["Desktop", "Web"]
+  },
+  {
+    "id": "OrbitDock",
+    "name": "Orbit Dock",
+    "group": 0,
+    "background": "dot",
+    "behavior": "Slide the lime pill and expand only the active label. Connect each destination to the existing router.",
+    "vi": "Thanh điều hướng năm mục. Mở rộng nhãn đang chọn, nối mỗi mục vào bộ định tuyến.",
+    "size": "290 × 57 · 7px",
+    "devices": ["Mobile"]
+  },
+  {
+    "id": "PhotoStack",
+    "name": "Photo Stack",
+    "group": 4,
+    "background": "paper",
+    "behavior": "Fan out three tilted white photo prints on hover. Cycle on tap, swipe or arrow keys and use the project's own images.",
+    "vi": "Ba ảnh xếp lệch, bung khi rê chuột. Chuyển ảnh bằng vuốt, chạm hoặc phím mũi tên.",
+    "size": "188 × 154 · 6px",
+    "devices": ["Mobile", "Web"]
+  },
+  {
+    "id": "CopyLink",
+    "name": "Copy Link",
+    "group": 5,
+    "background": "blue",
+    "behavior": "Build a raised white key with a press shadow, copy the current URL and confirm success with a green check. Support clipboard denial.",
+    "vi": "Sao chép liên kết hiện tại. Báo thành công bằng dấu tích, hỗ trợ sao chép thủ công.",
+    "size": "154 × 54 · 16px",
+    "devices": ["Mobile", "Desktop", "Web"]
+  },
+  {
+    "id": "StudioRail",
+    "name": "Studio Sidebar",
+    "group": 2,
+    "background": "mist",
+    "behavior": "Collapse a white dashboard sidebar into icons. Keep the purple active row and route choices to the existing pages.",
+    "vi": "Thu gọn menu thành cột biểu tượng. Giữ dấu chọn màu tím khi đổi trang.",
+    "size": "190→62px · 10px",
+    "devices": ["Desktop", "Web"]
+  },
+  {
+    "id": "FrostForecast",
+    "name": "Glass Weather",
+    "group": 4,
+    "background": "sunset",
+    "behavior": "Show location and conditions on a frosted card. Toggle Celsius and Fahrenheit on tap and use the existing weather data.",
+    "vi": "Thẻ thời tiết kính mờ. Chạm đổi độ C và F. Dùng dữ liệu thời tiết của ứng dụng.",
+    "size": "215px · 22px",
+    "devices": ["Mobile", "Web"]
+  },
+  {
+    "id": "NovaHeader",
+    "name": "Nova Header",
+    "group": 1,
+    "background": "violet",
+    "behavior": "Open a dark rounded header into a vertical list of internal links and close it on selection.",
+    "vi": "Mở danh sách liên kết dọc, tự đóng sau khi chọn. Hiển thị ngang từ 650px.",
+    "size": "306→500px",
+    "devices": ["Mobile", "Web"]
+  },
+  {
+    "id": "SegmentTabs",
+    "name": "Sliding Tabs",
+    "group": 0,
+    "background": "sand",
+    "behavior": "Slide the white indicator across three time periods and update the displayed data on selection.",
+    "vi": "Trượt nền trắng qua ba khoảng thời gian và cập nhật dữ liệu theo lựa chọn.",
+    "size": "262 × 46 · 5px",
+    "devices": ["Mobile", "Desktop", "Web"]
+  },
+  {
+    "id": "PulseLike",
+    "name": "Pulse Like",
+    "group": 5,
+    "background": "rose",
+    "behavior": "Toggle a heart with a short scale animation. Update the count and connect to the existing favorites state.",
+    "vi": "Nhấn để đổi trạng thái yêu thích. Phóng nhẹ hình tim, cập nhật bộ đếm và đồng bộ dữ liệu.",
+    "size": "16px × 26px padding",
+    "devices": ["Mobile", "Web"]
+  },
+  {
+    "id": "IndexFooter",
+    "name": "Index Footer",
+    "group": 3,
+    "background": "mesh",
+    "behavior": "Expand one footer group at a time, with plus and minus indicators and links from the site's sitemap.",
+    "vi": "Mở một nhóm liên kết mỗi lần. Thay đổi dấu cộng trừ và dùng liên kết thực tế.",
+    "size": "295px · 22px",
+    "devices": ["Mobile", "Web"]
+  },
+  {
+    "id": "PassCard",
+    "name": "Boarding Pass",
+    "group": 4,
+    "background": "sky",
+    "behavior": "Reveal flight details on demand. Show a dashed divider, gate, boarding time and seat.",
+    "vi": "Chạm mở chi tiết chuyến bay, hiện cửa khởi hành, ghế, giờ và đường đứt nét.",
+    "size": "258px · 24px",
+    "devices": ["Mobile"]
+  },
+  {
+    "id": "IconRail",
+    "name": "Icon Rail",
+    "group": 2,
+    "background": "peach",
+    "behavior": "Show an orange active icon and reveal compact dark labels on hover and keyboard focus.",
+    "vi": "Hiện nhãn khi rê chuột hoặc dùng bàn phím. Đánh dấu mục hiện tại bằng màu cam.",
+    "size": "58px · 12px",
+    "devices": ["Desktop"]
+  },
+  {
+    "id": "SearchHeader",
+    "name": "Archive Search",
+    "group": 1,
+    "background": "paper",
+    "behavior": "Replace the header brand with a focused inline search field. Connect submission to the project's search and support closing.",
+    "vi": "Mở ô tìm kiếm ngay trong thanh đầu, tự đặt tiêu điểm và gửi truy vấn bằng Enter.",
+    "size": "300px · 16px",
+    "devices": ["Mobile", "Web"]
+  },
+  {
+    "id": "ContactFooter",
+    "name": "Studio Contact",
+    "group": 3,
+    "background": "sand",
+    "behavior": "Use a bold orange contact footer with a prominent mailto action and the project's email address.",
+    "vi": "Khối liên hệ màu cam với liên kết mở thư điện tử của dự án.",
+    "size": "285px · 24px",
+    "devices": ["Web"]
+  },
+  {
+    "id": "BubbleNav",
+    "name": "Bubble Nav",
+    "group": 0,
+    "background": "lavender",
+    "behavior": "Lift the active purple icon and reveal its label below the icon. Use the music app routes.",
+    "vi": "Nâng biểu tượng tím và hiện nhãn bên dưới khi chọn mục âm nhạc.",
+    "size": "260px · 8px",
+    "devices": ["Mobile"]
+  },
+  {
+    "id": "LaunchButton",
+    "name": "Launch Button",
+    "group": 5,
+    "background": "dot",
+    "behavior": "Rotate the arrow on hover or focus and navigate to the work section using a lime pill link.",
+    "vi": "Xoay mũi tên trên nút xanh khi rê chuột, chuyển đến phần dự án khi nhấn.",
+    "size": "40px icon",
+    "devices": ["Desktop", "Web"]
+  },
+  {
+    "id": "ShopHeader",
+    "name": "Flora Header",
+    "group": 1,
+    "background": "sage",
+    "behavior": "Reveal a compact bag summary with the live item count and an empty state.",
+    "vi": "Mở tóm tắt giỏ hàng, hiện số món hoặc thông báo giỏ trống.",
+    "size": "300px · 16px",
+    "devices": ["Mobile", "Web"]
+  },
+  {
+    "id": "LocaleFooter",
+    "name": "Locale Footer",
+    "group": 3,
+    "background": "mist",
+    "behavior": "Switch footer link text between Vietnamese and English. Connect the selector to the app locale.",
+    "vi": "Chuyển ngôn ngữ liên kết giữa tiếng Việt và tiếng Anh, đồng bộ với ứng dụng.",
+    "size": "300px · 20px",
+    "devices": ["Web"]
+  },
+  {
+    "id": "FolderTree",
+    "name": "Folder Tree",
+    "group": 2,
+    "background": "sage",
+    "behavior": "Expand one project folder at a time and link the file rows to the corresponding documents.",
+    "vi": "Mở một thư mục mỗi lần. Nối các hàng tệp với tài liệu tương ứng.",
+    "size": "217px · 12px",
+    "devices": ["Desktop"]
+  }
+]

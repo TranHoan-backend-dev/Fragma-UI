@@ -48,7 +48,7 @@ export default function PhotoStack() {
   & button { border: 0; padding: 0; background: transparent; }
   & svg { flex-shrink: 0; }
   & button { position:relative; width:188px; height:154px; display:block; touch-action:pan-y }
-  & img { position:absolute; inset:0; height:100%; width:100%; object-fit:cover; padding:6px; background:white; border-radius:15px; box-shadow:0 5px 15px #38281936; transition:transform .5s cubic-bezier(.2,.85,.24,1.2); }
+  & img { position:absolute; inset:0; height:100%; width:100%; object-fit:cover; padding:6px; background:white; border-radius:15px; box-shadow:0 5px 15px #38281936; transition:transform calc(.5s / var(--fg-rate,1)) var(--fg-curve,cubic-bezier(.2,.85,.24,1.2)); }
   & [data-depth="0"] { transform:rotate(-6deg) translateY(5px); z-index:3 }
   & [data-depth="1"] { transform:rotate(10deg) translate(17px,-5px); z-index:2 }
   & [data-depth="2"] { transform:rotate(-18deg) translate(-16px,-9px); z-index:1 }

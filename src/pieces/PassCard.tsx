@@ -28,7 +28,7 @@ export default function PassCard() {
   & strong, & small { display:flex; justify-content:space-between; align-items:center }
   & strong { font-size:31px; margin-top:12px }
   & small { color:#647088 }
-  & svg { color:#397aff }
+  & svg { color:var(--fg-accent,#397aff) }
   & [aria-expanded=true] small svg { transform:rotate(180deg) }
   & section { margin-top:14px; border-top:2px dashed #ccc; padding-top:14px }
 }

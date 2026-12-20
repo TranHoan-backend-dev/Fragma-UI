@@ -38,7 +38,7 @@ export default function FolderTree() {
   & a { padding-left:36px; color:#acb6b1; font-size:13px }
   & a:hover,& button:hover { background:#ffffff14 }
   & [aria-expanded=true] svg:first-child { transform:rotate(90deg) }
-  & [aria-expanded=true] { color:#b1f5cc }
+  & [aria-expanded=true] { color:var(--fg-accent,#b1f5cc) }
 }
 @media(prefers-reduced-motion:reduce){ .fg-foldertree * { transition:none!important; animation:none!important } }
       `}</style>

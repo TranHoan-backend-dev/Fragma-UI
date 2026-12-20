@@ -3,13 +3,14 @@ import { test, expect } from "@playwright/test"
 test("gallery, filtering, preferences and saved items", async ({ page }) => {
   await page.goto("/")
   const cards = page.locator("article")
-  await expect(cards).toHaveCount(24)
+  await expect(cards).toHaveCount(36)
   await page.evaluate(() => document.fonts.ready)
   await page.waitForTimeout(900)
   await page.screenshot({ path: "test-results/desktop.jpg" })
   for (const filter of (await page.locator(".filters button").all()).slice(1)) {
     await filter.click()
-    await expect(cards).toHaveCount((await filter.innerText()).includes("VFX") ? 6 : 3)
+    const name = await filter.innerText()
+    await expect(cards).toHaveCount(name.includes("VFX") ? 6 : name.includes("Shells") ? 9 : 3)
   }
   await page.locator(".filters button").first().click()
   await page.keyboard.press("/")
@@ -28,7 +29,7 @@ test("gallery, filtering, preferences and saved items", async ({ page }) => {
 test("live interactions", async ({ page }) => {
   await page.goto("/")
   const pieces = page.locator(".demo")
-  await expect(pieces).toHaveCount(24)
+  await expect(pieces).toHaveCount(36)
   for (const piece of await pieces.all()) {
     const first = piece.locator("button,a,select").first()
     if (await first.evaluate((el) => el.tagName === "SELECT")) await first.selectOption("VI")
@@ -45,11 +46,23 @@ test("live interactions", async ({ page }) => {
   await expect(page.locator(".stage output").filter({ hasText: "Test" })).toBeVisible()
 })
 test("every code sample and prompt copies, mobile and desktop previews open", async ({ page }) => {
-  test.setTimeout(90000)
+  test.setTimeout(180000)
   await page.goto("/")
-  await expect(page.locator("article")).toHaveCount(24)
+  await expect(page.locator("article")).toHaveCount(36)
   const dialog = page.locator("dialog")
   const mapping: Record<string, string> = {
+    "Silk Field": "SilkField",
+    "Atlas Workspace": "AtlasWorkspace",
+    "Reel Deck": "ReelDeck",
+    "Drift Tabs": "DriftTabs",
+    "Gravity Well": "GravityWell",
+    "Glacier Header": "GlacierHeader",
+    "Command Deck": "CommandDeck",
+    "Window Frame": "WindowFrame",
+    "Studio Menu": "StudioMenu",
+    "Folio Footer": "FolioFooter",
+    "Tide Sheet": "TideSheet",
+    "Summit Bar": "SummitBar",
     "Flux Orb": "FluxOrb",
     "Prism Pass": "PrismPass",
     "Slice Gallery": "SliceGallery",
@@ -80,12 +93,13 @@ test("every code sample and prompt copies, mobile and desktop previews open", as
     const expected = mapping[name]
     await expect(card.locator(".demo > div")).toHaveClass("fg-" + expected.toLowerCase())
     await card.locator(".source").click()
-    for (const tab of name === "Sliding Tabs" ? [1, 2, 3] : [1, 2]) {
+    for (const tab of name === "Sliding Tabs" ? [1, 2, 3, 4] : [1, 2, 3]) {
       await dialog.locator(".tools button").nth(tab).click()
       const content = await dialog.locator("pre").innerText()
-      expect(content).toContain(
-        tab === 3 ? "pub fn SlidingTabs" : "export default function " + expected,
-      )
+      if (tab === 1) expect(content).toContain("export default function " + expected)
+      else if (tab === 2) expect(content).toContain("Implement " + name + " in React")
+      else if (tab === 3 && name === "Sliding Tabs") expect(content).toContain("pub fn SlidingTabs")
+      else expect(JSON.parse(content).name).toEqual(name)
       await dialog.locator(".cta").click()
       const clipboard = await page.evaluate(() => navigator.clipboard.readText())
       expect(clipboard.replaceAll("\r\n", "\n")).toEqual(content.replaceAll("\r\n", "\n"))
@@ -101,7 +115,7 @@ test("every code sample and prompt copies, mobile and desktop previews open", as
 test("phone viewport and narrow widths", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 })
   await page.goto("/")
-  await expect(page.locator("article")).toHaveCount(24)
+  await expect(page.locator("article")).toHaveCount(36)
   await page.evaluate(() => document.fonts.ready)
   await page.waitForTimeout(900)
   await page.screenshot({ path: "test-results/phone.jpg" })

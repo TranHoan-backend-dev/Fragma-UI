@@ -1,0 +1,319 @@
+.find,
+.platform,
+.adjust,
+.promptSetup,
+.promptSetup > div,
+.promptSetup label,
+.tune,
+.swatches,
+.adjust label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.find {
+  width: min(44%, 465px);
+}
+.find .search {
+  flex: 1;
+  min-width: 0;
+}
+.platform,
+.promptSetup select,
+.promptSetup button,
+.tune,
+.adjust button {
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  font: inherit;
+  font-size: 13px;
+  min-height: 36px;
+  padding: 0 12px;
+}
+.platform {
+  height: 46px;
+  color: var(--muted);
+  gap: 5px;
+}
+.platform select {
+  cursor: pointer;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  color: var(--text);
+}
+.platform option,
+.promptSetup option {
+  color: var(--text);
+  background: var(--surface);
+}
+.filters {
+  gap: 7px;
+}
+.filters button {
+  gap: 7px;
+  padding: 0 12px;
+}
+@media (min-width: 761px) and (max-width: 1370px) {
+  .filters {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 7px;
+    margin-bottom: 18px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--line) transparent;
+  }
+  .filters button {
+    padding: 0 10px;
+  }
+  .filters button svg {
+    display: none;
+  }
+  .filters button:nth-child(-n + 4) svg {
+    display: block;
+  }
+}
+.panel .devices {
+  display: flex;
+  margin: 10px 0;
+  gap: 7px;
+  justify-content: flex-start;
+  align-items: center;
+}
+.devices small {
+  margin-right: auto;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.devices [aria-pressed="true"],
+.tune:hover,
+.adjust button:hover,
+.promptSetup button:hover {
+  color: var(--accent);
+  background: var(--hover);
+}
+.mat {
+  position: relative;
+  display: grid;
+  place-items: center;
+  background: #19191d;
+  border-radius: 15px;
+  overflow: hidden;
+}
+.mat[data-light="true"] {
+  background: #dedee6;
+}
+.viewport {
+  width: 100%;
+  height: clamp(265px, 49dvh, 480px);
+  max-width: 100%;
+  position: relative;
+  overflow: hidden;
+  border: 0;
+  margin: auto;
+  border-radius: 15px;
+}
+.viewport.mobile {
+  width: min(360px, 100%);
+}
+.viewport.tablet {
+  width: min(650px, 100%);
+}
+.actual {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  transform: translateX(-50%) scale(var(--zoom, 1));
+  transform-origin: top;
+  height: var(--height, 100%);
+  overflow: hidden;
+}
+.mat[data-light="true"] .stage:not(.immersive) {
+  background: #f5f5fa;
+}
+.mat[data-light="true"] .stage:not(.immersive):before,
+.mat[data-light="true"] .stage:not(.immersive):after {
+  display: none;
+}
+.mat[data-light="true"] .stage.immersive {
+  border: 8px solid #dedee6;
+}
+.usage {
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 13px;
+  font-weight: 420;
+}
+.adjust,
+.promptSetup,
+.promptSetup > div,
+.swatches {
+  flex-wrap: wrap;
+}
+.adjust,
+.promptSetup {
+  padding: 12px;
+  background: var(--surface);
+  border-radius: 13px;
+  margin: 0 0 14px;
+  gap: 14px 18px;
+  font-size: 13px;
+}
+.adjust input,
+.promptSetup input {
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+.adjust label,
+.promptSetup label {
+  gap: 6px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.adjust b {
+  color: var(--text);
+  min-width: 38px;
+  font-size: 12px;
+}
+.adjust input[type="range"] {
+  width: 100px;
+}
+.adjust input[type="color"] {
+  width: 32px;
+  height: 26px;
+}
+.adjust button,
+.promptSetup button,
+.promptSetup select {
+  background: var(--base);
+  cursor: pointer;
+}
+.promptSetup button,
+.hint .icon,
+.adjust button,
+.swatches span {
+  margin-left: auto;
+}
+.promptSetup > div {
+  width: 100%;
+}
+.promptSetup select:disabled {
+  opacity: 0.45;
+}
+.swatches {
+  margin: 10px 0 16px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.swatches i {
+  border: 1px solid var(--line);
+  width: 25px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+}
+.panel pre {
+  max-height: 45dvh;
+}
+.panel .tools {
+  flex-wrap: wrap;
+}
+@media (max-width: 760px) {
+  .find {
+    width: 100%;
+    margin-top: 18px;
+  }
+  .find .search {
+    margin-top: 0;
+  }
+  .platform {
+    padding: 0 7px;
+  }
+  .platform svg,
+  .devices .tune span {
+    display: none;
+  }
+  .panel .tools {
+    gap: 4px;
+    justify-content: flex-start;
+    margin: 12px 0;
+  }
+  .panel .tools button {
+    padding: 7px 9px;
+  }
+  .viewer {
+    padding-top: 0;
+  }
+  .tune {
+    padding: 0 8px;
+  }
+  .panel .devices {
+    gap: 3px;
+  }
+  .promptSetup {
+    gap: 8px;
+  }
+  .promptSetup select {
+    max-width: 100%;
+  }
+  .promptSetup button {
+    margin-left: 0;
+  }
+  .promptSetup > div {
+    gap: 5px;
+  }
+  .viewport.desktop {
+    height: min(46dvh, calc(100vw * 0.78));
+  }
+  .viewport.tablet {
+    height: min(46dvh, calc(100vw * 0.95));
+  }
+  .panel .tools svg {
+    display: none;
+  }
+}
+@media (max-width: 390px) {
+  .devices small {
+    font-size: 10px;
+  }
+  .devices .icon {
+    width: 28px;
+  }
+  .find input {
+    font-size: 12px;
+  }
+  .find .search {
+    padding-inline: 9px;
+    gap: 6px;
+  }
+  .platform select {
+    font-size: 11px;
+  }
+  .panel .tools button {
+    padding: 6px;
+  }
+}
+.meta .mark {
+  margin-left: auto;
+}
+.meta .mark[aria-pressed="true"] {
+  color: var(--accent);
+}
+.meta .mark + .source {
+  margin-left: 0;
+}
+.meta:has(.mark) {
+  gap: 6px;
+}
+.meta span {
+  white-space: nowrap;
+}
+@media (max-width: 400px) {
+  .meta:has(.mark) span {
+    display: none;
+  }
+  .meta span {
+    font-size: 11px;
+  }
+}

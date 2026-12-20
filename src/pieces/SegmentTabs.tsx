@@ -26,9 +26,9 @@ export default function SegmentTabs({ onChange }: { onChange?: (value: string) =
   & button, & a { color: inherit; font: inherit; cursor: pointer; text-decoration: none; }
   & button { border: 0; padding: 0; background: transparent; }
   & svg { flex-shrink: 0; }
-  & nav { display:flex; padding:5px; position:relative; color:#514837; background:#e1d9c9; border-radius:14px }
+  & nav { display:flex; padding:5px; position:relative; color:#514837; background:var(--fg-accent,#e1d9c9); border-radius:14px }
   & button { width:84px; height:36px; position:relative }
-  & i { position:absolute; width:84px; height:36px; background:white; border-radius:10px; transition:.26s; box-shadow:0 2px 5px #47311722 }
+  & i { position:absolute; width:84px; height:36px; background:white; border-radius:10px; transition:calc(.26s / var(--fg-rate,1)); box-shadow:0 2px 5px #47311722 }
 }
 @media(prefers-reduced-motion:reduce){ .fg-segmenttabs * { transition:none!important; animation:none!important } }
       `}</style>

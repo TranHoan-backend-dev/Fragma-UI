@@ -29,5 +29,12 @@ const html = images(files.find((f) => f.fileName === "index.html").source)
     () => '<script type="module">' + js.replaceAll("</script", "<\\/script") + "</script>",
   )
   .replace(/<link rel="stylesheet"[^>]*>/, () => "<style>" + images(css) + "</style>")
+  .replace(
+    "</body>",
+    () =>
+      '<script type="text/plain" id="licenses">' +
+      readFileSync("public/NOTICE.txt", "utf8") +
+      "</script></body>",
+  )
 mkdirSync("dist", { recursive: true })
 writeFileSync("dist/Fragma UI.html", html)

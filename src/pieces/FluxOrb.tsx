@@ -3,7 +3,8 @@ import { useEffect, useRef, useState } from "react"
 export default function FluxOrb({
   onChange,
   paused = false,
-}: { onChange?: (active: boolean) => void; paused?: boolean } = {}) {
+  speed = 1,
+}: { onChange?: (active: boolean) => void; paused?: boolean; speed?: number } = {}) {
   const canvas = useRef<HTMLCanvasElement>(null)
   const [active, setActive] = useState(false)
   const target = useRef({ x: 0, y: 0, energy: 0 })
@@ -36,7 +37,7 @@ export default function FluxOrb({
       if (!visible || document.hidden) return
       if (!reduced.matches) frame = requestAnimationFrame(draw)
       if (now - previous < 30 && previous && !reduced.matches) return
-      const delta = Math.min(50, now - previous) / 1000
+      const delta = (Math.min(50, now - previous) * speed) / 1000
       previous = now
       const follow = reduced.matches ? 1 : 1 - Math.exp(-7 * delta)
       power += (target.current.energy - power) * follow
@@ -103,7 +104,7 @@ export default function FluxOrb({
       reduced.removeEventListener("change", refresh)
       document.removeEventListener("visibilitychange", refresh)
     }
-  }, [paused])
+  }, [paused, speed])
   return (
     <div
       className="fg-fluxorb"
@@ -140,14 +141,14 @@ export default function FluxOrb({
 .fg-fluxorb {
   display:grid; place-items:center; width:100%; height:100%; min-height:180px; overflow:hidden; container-type:size;
   background:radial-gradient(circle at 62% 36%,#20204a80,transparent 50%), radial-gradient(circle at 36% 64%,#45144875,transparent 46%),#080817;
-  & button {display:grid; place-items:center; position:relative; aspect-ratio:1; width:80cqmin; border-radius:100%; cursor:pointer; border:0; padding:0; background:radial-gradient(circle,#06061b 20%,#452bad44 53%,transparent 71%); color:white}
-  & canvas {position:absolute; width:134%; height:134%; pointer-events:none; transition:scale .55s cubic-bezier(.2,.9,.3,1.35)}
+  & button {display:grid; place-items:center; position:relative; aspect-ratio:1; width:80cqmin; border-radius:100%; cursor:pointer; border:0; padding:0; background:radial-gradient(circle,var(--fg-accent,#06061b) 20%,#452bad44 53%,transparent 71%); color:white}
+  & canvas {position:absolute; width:134%; height:134%; pointer-events:none; transition:scale calc(.55s / var(--fg-rate,1)) var(--fg-curve,cubic-bezier(.2,.9,.3,1.35))}
   & button:hover canvas {scale:1.07}
   & button:active canvas {scale:.85}
   & span {display:flex; gap:1.25cqmin; align-items:center; filter:drop-shadow(0 0 10px #8ebaff)}
-  & i {background:white; width:1.5cqmin; border-radius:20px; animation:fluxBars 1.6s ease-in-out infinite alternate}
-  &[data-active=true] i {animation-duration:.36s}
-  & b {position:absolute; inset:20%;border:2px solid #9dcdff; border-radius:50%;animation:fluxBurst .78s ease-out both}
+  & i {background:white; width:1.5cqmin; border-radius:20px; animation:fluxBars calc(1.6s / var(--fg-rate,1)) ease-in-out infinite alternate}
+  &[data-active=true] i {animation-duration:calc(.36s / var(--fg-rate,1))}
+  & b {position:absolute; inset:20%;border:2px solid #9dcdff; border-radius:50%;animation:fluxBurst calc(.78s / var(--fg-rate,1)) ease-out both}
 }
 @keyframes fluxBars {0%{transform:scaleY(.5)} 65%{transform:scaleY(1.12)} 100%{transform:scaleY(.8)}}
 @keyframes fluxBurst {from{opacity:.95;transform:scale(.4)}to{opacity:0;transform:scale(2.5)}}

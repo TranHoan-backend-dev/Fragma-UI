@@ -35,7 +35,7 @@ export default function LocaleFooter({ onChange }: { onChange?: (value: string) 
   & button, & a { color: inherit; font: inherit; cursor: pointer; text-decoration: none; }
   & button { border: 0; padding: 0; background: transparent; }
   & svg { flex-shrink: 0; }
-  & footer { width:300px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; background:white; color:#292942; border-radius:18px; padding:20px }
+  & footer { width:300px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; background:white; color:var(--fg-accent,#292942); border-radius:18px; padding:20px }
   & strong,& label { display:flex; align-items:center; gap:6px }
   & strong { font-size:20px }
   & select { color:inherit; background:white; border:none; cursor:pointer }

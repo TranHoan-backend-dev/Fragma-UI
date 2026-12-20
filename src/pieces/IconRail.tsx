@@ -33,8 +33,8 @@ export default function IconRail({ onChange }: { onChange?: (value: string) => v
   & aside { display:grid; justify-items:center; gap:5px; border-radius:18px; padding:12px; color:white; background:#191b23 }
   & aside>svg { margin-bottom:6px }
   & button { width:34px; height:34px; display:grid; place-items:center; border-radius:10px; position:relative; color:#a6a7b2 }
-  & [aria-pressed=true] { background:#ff7040; color:#fff }
-  & span { position:absolute; left:52px; padding:6px 12px; background:#191b23; color:white; border-radius:10px; font-size:12px; opacity:0; transition:.2s; pointer-events:none }
+  & [aria-pressed=true] { background:var(--fg-accent,#ff7040); color:#fff }
+  & span { position:absolute; left:52px; padding:6px 12px; background:#191b23; color:white; border-radius:10px; font-size:12px; opacity:0; transition:calc(.2s / var(--fg-rate,1)); pointer-events:none }
   & button:is(:hover,:focus-visible,[aria-pressed=true]) span { opacity:1 }
   & aside:has(button:hover) button:not(:hover) span { opacity:0 }
 }

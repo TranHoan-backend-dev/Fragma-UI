@@ -19,7 +19,7 @@ export default function ContactFooter({ email = "hello@example.com" }: { email?:
   & button, & a { color: inherit; font: inherit; cursor: pointer; text-decoration: none; }
   & button { border: 0; padding: 0; background: transparent; }
   & svg { flex-shrink: 0; }
-  & footer { width:285px; background:#ee552e; color:#211107; padding:24px; border-radius:9px }
+  & footer { width:285px; background:var(--fg-accent,#ee552e); color:#211107; padding:24px; border-radius:9px }
   & strong { font-size:42px; letter-spacing:-2px }
   & a { display:flex; align-items:center; gap:10px; padding:13px 0; border-bottom:1px solid #32190844 }
   & a:hover { text-decoration:underline }

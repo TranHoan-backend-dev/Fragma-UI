@@ -4,7 +4,8 @@ import { Zap, Check } from "lucide-react"
 export default function WarpDrive({
   onLaunch,
   paused = false,
-}: { onLaunch?: () => void; paused?: boolean } = {}) {
+  speed = 1,
+}: { onLaunch?: () => void; paused?: boolean; speed?: number } = {}) {
   const canvas = useRef<HTMLCanvasElement>(null)
   const [fired, fire] = useState(false)
   const boost = useRef(0)
@@ -14,9 +15,9 @@ export default function WarpDrive({
     const timer = setTimeout(() => {
       fire(false)
       boost.current = 0
-    }, 1500)
+    }, 1500 / speed)
     return () => clearTimeout(timer)
-  }, [fired])
+  }, [fired, speed])
 
   useEffect(() => {
     if (paused) return
@@ -35,16 +36,16 @@ export default function WarpDrive({
     let frame = 0,
       last = 0,
       visible = false,
-      speed = 0,
+      acceleration = 0,
       dx = 0,
       dy = 0
     function paint(now: number) {
       if (!visible || document.hidden) return
       if (!reduced.matches) frame = requestAnimationFrame(paint)
       if (last && now - last < 24) return
-      const dt = Math.min(50, now - last) / 1000
+      const dt = (Math.min(50, now - last) * speed) / 1000
       last = now
-      speed += (boost.current - speed) * (1 - Math.exp(-dt * 6))
+      acceleration += (boost.current - acceleration) * (1 - Math.exp(-dt * 6))
       dx += (pointer.current.x - dx) * 0.1
       dy += (pointer.current.y - dy) * 0.1
       ctx.clearRect(0, 0, node.width, node.height)
@@ -53,13 +54,14 @@ export default function WarpDrive({
       const cy = node.height / 2 + dy * node.height * 0.14
       const unit = Math.hypot(node.width, node.height) * 0.6
       for (const star of sparks) {
-        star.depth = (star.depth + dt * star.speed * (0.33 + speed * 2)) % 1
+        star.depth = (star.depth + dt * star.speed * (0.33 + acceleration * 2)) % 1
         const t = star.depth
         const distance = (0.06 + t * t) * unit
         const tail =
-          Math.max(0.02, distance / unit - t * t * star.speed * (0.41 + 0.5 * speed)) * unit
+          Math.max(0.02, distance / unit - t * t * star.speed * (0.41 + 0.5 * acceleration)) * unit
         ctx.strokeStyle = star.speed > 0.74 ? "#efffd1" : star.speed > 0.54 ? "#beff56" : "#6bc949"
-        ctx.globalAlpha = (0.1 + 0.86 * speed + 0.7 * star.speed) * Math.sin(Math.PI * t) * 0.6
+        ctx.globalAlpha =
+          (0.1 + 0.86 * acceleration + 0.7 * star.speed) * Math.sin(Math.PI * t) * 0.6
         ctx.lineWidth = 0.65 + star.speed * t * 1.9
         ctx.beginPath()
         ctx.moveTo(cx + star.x * tail, cy + star.y * tail)
@@ -93,7 +95,7 @@ export default function WarpDrive({
       reduced.removeEventListener("change", refresh)
       document.removeEventListener("visibilitychange", refresh)
     }
-  }, [paused])
+  }, [paused, speed])
   return (
     <div
       className="fg-warpdrive"
@@ -132,11 +134,11 @@ export default function WarpDrive({
   width:100%;height:100%;min-height:180px;display:grid;place-items:center;position:relative;overflow:hidden;
   background:radial-gradient(ellipse at center,#516e20 0%,#18270b 29%,#0a1007 52%,#050705 78%);
   & canvas {position:absolute;inset:0;width:100%;height:100%}
-  & button {display:flex;align-items:center;justify-content:center;gap:9px;position:relative;cursor:pointer;color:#142106;background:linear-gradient(#e9ffb1,#acfd32);width:158px;height:54px;border:1px solid #f1ffc0;border-radius:40px;box-shadow:0 0 0 5px #0d110c,0 0 0 6px #c2ff6980,0 0 28px #bdff4b9c,0 0 70px #bbfa2955;font:650 17px/1 Inter,system-ui,sans-serif;transition:transform .3s}
+  & button {display:flex;align-items:center;justify-content:center;gap:9px;position:relative;cursor:pointer;color:#142106;background:linear-gradient(#e9ffb1,var(--fg-accent,#acfd32));width:158px;height:54px;border:1px solid #f1ffc0;border-radius:40px;box-shadow:0 0 0 5px #0d110c,0 0 0 6px #c2ff6980,0 0 28px #bdff4b9c,0 0 70px #bbfa2955;font:650 17px/1 Inter,system-ui,sans-serif;transition:transform calc(.3s / var(--fg-rate,1))}
   & button:hover {transform:scale(1.06)}
   & button:active {transform:scale(.9)}
-  & button:disabled {animation:warpKick .8s both}
-  & button:disabled:after {content:"";position:absolute;inset:-8px;box-shadow:0 0 12px #e2ff68;border:1px solid #c3ffa3;border-radius:40px;animation:warpRing .75s ease-out both}
+  & button:disabled {animation:warpKick calc(.8s / var(--fg-rate,1)) both}
+  & button:disabled:after {content:"";position:absolute;inset:-8px;box-shadow:0 0 12px #e2ff68;border:1px solid #c3ffa3;border-radius:40px;animation:warpRing calc(.75s / var(--fg-rate,1)) ease-out both}
 }
 @keyframes warpKick {0%{transform:scale(.83)}38%{transform:scale(1.16)}100%{transform:scale(1)}}
 @keyframes warpRing {from{opacity:1}to{opacity:0;transform:scale(3.5)}}

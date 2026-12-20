@@ -1,0 +1,399 @@
+import { useState, useEffect, useRef, type CSSProperties } from "react"
+import {
+  Bookmark,
+  X,
+  Eye,
+  CodeXml,
+  Sparkles,
+  Copy,
+  Check,
+  Monitor,
+  Smartphone,
+  Tablet,
+  RotateCcw,
+  SlidersHorizontal,
+  Download,
+  ScanLine,
+  Sun,
+  Moon,
+} from "lucide-react"
+import { type Piece } from "./catalog"
+import { Stage } from "./Stage"
+import {
+  platforms,
+  options,
+  defaults,
+  controls,
+  tuned,
+  design,
+  prompt,
+  download,
+  springCurve,
+  type Settings,
+} from "./design"
+import rustTabs from "../rust/src/lib.rs?raw"
+
+const sizes = { Desktop: 1024, Tablet: 768, Mobile: 360 }
+type Device = keyof typeof sizes
+function Viewport({
+  piece,
+  paused = false,
+  device,
+  settings,
+}: {
+  piece: Piece
+  paused?: boolean
+  device: Device
+  settings: Settings
+}) {
+  const frame = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    const parent = frame.current!
+    const resize = new ResizeObserver(([entry]) => {
+      const { width, height } = entry.contentRect
+      if (!width || !height) return
+      const target = sizes[device]
+      const scale = Math.min(1, width / target)
+      parent.style.setProperty("--zoom", String(scale))
+      parent.style.setProperty("--height", height / scale + "px")
+    })
+    resize.observe(parent)
+    return () => resize.disconnect()
+  }, [device])
+  const vars = {
+    "--fg-rate": settings.speed,
+    "--fg-accent": settings.accent || undefined,
+    "--fg-curve": settings.spring ? springCurve(settings) : undefined,
+  } as CSSProperties
+  return (
+    <div className={"viewport " + device.toLowerCase()} ref={frame} style={vars}>
+      <div className="actual" style={{ width: sizes[device] }}>
+        <Stage piece={piece} wide paused={paused} speed={settings.speed} bounce={settings.bounce} />
+      </div>
+    </div>
+  )
+}
+
+function Playground({
+  piece,
+  value,
+  change,
+  vi,
+}: {
+  piece: Piece
+  value: Settings
+  change: (v: Settings) => void
+  vi: boolean
+}) {
+  const available = controls(piece)
+  function slider(
+    key: "speed" | "bounce" | "stiffness" | "damping",
+    label: string,
+    min: number,
+    max: number,
+    step: number,
+  ) {
+    return (
+      <label>
+        {label}
+        <input
+          aria-label={label}
+          type="range"
+          min={min}
+          max={max}
+          step={step}
+          value={value[key]}
+          onChange={(e) => change({ ...value, [key]: Number(e.target.value) })}
+        />
+        <b>
+          {value[key]}
+          {key === "speed" ? "×" : ""}
+        </b>
+      </label>
+    )
+  }
+  return (
+    <div className="adjust">
+      {available.rate && slider("speed", vi ? "Tốc độ" : "Speed", 0.25, 2, 0.25)}
+      {available.accent && (
+        <label>
+          {vi ? "Màu" : "Accent"}
+          <input
+            type="color"
+            aria-label="Accent color"
+            value={value.accent || available.accent}
+            onChange={(e) => change({ ...value, accent: e.target.value })}
+          />
+          {value.accent || available.accent}
+        </label>
+      )}
+      {available.bounce && slider("bounce", vi ? "Độ nảy" : "Bounce", 0.2, 1, 0.02)}
+      {available.curve && (
+        <label>
+          <input
+            type="checkbox"
+            checked={value.spring}
+            onChange={(e) => change({ ...value, spring: e.target.checked })}
+          />
+          Spring
+        </label>
+      )}
+      {available.curve && value.spring && (
+        <>
+          {slider("stiffness", vi ? "Độ cứng" : "Stiffness", 100, 400, 5)}
+          {slider("damping", vi ? "Giảm chấn" : "Damping", 9, 32, 1)}
+        </>
+      )}
+      <button onClick={() => change(defaults)}>{vi ? "Mặc định" : "Defaults"}</button>
+    </div>
+  )
+}
+
+export default function Detail({
+  piece,
+  lang,
+  close,
+  initial,
+  saved,
+  toggle,
+}: {
+  piece: Piece
+  lang: "vi" | "en"
+  close: () => void
+  initial: number
+  saved: boolean
+  toggle: () => void
+}) {
+  const dialog = useRef<HTMLDialogElement>(null)
+  const [tab, setTab] = useState(initial)
+  const [device, view] = useState<Device>(piece.devices[0] === "Mobile" ? "Mobile" : "Desktop")
+  const [reset, restart] = useState(0)
+  const [light, theme] = useState(false)
+  const [settings, adjust] = useState(defaults)
+  const [play, configure] = useState(false)
+  const [stack, target] = useState(platforms[0])
+  const [language, translate] = useState(lang)
+  const [include, choose] = useState(options.map(() => true))
+  const [copied, confirm] = useState("")
+  const [short, compact] = useState(false)
+  const code = useRef<HTMLPreElement>(null)
+  const vi = lang === "vi"
+  const rust = piece.id === "SegmentTabs"
+  const tabs = [
+    vi ? "Xem thử" : "Preview",
+    "React",
+    vi ? "Prompt AI" : "AI prompt",
+    ...(rust ? ["Rust"] : []),
+    vi ? "Thông số" : "Design spec",
+  ]
+  const specTab = tab === tabs.length - 1
+  const spec = design(piece, settings, vi)
+  const recipe = design(piece, settings, language === "vi")
+  const content = specTab
+    ? JSON.stringify(spec, null, 2)
+    : tab === 1
+      ? tuned(piece, settings)
+      : tab === 2
+        ? short
+          ? JSON.stringify(recipe, null, 2)
+          : prompt(piece, settings, language === "vi", stack, include)
+        : rustTabs
+  const suffix =
+    specTab || (tab === 2 && short) ? ".json" : tab === 1 ? ".tsx" : tab === 2 ? ".txt" : ".rs"
+  useEffect(() => {
+    const element = dialog.current!
+    element.showModal()
+    return () => element.close()
+  }, [])
+  useEffect(() => {
+    if (!copied) return
+    const timer = setTimeout(() => confirm(""), 1600)
+    return () => clearTimeout(timer)
+  }, [copied])
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(content)
+      confirm(content)
+    } catch {
+      window.getSelection()?.selectAllChildren(code.current!)
+      window.prompt(vi ? "Sao chép thủ công" : "Copy manually", content)
+    }
+  }
+  const hint = specTab
+    ? piece.size
+    : tab === 1
+      ? piece.id + ".tsx" + (piece.source.includes("lucide-react") ? " · npm i lucide-react" : "")
+      : tab === 2
+        ? short
+          ? "JSON"
+          : stack
+        : "Rust · Dioxus 0.7"
+  const adjustable = Object.values(controls(piece)).some(Boolean)
+  return (
+    <dialog
+      ref={dialog}
+      aria-label={piece.name}
+      onCancel={close}
+      onClick={(e) => {
+        if (e.target === e.currentTarget) close()
+      }}
+    >
+      <section className="panel">
+        <div className="line">
+          <h2>{piece.name}</h2>
+          <button
+            className="icon"
+            aria-label={vi ? "Lưu mẫu" : "Bookmark"}
+            aria-pressed={saved}
+            onClick={toggle}
+          >
+            <Bookmark fill={saved ? "currentColor" : "none"} />
+          </button>
+          <button className="icon" aria-label={vi ? "Đóng" : "Close"} onClick={close}>
+            <X />
+          </button>
+        </div>
+        <div className="tools">
+          {tabs.map((label, i) => {
+            const Icon = i === tabs.length - 1 ? ScanLine : [Eye, CodeXml, Sparkles, CodeXml][i]
+            return (
+              <button
+                key={i}
+                aria-pressed={tab === i}
+                onClick={() => {
+                  setTab(i)
+                  confirm("")
+                }}
+              >
+                <Icon />
+                {label}
+              </button>
+            )
+          })}
+        </div>
+        {tab === 0 ? (
+          <div className="viewer">
+            <div className="devices">
+              {(["Desktop", "Tablet", "Mobile"] as Device[]).map((key, i) => {
+                const Icon = [Monitor, Tablet, Smartphone][i]
+                return (
+                  <button
+                    className="icon"
+                    key={key}
+                    aria-label={key}
+                    title={key}
+                    aria-pressed={device === key}
+                    onClick={() => view(key)}
+                  >
+                    <Icon />
+                  </button>
+                )
+              })}
+              <small>{sizes[device]}px</small>
+              <button
+                className="icon"
+                aria-label="Preview background"
+                aria-pressed={light}
+                onClick={() => theme(!light)}
+              >
+                {light ? <Moon /> : <Sun />}
+              </button>
+              <button
+                className="icon"
+                title="Replay"
+                aria-label="Reset"
+                onClick={() => restart(reset + 1)}
+              >
+                <RotateCcw />
+              </button>
+              {adjustable && (
+                <button
+                  className="tune"
+                  aria-label="Playground"
+                  aria-pressed={play}
+                  onClick={() => configure(!play)}
+                >
+                  <SlidersHorizontal />
+                  <span>Playground</span>
+                </button>
+              )}
+            </div>
+            {play && <Playground piece={piece} value={settings} change={adjust} vi={vi} />}
+            <div className="mat" data-light={light}>
+              <Viewport key={reset} piece={piece} settings={settings} device={device} />
+            </div>
+            <div className="usage">{spec.behavior}</div>
+          </div>
+        ) : (
+          <>
+            {tab === 2 && (
+              <div className="promptSetup">
+                <select
+                  aria-label="Framework"
+                  disabled={short}
+                  value={stack}
+                  onChange={(e) => target(e.target.value)}
+                >
+                  {platforms.map((s) => (
+                    <option key={s}>{s}</option>
+                  ))}
+                </select>
+                <select
+                  aria-label="Prompt language"
+                  value={language}
+                  onChange={(e) => translate(e.target.value as typeof lang)}
+                >
+                  <option value="en">English</option>
+                  <option value="vi">Tiếng Việt</option>
+                </select>
+                <button onClick={() => compact(!short)} aria-pressed={short}>
+                  {short ? (vi ? "Prompt đầy đủ" : "Full prompt") : vi ? "Spec gọn" : "Short spec"}
+                </button>
+                {!short && (
+                  <div>
+                    {options.map((labels, i) => (
+                      <label key={i}>
+                        <input
+                          type="checkbox"
+                          checked={include[i]}
+                          onChange={() => choose(include.map((x, j) => (i === j ? !x : x)))}
+                        />
+                        {labels[vi ? 1 : 0]}
+                      </label>
+                    ))}
+                  </div>
+                )}
+              </div>
+            )}
+            {specTab && (
+              <div className="swatches">
+                {spec.palette.map((color) => (
+                  <i key={color} title={color} style={{ background: color }} />
+                ))}
+                <span>{spec.devices.join(" · ")}</span>
+              </div>
+            )}
+            <div className="line hint">
+              <span>{hint}</span>
+              <button
+                className="icon"
+                aria-label="Download"
+                title="Download"
+                onClick={() => download(piece.id + suffix, content)}
+              >
+                <Download />
+              </button>
+              <button className="cta" onClick={copy}>
+                {copied === content ? <Check /> : <Copy />}
+                {copied === content ? (vi ? "Đã chép" : "Copied") : vi ? "Sao chép" : "Copy"}
+              </button>
+            </div>
+            <pre tabIndex={0} ref={code}>
+              {content}
+            </pre>
+          </>
+        )}
+      </section>
+    </dialog>
+  )
+}

@@ -25,7 +25,7 @@ export default function FrostForecast() {
   & strong { grid-area:2/1; font-size:48px; font-weight:450; letter-spacing:-3px }
   & small { grid-column:1/-1; font-size:13px }
   & button:hover svg { transform:scale(1.1) }
-  & svg { transition:.3s }
+  & svg { transition:calc(.3s / var(--fg-rate,1)) }
 }
 @media(prefers-reduced-motion:reduce){ .fg-frostforecast * { transition:none!important; animation:none!important } }
       `}</style>

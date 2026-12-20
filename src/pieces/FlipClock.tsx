@@ -79,7 +79,7 @@ export default function FlipClock({ paused = false }: { paused?: boolean } = {})
   & .housing {padding:3.2cqw;display:flex;gap:1cqw;justify-content:center;background:linear-gradient(#35312f,#121110);border-radius:4cqw;box-shadow:0 1px 1px #fff5 inset,0 0 0 1px #151210,0 6px 0 #100e0d,0 16px 19px #0009}
   & .pair {display:flex;align-items:center;gap:1cqw}
   & .digit {position:relative;width:13cqw;height:20cqw;perspective:60cqw}
-  & i {display:block;position:absolute;inset:0 0 50%;overflow:hidden;border-radius:1.6cqw 1.6cqw .5cqw .5cqw;background:linear-gradient(#34302d,#211e1d);font:650 17cqw/20cqw Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums;color:#ff8e43;text-shadow:0 0 2.5cqw #ff712744;box-shadow:0 0 0 .35cqw #100d0c;backface-visibility:hidden}
+  & i {display:block;position:absolute;inset:0 0 50%;overflow:hidden;border-radius:1.6cqw 1.6cqw .5cqw .5cqw;background:linear-gradient(#34302d,#211e1d);font:650 17cqw/20cqw Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums;color:var(--fg-accent,#ff8e43);text-shadow:0 0 2.5cqw #ff712744;box-shadow:0 0 0 .35cqw #100d0c;backface-visibility:hidden}
   & i.lower {inset:50% 0 0;line-height:0;background:linear-gradient(#342e2b,#292421);border-radius:.5cqw .5cqw 1.6cqw 1.6cqw}
   & .lift {transform-origin:bottom;animation:flipLift .23s ease-in both}
   & .drop {transform-origin:top;animation:flipDrop .28s .23s ease-out both}

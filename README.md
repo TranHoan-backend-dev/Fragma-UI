@@ -1,47 +1,71 @@
 # Fragma UI
 
-Interactive React components with copyable TypeScript, scoped CSS and integration prompts. The gallery includes 24 examples across Motion & VFX, navigation, headers, sidebars, footers, cards and buttons. Sliding Tabs also includes a Rust implementation for Dioxus 0.7.
+36 interactive interface examples for React and TypeScript. Browse by platform, try a component, then take its source, design tokens or an integration prompt into your project. The gallery supports English and Vietnamese.
 
-## Motion & VFX
+## Review build
 
-Try the pulse switch in Flux Orb, flip the Prism Pass, swipe through Slice Gallery, pick an action in Spring Menu, trigger Warp Drive or switch time formats in Flip Clock. These components fill their parent. For a standalone demo wrap one in a container with a height of 280px or more. The examples respect the system reduced-motion setting. The canvases and clock suspend updates while offscreen or when the tab is hidden.
+Open **Fragma UI.html** in a current browser for an offline gallery. The private release also includes a static site ZIP, a local CLI package and a short demo. Use the ZIP on a web server that serves the extracted folder at its root. A WebGL gradient fallback keeps Silk Field usable when GPU acceleration is unavailable.
 
-## Local development
+## Try the gallery
 
-Use Node.js 22.12+ or 24 and npm.
+- Filter by Mobile, Desktop or Web and choose **App Shells**. Open Command Deck and press Ctrl+K or ⌘K. Move with the arrow keys, confirm with Enter and dismiss with Escape.
+- Select a title to preview at widths of 360, 768 and 1024 CSS pixels. The preview scales to the available space. The sun button changes the preview backdrop. Interactive examples can define their own backgrounds.
+- Open **Playground** where available. Change the speed or accent, edit spring stiffness and damping in Spring Menu or tune restitution in Gravity Well. Switch to React to copy the configured source. Reset replays the preview. Defaults clears customizations.
+- **AI prompt** supports 12 target stacks and two languages. The four options control layout, motion, accessibility and integration instructions. **Short spec** exports the key settings in JSON. **Design spec** includes reference dimensions, behavior, colors and applicable motion values.
+- Press `/` to search outside text fields. The browser stores theme, language and bookmarks locally.
+
+## Run from source
+
+Use Node.js 22.12 or newer and npm. Development was tested on Node 24 with Chrome.
 
 ```sh
 npm ci
 npm run dev
 ```
 
-Select a component name for the full preview or use the code icon to open the source. Press `/` to search. Switch between English and Vietnamese in the top bar. Saved items and preferences are local to the browser.
+Each example in `src/pieces/` is self-contained. Install `lucide-react` if the example imports it. Give immersive demos a parent with a defined height, for example `height: 320px`. CSS uses modern nesting and container queries. Example links and window controls simulate interaction inside the gallery. Connect routes, callbacks, window APIs and application data in your project.
 
-## Build and verify
+The separate Sliding Tabs Rust sample targets Dioxus 0.7. Review it with `cargo check --locked --manifest-path rust/Cargo.toml`. Its Rust tab supplies the base version. Playground exports target the React source.
+
+## CLI
+
+From the cloned repository, run these commands.
 
 ```sh
-npm run build
-npm run offline
-npx playwright install chromium
-npm test
+node cli.mjs list
+node cli.mjs info orbit-dock
+node cli.mjs add orbit-dock --dir src/components
+node cli.mjs add sliding-tabs --rust --dir src
 ```
 
-The site builds into `dist/`. Run the offline command **after** the regular build to create `dist/Fragma UI.html`. Open that file directly for a standalone preview. To test using an existing Chrome installation in PowerShell, set `$env:CHROME_CHANNEL = "chrome"` before running the tests.
+To use the packaged CLI in another project, install the local release archive. The package contains the source templates and has no runtime npm dependencies.
 
-The Rust example can be checked separately with `cargo check --manifest-path rust/Cargo.toml`. Import the component into a Dioxus app and pass an `on_change` handler that accepts a String.
+```sh
+npm install -D ./fragma-ui-1.0.0-rc.1.tgz
+npx --no-install fragma-ui list
+npx --no-install fragma-ui add spring-menu
+```
 
-## Components
+Use a component slug or export name. The default directories are `src/components` for React and `src` for Rust. The CLI refuses existing filenames. It exports base templates. For custom settings use the gallery download button. Copied photo examples use remote Unsplash links. Replace the URLs with project assets for offline use.
 
-Each example in `src/pieces/` includes its styles. The gallery imports that file both as a React component and as source text. Add the component name, category and prompt instructions to `src/catalog.ts` and update the name mapping in the gallery test when adding a sample.
+## Build and test
 
-The gallery intercepts example links and displays their targets. Replace placeholder routes, contact details, sample data and callbacks when integrating a component. The copied Photo Stack and Slice Gallery code references Unsplash URLs so it can run outside this repository. The gallery uses local WebP copies for offline previews.
+```sh
+npx playwright install chromium
+npm run verify
+```
 
-## Assets
+To use an installed Google Chrome in PowerShell, set `$env:CHROME_CHANNEL = "chrome"` before running verification. The browser tests exercise the clipboard, downloads, device emulation, navigation, gestures and offline gallery.
 
-Inter is distributed through Fontsource. Icons are provided by Lucide. Preview photos are from Unsplash.
+| Script | Result |
+| --- | --- |
+| `npm run build` | Type checking, license notices and a clean Vite build in dist |
+| `npm run offline` | Self-contained dist/Fragma UI.html |
+| `npm run pack:cli` | Local CLI tarball in dist |
+| `npm test` | Playwright tests including offline checks when built |
 
-- [Lake](https://images.unsplash.com/photo-1470770841072-f978cf4d019e)
-- [Beach](https://images.unsplash.com/photo-1507525428034-b723cf961d3e)
-- [Desert](https://images.unsplash.com/photo-1500534314209-a25ddb2bd429)
-- [Sunrise](https://images.unsplash.com/photo-1470252649378-9c29740c9fa8)
-- [Mountain](https://images.unsplash.com/photo-1464822759023-fed622ff2c3b)
+Run the regular build first because it refreshes dist. See [contributing](CONTRIBUTING.md) for the component workflow.
+
+## License
+
+Original code is licensed under [MIT](LICENSE). See [third-party notices](THIRD_PARTY.md) for fonts, icons, libraries and sample images. The static site ships with NOTICE.txt. The offline file embeds the notices in its licenses element.

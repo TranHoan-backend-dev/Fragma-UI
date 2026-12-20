@@ -33,7 +33,7 @@ export default function IndexFooter() {
   & button, & a { color: inherit; font: inherit; cursor: pointer; text-decoration: none; }
   & button { border: 0; padding: 0; background: transparent; }
   & svg { flex-shrink: 0; }
-  & footer { width:295px; background:#151518; color:white; padding:12px 22px; border-radius:17px }
+  & footer { width:295px; background:var(--fg-accent,#151518); color:white; padding:12px 22px; border-radius:17px }
   & button { display:flex; width:100%; justify-content:space-between; padding:10px 0 }
   & footer>div { border-bottom:1px solid #fff2 }
   & a { display:inline-block; color:#bbb; margin:0 14px 8px 0; font-size:12px }
