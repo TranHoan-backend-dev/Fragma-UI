@@ -1,5 +1,5 @@
 import { useRef, useState, useEffect } from "react"
-import { ArrowUpRight, BookOpen, Star, LockKeyhole, X } from "lucide-react"
+import { ArrowUpRight, CodeXml, Globe, BookOpen, Star, LockKeyhole, X } from "lucide-react"
 import { pieces, parts, themes } from "./catalog"
 const author = "https://github.com/minh-kendo25"
 const repo = author + "/Fragma-UI"
@@ -84,18 +84,20 @@ export function ProjectLinks({ vi }: { vi: boolean }) {
             >
               <X />
             </button>
-            <section>
-              <img className="aboutLogo" src="/mark.svg" alt="" />
-              <h2 id="projectHeading">{vi ? "Về Fragma UI" : "About Fragma UI"}</h2>
+            <section className="aboutCopy">
+              <div className="aboutTitle">
+                <img className="aboutLogo" src="/mark.svg" alt="" />
+                <h2 id="projectHeading">{vi ? "Về Fragma UI" : "About Fragma UI"}</h2>
+              </div>
               <p>
                 {vi
-                  ? "Fragma bắt đầu từ những phần nhỏ của một ứng dụng. Thử kéo thanh điều hướng, mở một tấm thiệp hoặc đổi màu đèn ngay trong thư viện."
-                  : "Fragma started with the small details of an app. Drag a dock, unfold a card or switch on the lights right here in the gallery."}
+                  ? "Fragma UI là thư viện các thành phần giao diện tương tác, từ thanh điều hướng đến những hiệu ứng phủ toàn màn hình."
+                  : "Fragma UI is a library of interactive interface components, from navigation bars to full-screen effects."}
               </p>
               <p>
                 {vi
-                  ? "Chọn một mẫu để xem trên điện thoại, máy tính bảng và máy tính. Bạn có thể sao chép mã React hoặc prompt AI ngay trên web."
-                  : "Open a preview at phone, tablet or desktop size. Copy the React code or take an AI prompt back to your project."}
+                  ? "Xem thử trên từng thiết bị, chỉnh chuyển động rồi sao chép mã React hoặc prompt AI cho dự án của bạn."
+                  : "Try each piece at different screen sizes, tune the motion and copy the React code or AI prompt for your project."}
               </p>
               <dl>
                 {[
@@ -109,46 +111,60 @@ export function ProjectLinks({ vi }: { vi: boolean }) {
                   </div>
                 ))}
               </dl>
-            </section>
-            <section className="authorBox">
-              <div className="avatar">
-                {portrait ? (
-                  <img
-                    src="https://avatars.githubusercontent.com/u/67198466?v=4&s=192"
-                    referrerPolicy="no-referrer"
-                    onError={() => setPortrait(false)}
-                    alt=""
-                  />
-                ) : (
-                  "PM"
-                )}
-              </div>
-              <small>{vi ? "Tác giả và người duy trì" : "Creator & maintainer"}</small>
-              <h3>Pham Hoang Bao Minh</h3>
-              <a href={author} target="_blank" rel="noopener noreferrer">
-                @minh-kendo25
-              </a>
-              <div className="authorLinks">
-                <a href="https://theoceandev.com/" target="_blank" rel="noopener noreferrer">
-                  The Ocean Dev <ArrowUpRight />
-                </a>
-                <a href={author} target="_blank" rel="noopener noreferrer">
-                  {vi ? "Hồ sơ GitHub" : "GitHub profile"}
-                </a>
-              </div>
               <a href={repo} target="_blank" rel="noopener noreferrer" className="repoNote">
                 {stars !== null ? (
                   <>
-                    <Star />
+                    <Star aria-hidden="true" />
                     Fragma-UI · {stars}
                   </>
                 ) : (
                   <>
-                    <LockKeyhole />
+                    <LockKeyhole aria-hidden="true" />
                     {vi ? "Fragma-UI · Repo riêng tư" : "Fragma-UI · Private repository"}
                   </>
                 )}
+                <ArrowUpRight aria-hidden="true" />
               </a>
+            </section>
+            <section className="authorBox" aria-labelledby="authorName">
+              <div className="authorArt" aria-hidden="true">
+                <svg viewBox="0 0 380 145" preserveAspectRatio="none" fill="none">
+                  {Array.from({ length: 50 }, (_, i) => (
+                    <path
+                      key={i}
+                      d={`M-45 ${24 + i * 3.4} C90 ${-114 + i * 6} 206 ${294 - i * 5} 430 ${-32 + i * 2.2}`}
+                    />
+                  ))}
+                </svg>
+              </div>
+              <div className="authorBio">
+                <div className="avatar">
+                  {portrait ? (
+                    <img
+                      src="https://avatars.githubusercontent.com/u/67198466?v=4&s=192"
+                      referrerPolicy="no-referrer"
+                      onError={() => setPortrait(false)}
+                      alt=""
+                    />
+                  ) : (
+                    "PM"
+                  )}
+                </div>
+                <small>{vi ? "Tác giả và người duy trì" : "Creator & maintainer"}</small>
+                <h3 id="authorName">Pham Hoang Bao Minh</h3>
+                <a href={author} className="authorHandle" target="_blank" rel="noopener noreferrer">
+                  @minh-kendo25
+                </a>
+                <div className="authorLinks">
+                  <a href="https://theoceandev.com/" target="_blank" rel="noopener noreferrer">
+                    <Globe aria-hidden="true" /> The Ocean Dev <ArrowUpRight aria-hidden="true" />
+                  </a>
+                  <a href={author} target="_blank" rel="noopener noreferrer">
+                    <CodeXml aria-hidden="true" /> {vi ? "Hồ sơ GitHub" : "GitHub profile"}{" "}
+                    <ArrowUpRight aria-hidden="true" />
+                  </a>
+                </div>
+              </div>
             </section>
           </div>
         </dialog>
