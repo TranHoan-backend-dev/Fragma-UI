@@ -4,6 +4,7 @@ export function Stage({
   piece,
   wide = false,
   paused = false,
+  bend = 32,
   speed = 1,
   bounce = 0.82,
   intensity = 1,
@@ -12,6 +13,7 @@ export function Stage({
   piece: Piece
   wide?: boolean
   paused?: boolean
+  bend?: number
   speed?: number
   bounce?: number
   intensity?: number
@@ -55,6 +57,7 @@ export function Stage({
           {...props}
           paused={paused}
           speed={speed}
+          bend={bend}
           bounce={bounce}
           intensity={intensity}
           wordmark={wordmark}

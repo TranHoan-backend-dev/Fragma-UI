@@ -76,6 +76,7 @@ function Viewport({
           wide
           paused={paused}
           speed={settings.speed}
+          bend={settings.bend}
           bounce={settings.bounce}
           intensity={settings.intensity}
           wordmark={settings.wordmark}
@@ -98,7 +99,7 @@ function Playground({
 }) {
   const available = controls(piece)
   function slider(
-    key: "speed" | "bounce" | "stiffness" | "damping" | "intensity" | "frost",
+    key: "speed" | "bounce" | "stiffness" | "damping" | "intensity" | "frost" | "bend",
     label: string,
     min: number,
     max: number,
@@ -126,6 +127,7 @@ function Playground({
   return (
     <div className="adjust">
       {available.rate && slider("speed", vi ? "Tốc độ" : "Speed", 0.25, 2, 0.25)}
+      {available.bend && slider("bend", vi ? "Khúc xạ" : "Refraction", 0, 60, 1)}
       {available.frost && slider("frost", vi ? "Độ mờ kính" : "Glass blur", 0, 40, 1)}
       {available.intensity && slider("intensity", vi ? "Độ nhạy" : "Pointer gain", 0, 1.5, 0.1)}
       {piece.id === "SignalFlag" && (

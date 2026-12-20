@@ -11,7 +11,13 @@ test("cinema scenes render, switch variants and resize without losing state", as
     Boolean(document.createElement("canvas").getContext("webgl")),
   )
   const dialog = page.locator("dialog")
-  for (const name of ["Crystal Bloom", "Solar Lens", "Signal Flag", "Liquid Chrome"]) {
+  for (const name of [
+    "Mercury Type",
+    "Crystal Bloom",
+    "Solar Lens",
+    "Signal Flag",
+    "Liquid Chrome",
+  ]) {
     await page.locator(".title").filter({ hasText: name }).click()
     const button = dialog.locator(".fg-surface")
     if (available) await expect(button.locator("canvas")).toHaveAttribute("data-ready", "true")
@@ -62,7 +68,13 @@ test("fallback with WebGL disabled and touch input", async ({ browser }) => {
     } as typeof original
   })
   await page.goto("/")
-  for (const name of ["Crystal Bloom", "Solar Lens", "Signal Flag", "Liquid Chrome"]) {
+  for (const name of [
+    "Mercury Type",
+    "Crystal Bloom",
+    "Solar Lens",
+    "Signal Flag",
+    "Liquid Chrome",
+  ]) {
     await page.getByRole("button", { name, exact: true }).tap()
     const dialog = page.locator("dialog")
     await dialog.getByLabel("Cinema view").tap()

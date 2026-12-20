@@ -54,6 +54,10 @@ async function main() {
     const surface = await read("./src/fx/Surface.tsx")
     code = code.replace(/import \{ Surface \} from ["']\.\.\/fx\/Surface["']/, () => surface)
   }
+  if (code.includes("../fx/Optic")) {
+    const optic = await read("./src/fx/Optic.tsx")
+    code = code.replace(/import \{ Optic \} from ["']\.\.\/fx\/Optic["']/, () => optic)
+  }
   const license = await read("./LICENSE")
   const file = join(directory, filename)
   await mkdir(directory, { recursive: true })

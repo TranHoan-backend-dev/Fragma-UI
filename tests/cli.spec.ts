@@ -6,7 +6,7 @@ test("CLI registry, install and overwrite protection", async ({}, info) => {
   const dir = info.outputPath("app")
   const run = (...args: string[]) =>
     spawnSync(process.execPath, ["cli.mjs", ...args], { encoding: "utf8" })
-  expect(run("list").stdout.trim().split("\n")).toHaveLength(45)
+  expect(run("list").stdout.trim().split("\n")).toHaveLength(60)
   expect(run("add", "signal-flag", "--dir", dir).status).toBe(0)
   const flag = readFileSync(join(dir, "SignalFlag.tsx"), "utf8")
   expect(flag).toContain("function Surface(")

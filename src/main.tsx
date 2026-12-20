@@ -196,7 +196,7 @@ function App() {
           </div>
         </div>
         <div className="filters">
-          {[-1, -2, 7, 6, 8, 0, 1, 2, 3, 4, 5].map((i) => {
+          {[-1, -2, 7, 6, 8, 9, 0, 1, 2, 3, 4, 5].map((i) => {
             const { icon: Icon, ...labels } =
               i === -2
                 ? { en: "Glass", vi: "Kính", icon: Droplets }

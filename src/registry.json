@@ -1,5 +1,222 @@
 [
   {
+    "id": "LagoonTabs",
+    "name": "Lagoon Tabs",
+    "group": 0,
+    "glass": true,
+    "background": "immersive",
+    "behavior": "Move a liquid highlight between three photo tabs, open the search lens and type a destination. Select a matching tab or press Escape.",
+    "vi": "Chạm để chuyển giữa ba album. Mở kính tìm kiếm, nhập tên album rồi chọn kết quả hoặc nhấn Escape.",
+    "size": "334 × 68",
+    "devices": [
+      "Mobile",
+      "Web"
+    ]
+  },
+  {
+    "id": "LumenClock",
+    "name": "Lumen Clock",
+    "group": 4,
+    "glass": true,
+    "background": "immersive",
+    "behavior": "Distort a landscape through oversized glass numerals. Tap the clock to cycle through three time zones with a live date.",
+    "vi": "Khúc xạ phong cảnh qua chữ số thủy tinh. Chạm đồng hồ để đổi giữa ba múi giờ và xem ngày hiện tại.",
+    "size": "380 × 240",
+    "devices": [
+      "Mobile",
+      "Web",
+      "Desktop"
+    ]
+  },
+  {
+    "id": "HaloMixer",
+    "name": "Halo Mixer",
+    "group": 9,
+    "glass": true,
+    "background": "immersive",
+    "behavior": "Toggle four simulated quick controls and drag two vertical sliders for brightness and sound. Keep changes local to the preview.",
+    "vi": "Bật tắt bốn nút điều khiển mô phỏng, kéo hai thanh dọc để chỉnh độ sáng và âm lượng riêng trong mẫu.",
+    "size": "302 × 156",
+    "devices": [
+      "Mobile",
+      "Desktop",
+      "Web"
+    ]
+  },
+  {
+    "id": "MercuryType",
+    "name": "Mercury Type",
+    "group": 8,
+    "glass": true,
+    "background": "immersive",
+    "behavior": "Steer merging drops of liquid glass over a printed grid. Tap to invert the ink and change the surface tension.",
+    "vi": "Di chuyển các giọt thủy tinh trên lưới chữ. Chạm để đảo màu mực và thay đổi sức căng bề mặt.",
+    "size": "480 × 320",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ]
+  },
+  {
+    "id": "SatinPalette",
+    "name": "Satin Palette",
+    "group": 9,
+    "glass": true,
+    "background": "immersive",
+    "behavior": "Draw on the dotted canvas using three inks. Undo one stroke or clear the sketch from the floating toolbar.",
+    "vi": "Vẽ trên giấy chấm bằng ba màu mực. Dùng thanh công cụ nổi để hoàn tác hoặc xóa nét vẽ.",
+    "size": "275 × 58",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ]
+  },
+  {
+    "id": "LucentHeader",
+    "name": "Lucent Header",
+    "group": 1,
+    "glass": true,
+    "background": "immersive",
+    "behavior": "Open a floating header menu over a travel journal and switch destinations. Collapse the title while scrolling.",
+    "vi": "Mở menu đầu trang trên nhật ký du lịch và đổi điểm đến. Thu gọn tiêu đề khi cuộn.",
+    "size": "350 × 54",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ]
+  },
+  {
+    "id": "AeroIsland",
+    "name": "Aero Island",
+    "group": 4,
+    "glass": true,
+    "background": "immersive",
+    "behavior": "Expand a flight capsule to see a route, gate and seat. Flip between departure and arrival details.",
+    "vi": "Mở viên kính chuyến bay để xem hành trình, cửa lên máy bay và số ghế. Đổi thông tin đi và đến.",
+    "size": "290 × 138",
+    "devices": [
+      "Mobile",
+      "Desktop",
+      "Web"
+    ]
+  },
+  {
+    "id": "EchoThread",
+    "name": "Echo Thread",
+    "group": 3,
+    "glass": true,
+    "background": "immersive",
+    "behavior": "Use the chat footer to insert reactions and submit a local message. Keep recent messages in view.",
+    "vi": "Chèn biểu cảm và gửi tin nhắn cục bộ từ thanh cuối màn hình. Giữ tin nhắn mới trong tầm nhìn.",
+    "size": "340 × 54",
+    "devices": [
+      "Mobile",
+      "Web"
+    ]
+  },
+  {
+    "id": "IrisRail",
+    "name": "Iris Rail",
+    "group": 2,
+    "glass": true,
+    "background": "immersive",
+    "behavior": "Adjust photo exposure, color and contrast from a floating tool rail. Compare with the original and reset.",
+    "vi": "Chỉnh sáng, màu sắc và tương phản bằng thanh công cụ bên. So sánh với bản gốc và đặt lại.",
+    "size": "50 × 154",
+    "devices": [
+      "Desktop",
+      "Web"
+    ]
+  },
+  {
+    "id": "MeltMenu",
+    "name": "Melt Menu",
+    "group": 5,
+    "glass": true,
+    "background": "immersive",
+    "behavior": "Open a fluid cluster of shortcuts and pick a creation tool. Spring the droplets into a single action again.",
+    "vi": "Chạm để tách giọt kính thành các lối tắt. Chọn công cụ để các giọt nhập lại.",
+    "size": "230 × 66",
+    "devices": [
+      "Mobile",
+      "Web",
+      "Desktop"
+    ]
+  },
+  {
+    "id": "RipplePass",
+    "name": "Ripple Pass",
+    "group": 4,
+    "glass": true,
+    "background": "immersive",
+    "behavior": "Tilt a ribbed holographic entry pass with the pointer. Flip to reveal ticket details.",
+    "vi": "Nghiêng vé kính vân nổi theo con trỏ. Chạm để lật mặt sau và xem thông tin vé.",
+    "size": "294 × 166",
+    "devices": [
+      "Mobile",
+      "Web",
+      "Desktop"
+    ]
+  },
+  {
+    "id": "ShutterDial",
+    "name": "Shutter Dial",
+    "group": 9,
+    "background": "immersive",
+    "behavior": "Drag a knurled dial to change the focal length. Use arrow keys or cycle the focal length button.",
+    "vi": "Kéo núm xoay để đổi tiêu cự, dùng phím mũi tên hoặc nhấn nút chọn tiêu cự.",
+    "size": "300 × 158",
+    "devices": [
+      "Desktop",
+      "Web",
+      "Mobile"
+    ]
+  },
+  {
+    "id": "PaperIndex",
+    "name": "Paper Index",
+    "group": 3,
+    "background": "immersive",
+    "behavior": "Unfold a typographic footer to show editorial sections. Choose a section to update the index.",
+    "vi": "Mở chân trang giấy gấp, chọn một chuyên mục để cập nhật mục lục.",
+    "size": "358 × 172",
+    "devices": [
+      "Web",
+      "Mobile"
+    ]
+  },
+  {
+    "id": "PixelStamp",
+    "name": "Pixel Stamp",
+    "group": 9,
+    "background": "immersive",
+    "behavior": "Paint or erase a pixel stamp on an LED matrix. Cycle presets or clear the matrix, with keyboard editing.",
+    "vi": "Vẽ hoặc xóa từng điểm trên ma trận LED. Chuyển mẫu, xóa bảng hoặc chỉnh bằng bàn phím.",
+    "size": "262 × 170",
+    "devices": [
+      "Web",
+      "Desktop",
+      "Mobile"
+    ]
+  },
+  {
+    "id": "VectorSpring",
+    "name": "Vector Spring",
+    "group": 8,
+    "background": "immersive",
+    "behavior": "Grab a suspended badge and release it to swing under gravity with damped motion. Tap or use the keyboard for an impulse.",
+    "vi": "Kéo và thả thẻ đeo để thẻ đung đưa rồi chậm dần theo trọng lực. Chạm hoặc dùng bàn phím để tạo đà.",
+    "size": "390 × 265",
+    "devices": [
+      "Web",
+      "Desktop",
+      "Mobile"
+    ]
+  },
+  {
     "id": "LiquidDock",
     "name": "Liquid Dock",
     "group": 0,

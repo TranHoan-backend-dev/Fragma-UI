@@ -1,3 +1,4 @@
+import optic from "./fx/Optic.tsx?raw"
 import registry from "./registry.json"
 import surface from "./fx/Surface.tsx?raw"
 import type { ComponentType } from "react"
@@ -11,6 +12,7 @@ import {
   Sparkles,
   AppWindow as Shell,
   Waves,
+  SlidersHorizontal,
 } from "lucide-react"
 
 export const categories = [
@@ -23,6 +25,7 @@ export const categories = [
   { en: "Motion & VFX", vi: "Chuyển động & VFX", icon: Sparkles },
   { en: "App Shells", vi: "Khung ứng dụng", icon: Shell },
   { en: "Interactive", vi: "Tương tác 3D", icon: Waves },
+  { en: "Controls", vi: "Điều khiển", icon: SlidersHorizontal },
 ]
 
 const views = import.meta.glob<
@@ -30,6 +33,7 @@ const views = import.meta.glob<
     onSearch?: (query: string) => void
     paused?: boolean
     speed?: number
+    bend?: number
     bounce?: number
     intensity?: number
     wordmark?: string
@@ -44,6 +48,7 @@ export const pieces = registry.map((entry) => {
   const { id } = entry
   const file = "./pieces/" + id + ".tsx"
   const source = sources[file]
+    .replace(/import \{ Optic \} from ["']\.\.\/fx\/Optic["']/, () => optic)
     .replace(/import \{ Surface \} from ["']\.\.\/fx\/Surface["']/, () => surface)
     .replace(
       /\/images\/([\w-]+)\.webp/g,

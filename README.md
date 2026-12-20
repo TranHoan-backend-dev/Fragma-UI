@@ -1,10 +1,16 @@
 # Fragma UI
 
-45 interactive interface examples for React and TypeScript. Browse by platform, try a component, then take its source, design tokens or an integration prompt into your project. The gallery supports English and Vietnamese.
+60 interactive interface examples for React and TypeScript. Browse by platform, try a component, then take its source, design tokens or an integration prompt into your project. The gallery supports English and Vietnamese.
+
+## New in RC4
+
+The first 15 examples cover photo navigation, world time, quick controls, type refraction, sketching, travel, flight details, chat, image adjustments, an expanding shortcut menu, an entry ticket, a camera dial, a folded footer, LED editing and a swinging pass. The audio and brightness sliders in Halo Mixer only change the demo. Echo Thread keeps messages local. Use its `onSend` callback to connect your own application.
+
+Nine components use `src/fx/Optic.tsx` for bevel displacement. On Chromium the effect uses a generated normal map and an SVG backdrop filter. Other browsers retain CSS highlights, blur and tint. Adjust Refraction from 0 to 60 in Playground and copy the React code, including the helper, or export the matching prompt and spec. The CLI exports default settings. Lumen Clock uses a canvas pixel buffer for transparent numerals. Provide a same-origin image or a CORS-enabled URL when customizing. Mercury Type uses a WebGL shader and a simplified CSS fallback.
 
 ## Glass collection
 
-Choose **Glass** or **Kính** to browse eight examples across categories. Drag the **Liquid Dock** lens between destinations or use the arrow keys. Slide **Dew Switch** to toggle it. Set **Tide Gauge** with a vertical drag, the arrow keys or the two buttons. Open **Vista Rail** to switch landscapes. **Mist Player** synthesizes three ambient loops using Web Audio after pressing play. **Crystal Bloom** refracts the poster through a moving glass flower. Tap to change the cut. It uses WebGL with a CSS fallback.
+Choose **Glass** or **Kính** to browse nineteen examples across categories. Drag the **Liquid Dock** lens between destinations or use the arrow keys. Slide **Dew Switch** to toggle it. Set **Tide Gauge** with a vertical drag, the arrow keys or the two buttons. Open **Vista Rail** to switch landscapes. **Mist Player** synthesizes three ambient loops using Web Audio after pressing play. **Crystal Bloom** refracts the poster through a moving glass flower. Tap to change the cut. It uses WebGL with a CSS fallback.
 
 Adjust the glass blur in Playground for Liquid Dock, Mist Player and Vista Rail. React, design specs and prompts follow the selected blur. To use a custom background, pass Liquid Dock a CSS image string via `wallpaper`. The lens magnifies a copy of that layer. Put these demos inside a sized parent, for example 360 × 260 px. Mist Player and Vista Rail use the included images in gallery previews and remote Unsplash URLs in exported code.
 
@@ -53,7 +59,7 @@ node cli.mjs add sliding-tabs --rust --dir src
 To use the packaged CLI in another project, install the local release archive. The package contains the source templates and has no runtime npm dependencies.
 
 ```sh
-npm install -D ./fragma-ui-1.0.0-rc.3.tgz
+npm install -D ./fragma-ui-1.0.0-rc.4.tgz
 npx --no-install fragma-ui list
 npx --no-install fragma-ui add spring-menu
 ```

@@ -17,6 +17,7 @@ export const platforms = [
 export const defaults = {
   speed: 1,
   frost: 16,
+  bend: 32,
   intensity: 1,
   wordmark: "Fragma",
   accent: "",
@@ -46,6 +47,7 @@ export function controls(piece: Piece) {
   return {
     accent: src.match(/var\(--fg-accent,(#[\da-f]{6})\)/i)?.[1],
     rate: src.includes("--fg-rate") || src.includes("function Surface("),
+    bend: src.includes("function Optic("),
     frost: src.includes("--fg-frost"),
     intensity: src.includes("function Surface("),
     curve: src.includes("--fg-curve"),
@@ -58,6 +60,7 @@ export function tuned(piece: Piece, settings: Settings) {
     "var(--fg-frost,16px)",
     "var(--fg-frost," + settings.frost + "px)",
   )
+  if (settings.bend !== 32) src = src.replace(/\bpower\s*=\s*32\b/, "power = " + settings.bend)
   if (settings.intensity !== 1)
     src = src.replace(/\bintensity\s*=\s*1\b/, "intensity = " + settings.intensity)
   if (speed !== 1) {
@@ -108,6 +111,7 @@ export function design(piece: Piece, settings: Settings, vi: boolean) {
     palette,
     dimensions,
     ...(accent ? { accent: settings.accent || accent } : {}),
+    ...(controls(piece).bend ? { refraction: settings.bend } : {}),
     ...(controls(piece).frost ? { glassBlur: settings.frost + "px" } : {}),
     ...(rate ? { speed: settings.speed } : {}),
     ...(controls(piece).intensity ? { pointerGain: settings.intensity } : {}),
@@ -151,6 +155,7 @@ export function prompt(
         spec.reference,
         spec.dimensions.join(" · "),
         spec.palette.join(" "),
+        spec.refraction !== undefined && (vi ? "Khúc xạ " : "Refraction ") + spec.refraction,
         spec.glassBlur && (vi ? "Độ mờ kính " : "Glass blur ") + spec.glassBlur,
         spec.accent && "Accent " + spec.accent,
       ]

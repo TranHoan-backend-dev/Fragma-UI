@@ -3,7 +3,7 @@ import { test, expect } from "@playwright/test"
 test("gallery, filtering, preferences and saved items", async ({ page }) => {
   await page.goto("/")
   const cards = page.locator("article")
-  await expect(cards).toHaveCount(45)
+  await expect(cards).toHaveCount(60)
   await page.evaluate(() => document.fonts.ready)
   await page.waitForTimeout(900)
   await page.screenshot({ path: "test-results/desktop.jpg" })
@@ -13,16 +13,17 @@ test("gallery, filtering, preferences and saved items", async ({ page }) => {
     await expect(cards).toHaveCount(
       (
         {
-          Glass: 8,
+          Glass: 19,
           "App Shells": 9,
           "Motion & VFX": 9,
-          Interactive: 5,
-          Navigation: 4,
-          Headers: 3,
-          Sidebars: 4,
-          Footers: 3,
-          Cards: 4,
-          Buttons: 4,
+          Controls: 4,
+          Interactive: 7,
+          Navigation: 5,
+          Headers: 4,
+          Sidebars: 5,
+          Footers: 5,
+          Cards: 7,
+          Buttons: 5,
         } as Record<string, number>
       )[name],
     )
@@ -44,7 +45,7 @@ test("gallery, filtering, preferences and saved items", async ({ page }) => {
 test("live interactions", async ({ page }) => {
   await page.goto("/")
   const pieces = page.locator(".demo")
-  await expect(pieces).toHaveCount(45)
+  await expect(pieces).toHaveCount(60)
   for (const piece of await pieces.all()) {
     const first = piece.locator("button,a,select").first()
     if (await first.evaluate((el) => el.tagName === "SELECT")) await first.selectOption("VI")
@@ -63,9 +64,24 @@ test("live interactions", async ({ page }) => {
 test("every code sample and prompt copies, mobile and desktop previews open", async ({ page }) => {
   test.setTimeout(240000)
   await page.goto("/")
-  await expect(page.locator("article")).toHaveCount(45)
+  await expect(page.locator("article")).toHaveCount(60)
   const dialog = page.locator("dialog")
   const mapping: Record<string, string> = {
+    "Lagoon Tabs": "LagoonTabs",
+    "Lumen Clock": "LumenClock",
+    "Halo Mixer": "HaloMixer",
+    "Mercury Type": "MercuryType",
+    "Satin Palette": "SatinPalette",
+    "Lucent Header": "LucentHeader",
+    "Aero Island": "AeroIsland",
+    "Echo Thread": "EchoThread",
+    "Iris Rail": "IrisRail",
+    "Melt Menu": "MeltMenu",
+    "Ripple Pass": "RipplePass",
+    "Shutter Dial": "ShutterDial",
+    "Paper Index": "PaperIndex",
+    "Pixel Stamp": "PixelStamp",
+    "Vector Spring": "VectorSpring",
     "Liquid Dock": "LiquidDock",
     "Crystal Bloom": "CrystalBloom",
     "Mist Player": "MistPlayer",
@@ -139,7 +155,7 @@ test("every code sample and prompt copies, mobile and desktop previews open", as
 test("phone viewport and narrow widths", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 })
   await page.goto("/")
-  await expect(page.locator("article")).toHaveCount(45)
+  await expect(page.locator("article")).toHaveCount(60)
   await page.evaluate(() => document.fonts.ready)
   await page.waitForTimeout(900)
   await page.screenshot({ path: "test-results/phone.jpg" })

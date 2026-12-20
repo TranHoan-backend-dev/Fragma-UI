@@ -10,6 +10,7 @@ const files = [
   "THIRD_PARTY.md",
   "src/registry.json",
   "src/fx/Surface.tsx",
+  "src/fx/Optic.tsx",
   "rust/src/lib.rs",
   ...registry.map((p) => "src/pieces/" + p.id + ".tsx"),
 ]
