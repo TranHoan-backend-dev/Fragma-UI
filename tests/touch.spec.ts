@@ -13,7 +13,7 @@ test("touch navigation, photo swipe and phone sheet", async ({ page }) => {
   await visitPreviews(page, "OrbitDock", "OrbitDock")
   await page.locator(".fg-orbitdock button").nth(2).tap()
   await expect(page.locator(".fg-orbitdock button").nth(2)).toHaveAttribute("aria-pressed", "true")
-  const title = page.getByRole("button", { name: "Photo Stack", exact: true })
+  const title = page.getByRole("link", { name: "Photo Stack", exact: true })
   await title.tap()
   const preview = page.getByRole("dialog", { name: "Photo Stack" })
   await expect(preview).toBeVisible()
@@ -90,7 +90,7 @@ test("standalone HTML renders without network", async ({ page }) => {
   await page.evaluate(() => document.fonts.ready)
   await expect(page.locator(".intro h1")).toHaveText("Thư viện UI.")
   await expect(page.locator(".intro h1")).toHaveCSS("font-family", /Fraunces/)
-  await expect(page.locator(".cardName h2 button").first()).toHaveCSS("font-family", /Fraunces/)
+  await expect(page.locator(".cardName h2 .title").first()).toHaveCSS("font-family", /Fraunces/)
   await expect(page.locator(".intro p")).toHaveCSS("font-family", /Inter/)
   await expect(page.locator(".filterRow > b").first()).toHaveCSS("font-family", /JetBrains Mono/)
   const loaded = await page.evaluate(() =>

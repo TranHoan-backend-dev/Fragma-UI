@@ -36,7 +36,7 @@ test("cinema scenes render, switch variants and resize without losing state", as
 })
 test("custom flag text, exported code and AI spec stay in sync", async ({ page }) => {
   await page.goto("/")
-  await page.getByRole("button", { name: "Signal Flag", exact: true }).click()
+  await page.getByRole("link", { name: "Signal Flag", exact: true }).click()
   const dialog = page.locator("dialog")
   await dialog.getByLabel("Playground").click()
   const value = 'Mỹ "$&"'
@@ -75,7 +75,7 @@ test("fallback with WebGL disabled and touch input", async ({ browser }) => {
     "Signal Flag",
     "Liquid Chrome",
   ]) {
-    await page.getByRole("button", { name, exact: true }).tap()
+    await page.getByRole("link", { name, exact: true }).tap()
     const dialog = page.locator("dialog")
     await dialog.getByLabel("Cinema view").tap()
     await expect(dialog.locator(".fallback")).toBeVisible()

@@ -40,7 +40,7 @@ test("per-room lights, five movable lamps, stored look and power", async ({ page
 })
 
 test("voice dial modes respond, animate, and respect reduced motion", async ({ page }) => {
-  await page.getByRole("button", { name: "Voice Atlas", exact: true }).click()
+  await page.getByRole("link", { name: "Voice Atlas", exact: true }).click()
   const voice = page.locator("dialog .fg-voiceatlas")
   await expect(voice.locator("canvas")).toHaveCount(1)
   for (const name of [
@@ -151,7 +151,7 @@ test("drag a lamp, touch a prism and change ink shapes", async ({ browser }) => 
 
 test("cinema lamp controls and a drag across poster lettering", async ({ page }) => {
   await page.setViewportSize({ width: 660, height: 440 })
-  await page.getByRole("button", { name: "Light Console", exact: true }).click()
+  await page.getByRole("link", { name: "Light Console", exact: true }).click()
   await page.getByLabel("Cinema view").click()
   const d = page.locator("dialog")
   await d.getByLabel("All lamps").click()
@@ -160,7 +160,7 @@ test("cinema lamp controls and a drag across poster lettering", async ({ page })
   expect(power.x + power.width).toBeLessThan(exit.x)
   await page.keyboard.press("Escape")
   await page.keyboard.press("Escape")
-  await page.getByRole("button", { name: "Reed Glass", exact: true }).click()
+  await page.getByRole("link", { name: "Reed Glass", exact: true }).click()
   await page.getByLabel("Cinema view").click()
   const poster = d.locator(".fg-reedglass button")
   await poster.hover()

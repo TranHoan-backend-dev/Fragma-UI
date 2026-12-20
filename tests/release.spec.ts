@@ -63,7 +63,7 @@ test("links open directly, support history and avoid leaking query strings", asy
   await modal.getByLabel("Copy link").click()
   await expect(modal.getByLabel("Copied")).toBeVisible()
   expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(
-    new URL("/?piece=morph-rail", page.url()).href,
+    new URL("/components/morph-rail/", page.url()).href,
   )
   await page.keyboard.press("Escape")
   await expect(page).toHaveURL(/\?lang=vi#demo$/)

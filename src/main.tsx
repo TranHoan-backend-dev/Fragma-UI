@@ -55,6 +55,17 @@ import Detail from "./Detail"
 import { Stage } from "./Stage"
 import "./style.css"
 import "./studio.css"
+import { Footer, InfoPage, PiecePage, infoName, home, piecePath } from "./Site"
+import "./site.css"
+
+const offline = location.protocol === "file:"
+const normalizedPath = location.pathname.endsWith("/") ? location.pathname : location.pathname + "/"
+const direct = offline ? undefined : pieces.find((p) => piecePath(p.slug) === normalizedPath)
+const route = () => (offline ? location.hash : normalizedPath)
+function initialPart() {
+  const key = offline ? location.hash.slice(6) : new URL(location.href).searchParams.get("part")
+  return partIds.find((id) => id === key) ?? ""
+}
 
 function useStored<T>(key: string, initial: T) {
   const [value, set] = useState<T>(() => {
@@ -146,7 +157,10 @@ const keywords = new Map(
 )
 type Selection = { piece: Piece; tab: number }
 function currentSelection(): Selection | null {
-  const slug = new URL(location.href).searchParams.get("piece")
+  const slug =
+    offline && location.hash.startsWith("#piece-")
+      ? location.hash.slice(7)
+      : new URL(location.href).searchParams.get("piece")
   const piece = pieces.find((item) => item.slug === slug)
   return piece ? { piece, tab: history.state?.fragmaTab === 1 ? 1 : 0 } : null
 }
@@ -227,9 +241,12 @@ function App() {
   const [lang, localize] = useStored<Language>("fragma.lang", "en")
   const [light, theme] = useStored("fragma.light", false)
   const [saved, save] = useStored<string[]>("fragma.saved", [])
-  const [onlySaved, filterSaved] = useState(false)
+  const [info, setInfo] = useState(() => infoName(route()))
+  const [onlySaved, filterSaved] = useState(
+    () => !offline && new URL(location.href).searchParams.has("saved"),
+  )
   const [device, platform] = useState("")
-  const [part, setPart] = useState<Part | "">("")
+  const [part, setPart] = useState<Part | "">(initialPart)
   const [kind, setKind] = useState<Kind | "">("")
   const [feature, setFeature] = useState<Feature | "">("")
   const [expanded, expand] = useState(false)
@@ -251,8 +268,21 @@ function App() {
   const [detail, select] = useState(currentSelection)
   useEffect(() => {
     const sync = () => select(currentSelection())
+    function changePage() {
+      if (!offline) return
+      setInfo(infoName(route()))
+      browse(location.hash === "#saved")
+      setPart(initialPart())
+      if (location.hash === "#christmas") changeTheme("christmas")
+      sync()
+      window.scrollTo(0, 0)
+    }
+    window.addEventListener("hashchange", changePage)
     window.addEventListener("popstate", sync)
-    return () => window.removeEventListener("popstate", sync)
+    return () => {
+      window.removeEventListener("popstate", sync)
+      window.removeEventListener("hashchange", changePage)
+    }
   }, [])
   function open(next: Selection) {
     if (location.protocol !== "file:") {
@@ -272,6 +302,7 @@ function App() {
       url.searchParams.delete("piece")
       history.replaceState(history.state, "", url)
     }
+    if (offline && location.hash.startsWith("#piece-")) location.hash = "library"
     select(null)
   }
   const field = useRef<HTMLInputElement>(null)
@@ -304,9 +335,21 @@ function App() {
   }
   function browse(bookmarks: boolean) {
     filterSaved(bookmarks)
+    if (!offline) {
+      const url = new URL(location.href)
+      if (bookmarks) url.searchParams.set("saved", "1")
+      else url.searchParams.delete("saved")
+      history.replaceState(history.state, "", url)
+    }
     resetFilters()
   }
   function choosePart(id: Part | "") {
+    if (!offline) {
+      const url = new URL(location.href)
+      if (id) url.searchParams.set("part", id)
+      else url.searchParams.delete("part")
+      history.replaceState(history.state, "", url)
+    }
     setPart(id)
     setKind("")
     setFeature("")
@@ -367,21 +410,26 @@ function App() {
     choosePart("access")
     setFeature("buttons")
   }
+  function goHome(savedOnly: boolean) {
+    if (direct || info) {
+      location.href = savedOnly ? (offline ? "#saved" : "/?saved=1") : home
+    } else browse(savedOnly)
+  }
   const savedLabel = vi ? "Đã lưu" : "Saved"
   return (
     <div className={"app" + (light ? " light" : "")}>
       <header className="bar">
         <div className="wrap">
-          <button className="brand" aria-label="Fragma UI" onClick={() => browse(false)}>
+          <button className="brand" aria-label="Fragma UI" onClick={() => goHome(false)}>
             <img src="/mark.svg" alt="" />
             Fragma <span>UI</span>
           </button>
           <nav>
-            <button aria-pressed={!onlySaved} onClick={() => browse(false)}>
+            <button aria-pressed={!direct && !info && !onlySaved} onClick={() => goHome(false)}>
               <LayoutGrid />
               {vi ? "Khám phá" : "Explore"}
             </button>
-            <button aria-pressed={onlySaved} onClick={() => browse(!onlySaved)}>
+            <button aria-pressed={onlySaved} onClick={() => goHome(!onlySaved)}>
               <Bookmark />
               {savedLabel}
               {saved.length > 0 && <small>{saved.length}</small>}
@@ -405,328 +453,348 @@ function App() {
           </button>
         </div>
       </header>
-      <main className="wrap">
-        <div className="intro">
-          <div>
-            <h1>
-              {onlySaved ? savedLabel : vi ? "Thư viện UI" : "Components"}
-              <em>.</em>
-            </h1>
-            <p>
-              {onlySaved ? (
-                vi ? (
-                  "Các mẫu đã lưu trên trình duyệt này."
+      {info ? (
+        <InfoPage name={info} vi={vi} />
+      ) : direct ? (
+        <PiecePage
+          piece={direct}
+          vi={vi}
+          preview={<Stage piece={direct} wide paused={!!detail} />}
+          open={(tab) => open({ piece: direct, tab })}
+          saved={saved.includes(direct.id)}
+          toggle={() => toggle(direct.id)}
+        />
+      ) : (
+        <main className="wrap">
+          <div className="intro">
+            <div>
+              <h1>
+                {onlySaved ? savedLabel : vi ? "Thư viện UI" : "Components"}
+                <em>.</em>
+              </h1>
+              <p>
+                {onlySaved ? (
+                  vi ? (
+                    "Các mẫu đã lưu trên trình duyệt này."
+                  ) : (
+                    "Your collection in this browser."
+                  )
                 ) : (
-                  "Your collection in this browser."
-                )
-              ) : (
-                <>
-                  <strong>{pieces.length}</strong>{" "}
-                  {vi
-                    ? "mẫu React tương tác, có sẵn mã nguồn và prompt AI."
-                    : "interactive React components with code and AI prompts."}
-                </>
-              )}
-            </p>
-          </div>
-          <div className="find">
-            <label className="search">
-              <Search />
-              <input
-                type="text"
-                ref={field}
-                value={query}
-                placeholder={vi ? "Tìm mẫu giao diện…" : "Search components…"}
-                onKeyDown={(e) => {
-                  if (e.key === "Escape") search("")
-                }}
-                onChange={(e) => search(e.target.value)}
-              />
-              {query ? (
-                <button aria-label="Clear" onClick={() => search("")}>
-                  <X />
-                </button>
-              ) : (
-                <kbd>/</kbd>
-              )}
-            </label>
-            <label
-              className="platform technology"
-              title={
-                vi
-                  ? "Mẫu CSS chỉ dùng CSS cho hiệu ứng, mã xuất vẫn là React"
-                  : "CSS effects use no JS handlers. Exports are React components."
-              }
-            >
-              <CodeXml />
-              <select
-                aria-label={vi ? "Công nghệ" : "Technology"}
-                value={technology}
-                onChange={(e) => setTechnology(e.target.value)}
-              >
-                <option value="">{vi ? "Công nghệ" : "Technology"}</option>
-                <option value="rust">Rust ready</option>
-                <option value="webgl">WebGL</option>
-                <option value="css">{vi ? "Hiệu ứng CSS" : "CSS effects"}</option>
-              </select>
-            </label>
-            <label className="platform">
-              <MonitorSmartphone />
-              <select
-                aria-label="Platform"
-                value={device}
-                onChange={(e) => platform(e.target.value)}
-              >
-                <option value="">{vi ? "Mọi nền tảng" : "All platforms"}</option>
-                <option>Mobile</option>
-                <option>Desktop</option>
-                <option>Web</option>
-              </select>
-            </label>
-          </div>
-        </div>
-        <div className="browsePanel">
-          <div className="filterRow">
-            <b id="partLabel">{vi ? "Phần giao diện" : "UI part"}</b>
-            <div className="filters partFilters" role="group" aria-labelledby="partLabel">
-              <button aria-pressed={!part} onClick={() => choosePart("")}>
-                <LayoutGrid />
-                {vi ? "Tất cả" : "All"}
-              </button>
-              {partIds.map((id) => {
-                const Icon = icons[id]
-                return (
-                  <button
-                    key={id}
-                    aria-pressed={part === id}
-                    onClick={() => choosePart(id === part ? "" : id)}
-                  >
-                    <Icon />
-                    {parts[id][lang]}
+                  <>
+                    <strong>{pieces.length}</strong>{" "}
+                    {vi
+                      ? "mẫu React tương tác, có sẵn mã nguồn và prompt AI."
+                      : "interactive React components with code and AI prompts."}
+                  </>
+                )}
+              </p>
+            </div>
+            <div className="find">
+              <label className="search">
+                <Search />
+                <input
+                  type="text"
+                  ref={field}
+                  value={query}
+                  placeholder={vi ? "Tìm mẫu giao diện…" : "Search components…"}
+                  onKeyDown={(e) => {
+                    if (e.key === "Escape") search("")
+                  }}
+                  onChange={(e) => search(e.target.value)}
+                />
+                {query ? (
+                  <button aria-label="Clear" onClick={() => search("")}>
+                    <X />
                   </button>
-                )
-              })}
+                ) : (
+                  <kbd>/</kbd>
+                )}
+              </label>
+              <label
+                className="platform technology"
+                title={
+                  vi
+                    ? "Mẫu CSS chỉ dùng CSS cho hiệu ứng, mã xuất vẫn là React"
+                    : "CSS effects use no JS handlers. Exports are React components."
+                }
+              >
+                <CodeXml />
+                <select
+                  aria-label={vi ? "Công nghệ" : "Technology"}
+                  value={technology}
+                  onChange={(e) => setTechnology(e.target.value)}
+                >
+                  <option value="">{vi ? "Công nghệ" : "Technology"}</option>
+                  <option value="rust">Rust ready</option>
+                  <option value="webgl">WebGL</option>
+                  <option value="css">{vi ? "Hiệu ứng CSS" : "CSS effects"}</option>
+                </select>
+              </label>
+              <label className="platform">
+                <MonitorSmartphone />
+                <select
+                  aria-label="Platform"
+                  value={device}
+                  onChange={(e) => platform(e.target.value)}
+                >
+                  <option value="">{vi ? "Mọi nền tảng" : "All platforms"}</option>
+                  <option>Mobile</option>
+                  <option>Desktop</option>
+                  <option>Web</option>
+                </select>
+              </label>
             </div>
           </div>
-          {part && (
-            <div className="filterRow featureRow">
-              <b id="featureLabel">{vi ? "Chức năng" : "Function"}</b>
-              <div className="filters featureFilters" role="group" aria-labelledby="featureLabel">
-                <button aria-pressed={!feature} onClick={() => setFeature("")}>
+          <div className="browsePanel">
+            <div className="filterRow">
+              <b id="partLabel">{vi ? "Phần giao diện" : "UI part"}</b>
+              <div className="filters partFilters" role="group" aria-labelledby="partLabel">
+                <button aria-pressed={!part} onClick={() => choosePart("")}>
+                  <LayoutGrid />
                   {vi ? "Tất cả" : "All"}
                 </button>
-                {shownFeatures.map((id) => {
-                  const count = counts.get(id) ?? 0
+                {partIds.map((id) => {
+                  const Icon = icons[id]
                   return (
                     <button
                       key={id}
-                      aria-pressed={feature === id}
-                      aria-label={features[id][lang]}
-                      disabled={count === 0 && feature !== id}
-                      onClick={() => setFeature(feature === id ? "" : id)}
+                      aria-pressed={part === id}
+                      onClick={() => choosePart(id === part ? "" : id)}
                     >
-                      {features[id][lang]}
-                      <span aria-hidden="true">{count}</span>
+                      <Icon />
+                      {parts[id][lang]}
                     </button>
                   )
                 })}
-                {choices.length > limit && (
-                  <button
-                    className="moreFeatures"
-                    aria-expanded={expanded}
-                    onClick={() => expand(!expanded)}
-                  >
-                    {expanded ? (vi ? "Thu gọn" : "Less") : vi ? "Thêm" : "More"}
-                    <ChevronDown aria-hidden="true" />
-                  </button>
-                )}
               </div>
             </div>
-          )}
-          <div className="filterRow">
-            <b id="themeLabel">{vi ? "Chủ đề" : "Theme"}</b>
-            <div className="filters themeFilters" role="group" aria-labelledby="themeLabel">
-              <button aria-pressed={!style} onClick={() => setStyle("")}>
-                {vi ? "Tất cả" : "All"}
-              </button>
-              {themeIds.map((id) => {
-                const Icon = themeIcons[id]
-                return (
+            {part && (
+              <div className="filterRow featureRow">
+                <b id="featureLabel">{vi ? "Chức năng" : "Function"}</b>
+                <div className="filters featureFilters" role="group" aria-labelledby="featureLabel">
+                  <button aria-pressed={!feature} onClick={() => setFeature("")}>
+                    {vi ? "Tất cả" : "All"}
+                  </button>
+                  {shownFeatures.map((id) => {
+                    const count = counts.get(id) ?? 0
+                    return (
+                      <button
+                        key={id}
+                        aria-pressed={feature === id}
+                        aria-label={features[id][lang]}
+                        disabled={count === 0 && feature !== id}
+                        onClick={() => setFeature(feature === id ? "" : id)}
+                      >
+                        {features[id][lang]}
+                        <span aria-hidden="true">{count}</span>
+                      </button>
+                    )
+                  })}
+                  {choices.length > limit && (
+                    <button
+                      className="moreFeatures"
+                      aria-expanded={expanded}
+                      onClick={() => expand(!expanded)}
+                    >
+                      {expanded ? (vi ? "Thu gọn" : "Less") : vi ? "Thêm" : "More"}
+                      <ChevronDown aria-hidden="true" />
+                    </button>
+                  )}
+                </div>
+              </div>
+            )}
+            <div className="filterRow">
+              <b id="themeLabel">{vi ? "Chủ đề" : "Theme"}</b>
+              <div className="filters themeFilters" role="group" aria-labelledby="themeLabel">
+                <button aria-pressed={!style} onClick={() => setStyle("")}>
+                  {vi ? "Tất cả" : "All"}
+                </button>
+                {themeIds.map((id) => {
+                  const Icon = themeIcons[id]
+                  return (
+                    <button
+                      key={id}
+                      data-holiday={id === "christmas" ? "" : undefined}
+                      aria-pressed={style === id}
+                      onClick={() => setStyle(id === style ? "" : id)}
+                    >
+                      <Icon aria-hidden="true" className="themeIcon14" />
+                      {themes[id][lang]}
+                    </button>
+                  )
+                })}
+              </div>
+            </div>
+            <div className="filterRow paletteRow">
+              <b id="paletteLabel">{vi ? "Màu sắc" : "Color"}</b>
+              <div className="paletteFilters" role="group" aria-labelledby="paletteLabel">
+                <button aria-pressed={!color} onClick={() => setColor("")}>
+                  {vi ? "Tất cả" : "All"}
+                </button>
+                {colorIds.map((id) => (
                   <button
                     key={id}
-                    data-holiday={id === "christmas" ? "" : undefined}
-                    aria-pressed={style === id}
-                    onClick={() => setStyle(id === style ? "" : id)}
+                    type="button"
+                    aria-pressed={id === color}
+                    aria-label={colors[id][lang]}
+                    title={colors[id][lang]}
+                    onClick={() => setColor(id === color ? "" : id)}
                   >
-                    <Icon aria-hidden="true" className="themeIcon14" />
-                    {themes[id][lang]}
+                    <i style={{ background: colors[id].hex }} />
+                    {id === color && <Check aria-hidden="true" />}
                   </button>
-                )
-              })}
+                ))}
+                {color && <span>{colors[color][lang]}</span>}
+              </div>
             </div>
+            {active && (
+              <div className="filterSummary">
+                {part && (
+                  <select
+                    aria-label={vi ? "Loại thành phần" : "Component type"}
+                    value={kind}
+                    onChange={(e) => chooseKind(e.target.value as Kind | "")}
+                  >
+                    <option value="">{vi ? "Tất cả loại" : "All types"}</option>
+                    {kindIds
+                      .filter((k) => kinds[k].part === part)
+                      .map((k) => (
+                        <option value={k} key={k}>
+                          {kinds[k][lang]}
+                        </option>
+                      ))}
+                  </select>
+                )}
+                <span role="status">
+                  {visible.length} {vi ? "mẫu" : visible.length === 1 ? "result" : "results"}
+                </span>
+                {buttonScope && visible.length < allButtons && (
+                  <button className="clearExtras14" onClick={showAllButtons}>
+                    {vi ? "Xem cả " + allButtons + " nút" : "Show all " + allButtons + " buttons"}
+                  </button>
+                )}
+                <button onClick={resetFilters}>
+                  <RotateCcw />
+                  {vi ? "Xóa lọc" : "Reset filters"}
+                </button>
+              </div>
+            )}
           </div>
-          <div className="filterRow paletteRow">
-            <b id="paletteLabel">{vi ? "Màu sắc" : "Color"}</b>
-            <div className="paletteFilters" role="group" aria-labelledby="paletteLabel">
-              <button aria-pressed={!color} onClick={() => setColor("")}>
-                {vi ? "Tất cả" : "All"}
-              </button>
-              {colorIds.map((id) => (
+          <div className="grid">
+            {visible.map((piece) => {
+              const marked = saved.includes(piece.id)
+              const shell = piece.edition !== undefined || piece.background === "immersive"
+              const enlarge = (
                 <button
-                  key={id}
-                  type="button"
-                  aria-pressed={id === color}
-                  aria-label={colors[id][lang]}
-                  title={colors[id][lang]}
-                  onClick={() => setColor(id === color ? "" : id)}
+                  className={piece.edition !== undefined ? "icon previewAction" : "float expand"}
+                  aria-label={"Preview " + piece.name}
+                  onClick={() => open({ piece, tab: 0 })}
                 >
-                  <i style={{ background: colors[id].hex }} />
-                  {id === color && <Check aria-hidden="true" />}
+                  <Expand />
                 </button>
-              ))}
-              {color && <span>{colors[color][lang]}</span>}
-            </div>
-          </div>
-          {active && (
-            <div className="filterSummary">
-              {part && (
-                <select
-                  aria-label={vi ? "Loại thành phần" : "Component type"}
-                  value={kind}
-                  onChange={(e) => chooseKind(e.target.value as Kind | "")}
+              )
+              const bookmark = (
+                <button
+                  className={shell ? "icon mark" : "float mark"}
+                  aria-label={(vi ? "Lưu " : "Save ") + piece.name}
+                  aria-pressed={marked}
+                  onClick={() => toggle(piece.id)}
                 >
-                  <option value="">{vi ? "Tất cả loại" : "All types"}</option>
-                  {kindIds
-                    .filter((k) => kinds[k].part === part)
-                    .map((k) => (
-                      <option value={k} key={k}>
-                        {kinds[k][lang]}
-                      </option>
-                    ))}
-                </select>
-              )}
-              <span role="status">
-                {visible.length} {vi ? "mẫu" : visible.length === 1 ? "result" : "results"}
-              </span>
-              {buttonScope && visible.length < allButtons && (
-                <button className="clearExtras14" onClick={showAllButtons}>
-                  {vi ? "Xem cả " + allButtons + " nút" : "Show all " + allButtons + " buttons"}
+                  <Bookmark fill={marked ? "currentColor" : "none"} />
                 </button>
-              )}
-              <button onClick={resetFilters}>
-                <RotateCcw />
-                {vi ? "Xóa lọc" : "Reset filters"}
-              </button>
-            </div>
-          )}
-        </div>
-        <div className="grid">
-          {visible.map((piece) => {
-            const marked = saved.includes(piece.id)
-            const shell = piece.edition !== undefined || piece.background === "immersive"
-            const enlarge = (
-              <button
-                className={piece.edition !== undefined ? "icon previewAction" : "float expand"}
-                aria-label={"Preview " + piece.name}
-                onClick={() => open({ piece, tab: 0 })}
-              >
-                <Expand />
-              </button>
-            )
-            const bookmark = (
-              <button
-                className={shell ? "icon mark" : "float mark"}
-                aria-label={(vi ? "Lưu " : "Save ") + piece.name}
-                aria-pressed={marked}
-                onClick={() => toggle(piece.id)}
-              >
-                <Bookmark fill={marked ? "currentColor" : "none"} />
-              </button>
-            )
-            return (
-              <article key={piece.id} data-piece={piece.id}>
-                <div className="frame">
-                  <Stage startSignedIn={startSignedIn} piece={piece} paused={!!detail} />
-                  {!shell && bookmark}
-                  {piece.edition === undefined && enlarge}
-                </div>
-                <div className="meta">
-                  <div className="cardName">
-                    <h2>
-                      <button className="title" onClick={() => open({ piece, tab: 0 })}>
-                        {piece.name}
-                      </button>
-                    </h2>
-                    <small>
-                      {parts[piece.part][lang]}
-                      <span className="swatches14">
-                        {(Object.keys(piece.palette) as Color[]).map((id) => (
-                          <i
-                            key={id}
-                            style={{ backgroundColor: piece.palette[id] }}
-                            title={colors[id][lang] + " · " + piece.palette[id]}
-                            aria-label={colors[id][lang]}
-                            role="img"
-                          />
-                        ))}
-                      </span>
-                      {themes[style || piece.themes[0]][lang]}
-                    </small>
+              )
+              return (
+                <article key={piece.id} data-piece={piece.id}>
+                  <div className="frame">
+                    <Stage startSignedIn={startSignedIn} piece={piece} paused={!!detail} />
+                    {!shell && bookmark}
+                    {piece.edition === undefined && enlarge}
                   </div>
-                  {piece.edition !== undefined && enlarge}
-                  {shell && bookmark}
-                  <button
-                    className="icon source"
-                    aria-label={"Code " + piece.name}
-                    onClick={() => open({ piece, tab: 1 })}
-                  >
-                    <CodeXml />
-                  </button>
-                </div>
-              </article>
-            )
-          })}
-        </div>
-        {!visible.length && (
-          <section className="empty">
-            <h2>
-              {onlySaved && !saved.length
-                ? vi
-                  ? "Chưa có mẫu đã lưu"
-                  : "No saved components yet"
-                : vi
-                  ? "Không tìm thấy mẫu phù hợp"
-                  : "No matching components"}
-            </h2>
-            <button
-              className="cta"
-              onClick={() => (onlySaved && saved.length ? resetFilters() : browse(false))}
-            >
-              <ArrowLeft />
-              {onlySaved && saved.length
-                ? vi
-                  ? "Xem mẫu đã lưu"
-                  : "View saved"
-                : vi
-                  ? "Xem tất cả"
-                  : "Browse all"}
-            </button>
-          </section>
-        )}
-        {!onlySaved && !active && (
-          <footer className="libraryAbout">
-            <div>
-              <strong>Fragma UI</strong>
-              <p>
-                {vi
-                  ? "Dùng Fragma để thử giao diện trên nhiều kích thước màn hình, rồi sao chép mã React hoặc prompt AI vào dự án của bạn."
-                  : "Use Fragma to test layouts at different screen sizes, then copy React code or an AI prompt into your project."}
-              </p>
-            </div>
-            <a href="https://fragmaui.io.vn/">fragmaui.io.vn</a>
-          </footer>
-        )}
-      </main>
+                  <div className="meta">
+                    <div className="cardName">
+                      <h2>
+                        <a
+                          className="title"
+                          href={offline ? "#piece-" + piece.slug : piecePath(piece.slug)}
+                          onClick={(event) => {
+                            if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey)
+                              return
+                            event.preventDefault()
+                            open({ piece, tab: 0 })
+                          }}
+                        >
+                          {piece.name}
+                        </a>
+                      </h2>
+                      <small>
+                        {parts[piece.part][lang]}
+                        <span className="swatches14">
+                          {(Object.keys(piece.palette) as Color[]).map((id) => (
+                            <i
+                              key={id}
+                              style={{ backgroundColor: piece.palette[id] }}
+                              title={colors[id][lang] + " · " + piece.palette[id]}
+                              aria-label={colors[id][lang]}
+                              role="img"
+                            />
+                          ))}
+                        </span>
+                        {themes[style || piece.themes[0]][lang]}
+                      </small>
+                    </div>
+                    {piece.edition !== undefined && enlarge}
+                    {shell && bookmark}
+                    <button
+                      className="icon source"
+                      aria-label={"Code " + piece.name}
+                      onClick={() => open({ piece, tab: 1 })}
+                    >
+                      <CodeXml />
+                    </button>
+                  </div>
+                </article>
+              )
+            })}
+          </div>
+          {!visible.length && (
+            <section className="empty">
+              <h2>
+                {onlySaved && !saved.length
+                  ? vi
+                    ? "Chưa có mẫu đã lưu"
+                    : "No saved components yet"
+                  : vi
+                    ? "Không tìm thấy mẫu phù hợp"
+                    : "No matching components"}
+              </h2>
+              <button
+                className="cta"
+                onClick={() => (onlySaved && saved.length ? resetFilters() : browse(false))}
+              >
+                <ArrowLeft />
+                {onlySaved && saved.length
+                  ? vi
+                    ? "Xem mẫu đã lưu"
+                    : "View saved"
+                  : vi
+                    ? "Xem tất cả"
+                    : "Browse all"}
+              </button>
+            </section>
+          )}
+        </main>
+      )}
+      <Footer
+        vi={vi}
+        filter={
+          info || direct
+            ? undefined
+            : (id) => {
+                browse(false)
+                choosePart(id)
+              }
+        }
+      />
       {detail && (
         <Inspector
           key={detail.piece.id}

@@ -20,7 +20,7 @@ test("glass collection, navigation, keyboard and blur exports", async ({ page })
   await expect(rail.locator("strong")).toHaveText("Laguna")
   for (const name of ["Liquid Dock", "Mist Player", "Vista Rail"]) {
     const dialog = page.locator("dialog")
-    await page.getByRole("button", { name, exact: true }).click()
+    await page.getByRole("link", { name, exact: true }).click()
     await dialog.getByLabel("Playground").click()
     await dialog.getByLabel("Glass blur").press("End")
     await expect(dialog.locator(".demo nav,.demo section")).toHaveCSS(

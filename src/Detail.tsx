@@ -21,6 +21,7 @@ import {
   Minimize2,
 } from "lucide-react"
 import { parts, kinds, themes, type LoadedPiece as Piece } from "./catalog"
+import { piecePath } from "./Site"
 import { Stage } from "./Stage"
 import {
   platforms,
@@ -213,10 +214,7 @@ export default function Detail({
   const code = useRef<HTMLPreElement>(null)
   const vi = lang === "vi"
   const rust = !!piece.rustSource
-  const link =
-    location.protocol === "file:"
-      ? ""
-      : location.origin + location.pathname + "?piece=" + encodeURIComponent(piece.slug)
+  const link = location.protocol === "file:" ? "" : location.origin + piecePath(piece.slug)
   const linkLabel =
     copied === link ? (vi ? "Đã chép" : "Copied") : vi ? "Sao chép liên kết" : "Copy link"
   const tabs = [

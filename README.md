@@ -4,6 +4,12 @@
 
 195 interactive interface examples for React and TypeScript. Browse by platform, try a component, then take its source, design tokens or an integration prompt into your project. The gallery supports English and Vietnamese.
 
+## Site navigation
+
+The footer links to all six UI parts, [About](https://fragmaui.io.vn/about/), the guide, changelog, privacy policy, terms and MIT license. [The Ocean Dev](https://theoceandev.com/) hosts the [feedback form](https://theoceandev.com/feedback).
+
+The production build renders the directory, information pages and each component as HTML, with a unique title, description and canonical URL. Rebuild after changing the registry and include the refreshed public/sitemap.xml. Serve the generated directories with index.html support. Interactive previews and exports require JavaScript.
+
 ## RC16 · Snowfall
 
 [Browse 15 Christmas pieces](https://fragmaui.io.vn/?theme=christmas). The nine new examples include three backgrounds, three menu bars and three headers. Search for `rc16` or filter by **Background → Snowfall**. Snow stays still with reduced motion. Copied React files include the snowfall effect. The menus expose an optional onNavigate callback and Santa Search uses onSelect with a local list.
@@ -54,7 +60,7 @@ Search for **Stellar** for the RC9 collection. Explore eight **Cosmos** scenes, 
 
 ## RC8 · Browse and share
 
-The web gallery loads previews as they approach the viewport and fetches copyable code on opening a detail. The standalone HTML embeds the entire collection. On the web, use **Copy link** to share a preview such as `?piece=morph-rail`. Links use CLI slugs and leave local settings and other URL parameters out. Sharing requires access to the same hosted site.
+The web gallery loads previews as they approach the viewport and fetches copyable code on opening a detail. The standalone HTML embeds the entire collection. On the web, use **Copy link** to share a component page such as [Morph Rail](https://fragmaui.io.vn/components/morph-rail/). Older `?piece=morph-rail` links still open the quick preview. Links use CLI slugs and leave local settings and other URL parameters out. Sharing requires access to the same hosted site.
 
 Combine the platform and technology menus with the **Glass** theme. **Rust ready** means a Dioxus source file is included. **WebGL** includes effects with a fallback. **CSS effects** means the interaction needs no JavaScript event handlers. These are still React components with Lucide icons.
 
@@ -160,7 +166,7 @@ To use an installed Google Chrome in PowerShell, set `$env:CHROME_CHANNEL = "chr
 
 | Script | Result |
 | --- | --- |
-| `npm run build` | Type checking, license notices and a clean Vite build in dist |
+| `npm run build` | Type checking, license notices, Vite build, HTML pages and sitemap in dist |
 | `npm run offline` | Self-contained dist/Fragma UI.html |
 | `npm run pack:cli` | Local CLI tarball in dist |
 | `npm test` | Playwright tests including offline checks when built |

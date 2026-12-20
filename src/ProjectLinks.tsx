@@ -1,8 +1,7 @@
 import { useRef, useState, useEffect } from "react"
 import { ArrowUpRight, CodeXml, Globe, BookOpen, Star, LockKeyhole, X } from "lucide-react"
 import { pieces, parts, themes } from "./catalog"
-const author = "https://github.com/minh-kendo25"
-const repo = author + "/Fragma-UI"
+import { author, repo, ocean } from "./Site"
 
 export function ProjectLinks({ vi }: { vi: boolean }) {
   const [stars, setStars] = useState<number | null>(null)
@@ -156,7 +155,7 @@ export function ProjectLinks({ vi }: { vi: boolean }) {
                   @minh-kendo25
                 </a>
                 <div className="authorLinks">
-                  <a href="https://theoceandev.com/" target="_blank" rel="noopener noreferrer">
+                  <a href={ocean} target="_blank" rel="noopener noreferrer">
                     <Globe aria-hidden="true" /> The Ocean Dev <ArrowUpRight aria-hidden="true" />
                   </a>
                   <a href={author} target="_blank" rel="noopener noreferrer">
