@@ -1,8 +1,10 @@
+import { visitPreviews } from "./visit"
 import { test, expect } from "@playwright/test"
 
 test.beforeEach(async ({ page }) => {
   await page.goto("/")
   await page.getByRole("button", { name: "Glass", exact: true }).click()
+  await visitPreviews(page, "LiquidDock", "TideGauge")
 })
 
 test("glass collection, navigation, keyboard and blur exports", async ({ page }) => {
@@ -53,6 +55,7 @@ test("drag the glass lens, toggle power and set water level on touch screens", a
   })
   await page.goto("/")
   await page.getByRole("button", { name: "Glass", exact: true }).tap()
+  await visitPreviews(page, "LiquidDock", "TideGauge")
   const session = await page.context().newCDPSession(page)
   for (const selector of [
     ".fg-liquiddock nav",

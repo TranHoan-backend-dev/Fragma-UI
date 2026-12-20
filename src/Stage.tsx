@@ -1,5 +1,22 @@
-import { useState, useRef, useEffect } from "react"
+import { Component, type ReactNode, Suspense, useState, useRef, useEffect } from "react"
 import type { Piece } from "./catalog"
+// A failed preview chunk should not unmount the rest of the gallery.
+class PreviewBoundary extends Component<{ children: ReactNode }> {
+  state = { failed: false }
+  static getDerivedStateFromError() {
+    return { failed: true }
+  }
+  render() {
+    return this.state.failed ? (
+      <button onClick={() => location.reload()}>
+        {document.documentElement.lang === "vi" ? "Tải lại trang" : "Reload page"}
+      </button>
+    ) : (
+      this.props.children
+    )
+  }
+}
+
 export function Stage({
   piece,
   wide = false,
@@ -19,8 +36,20 @@ export function Stage({
   intensity?: number
   wordmark?: string
 }) {
+  const [ready, mount] = useState(wide || typeof IntersectionObserver === "undefined")
   const [event, report] = useState("")
   const canvas = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    if (ready) return
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) mount(true)
+      },
+      { rootMargin: "320px" },
+    )
+    observer.observe(canvas.current!)
+    return () => observer.disconnect()
+  }, [ready])
   useEffect(() => {
     const node = canvas.current!
     const observer = new ResizeObserver(([entry]) => {
@@ -53,15 +82,21 @@ export function Stage({
       }}
     >
       <div className="demo">
-        <piece.View
-          {...props}
-          paused={paused}
-          speed={speed}
-          bend={bend}
-          bounce={bounce}
-          intensity={intensity}
-          wordmark={wordmark}
-        />
+        <PreviewBoundary>
+          <Suspense fallback={<span aria-busy="true" />}>
+            {ready && (
+              <piece.View
+                {...props}
+                paused={paused}
+                speed={speed}
+                bend={bend}
+                bounce={bounce}
+                intensity={intensity}
+                wordmark={wordmark}
+              />
+            )}
+          </Suspense>
+        </PreviewBoundary>
       </div>
       {event && <output>{event}</output>}
     </div>

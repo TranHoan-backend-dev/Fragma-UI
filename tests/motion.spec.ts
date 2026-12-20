@@ -1,3 +1,4 @@
+import { visitPreviews } from "./visit"
 import { test, expect } from "@playwright/test"
 
 test("motion controls, scene transitions and split-flap time", async ({ page }) => {
@@ -6,6 +7,7 @@ test("motion controls, scene transitions and split-flap time", async ({ page }) 
   page.on("pageerror", (e) => errors.push(e.message))
   await page.goto("/")
   await page.getByRole("button", { name: "Motion & VFX" }).click()
+  await visitPreviews(page)
   await expect(page.locator("article")).toHaveCount(14)
   await page.evaluate(() => document.fonts.ready)
   await page
@@ -52,6 +54,7 @@ test("reduced motion keeps actions operable and both canvases still", async ({ p
   await page.setViewportSize({ width: 1200, height: 990 })
   await page.goto("/")
   await page.getByRole("button", { name: "Motion & VFX" }).click()
+  await visitPreviews(page)
   const orb = page.getByLabel("Toggle pulse")
   await orb.click()
   await page.getByLabel("Next scene").click()

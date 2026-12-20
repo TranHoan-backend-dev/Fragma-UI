@@ -1,14 +1,15 @@
 {
   "name": "fragma-ui",
-  "version": "1.0.0-rc.7",
+  "version": "1.0.0-rc.8",
   "license": "MIT",
   "private": true,
   "type": "module",
   "scripts": {
+    "check:catalog": "node scripts/check-catalog.mjs",
     "dev": "vite",
-    "build": "tsc --noEmit && node scripts/notices.mjs && vite build",
-    "offline": "node scripts/notices.mjs && node scripts/offline.mjs",
-    "pack:cli": "node scripts/package-cli.mjs && npm pack ./work/cli --pack-destination dist",
+    "build": "node scripts/check-catalog.mjs && tsc --noEmit && node scripts/notices.mjs && vite build",
+    "offline": "node scripts/check-catalog.mjs && node scripts/notices.mjs && node scripts/offline.mjs",
+    "pack:cli": "node scripts/check-catalog.mjs && node scripts/package-cli.mjs && npm pack ./work/cli --pack-destination dist",
     "verify": "npm run build && npm run offline && npm run pack:cli && npm test",
     "preview": "vite preview",
     "test": "playwright test"

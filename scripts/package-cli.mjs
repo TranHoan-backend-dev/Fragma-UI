@@ -11,7 +11,7 @@ const files = [
   "src/registry.json",
   "src/fx/Surface.tsx",
   "src/fx/Optic.tsx",
-  "rust/src/lib.rs",
+  ...registry.flatMap((p) => (p.rust ? ["rust/src/" + p.rust] : [])),
   ...registry.map((p) => "src/pieces/" + p.id + ".tsx"),
 ]
 for (const file of files) {

@@ -1,3 +1,4 @@
+import { visitPreviews } from "./visit"
 import { test, expect } from "@playwright/test"
 
 test("gallery, filtering, preferences and saved items", async ({ page }) => {
@@ -49,7 +50,8 @@ test("live interactions", async ({ page }) => {
   const pieces = page.locator(".demo")
   await expect(pieces).toHaveCount(100)
   for (const piece of await pieces.all()) {
-    const first = piece.locator("button,a,select").first()
+    await piece.locator("..").scrollIntoViewIfNeeded()
+    const first = piece.locator("button,a,select,input[type=radio]").first()
     if (await first.evaluate((el) => el.tagName === "SELECT")) await first.selectOption("VI")
     else await first.click()
   }
@@ -173,6 +175,7 @@ test("every code sample and prompt copies, mobile and desktop previews open", as
     "Folder Tree": "FolderTree",
   }
   for (const card of await page.locator("article").all()) {
+    await card.scrollIntoViewIfNeeded()
     const name = await card.locator(".title").innerText()
     const expected = mapping[name]
     await expect(card.locator(".demo > div")).toHaveClass("fg-" + expected.toLowerCase())
@@ -203,6 +206,7 @@ test("phone viewport and narrow widths", async ({ page }) => {
   await page.evaluate(() => document.fonts.ready)
   await page.waitForTimeout(900)
   await page.screenshot({ path: "test-results/phone.jpg" })
+  await visitPreviews(page)
   for (const width of [320, 375, 640, 768, 1024, 1120, 1440]) {
     await page.setViewportSize({ width, height: 840 })
     await page.waitForTimeout(100)

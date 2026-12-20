@@ -12,7 +12,7 @@
   gap: 10px;
 }
 .find {
-  width: min(44%, 465px);
+  width: min(57%, 630px);
 }
 .find .search {
   flex: 1;
@@ -404,4 +404,47 @@ article:has(.previewAction) {
 }
 .cinema .fg-foliostack .full svg {
   right: max(24px, 5vw);
+}
+
+dialog.pending {
+  width: fit-content;
+  height: auto;
+  padding: 16px 20px;
+}
+.pending[open] {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.pending button {
+  color: inherit;
+}
+@media (max-width: 1040px) {
+  .intro {
+    display: block;
+  }
+  .find {
+    width: 100%;
+    margin-top: 18px;
+  }
+}
+@media (max-width: 620px) {
+  .find {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .find .search {
+    flex-basis: 100%;
+  }
+  .platform {
+    flex: 1;
+    min-width: 0;
+    height: 38px;
+  }
+  .platform select {
+    width: 100%;
+  }
+  .panel .line h2 {
+    font-size: 17px;
+  }
 }

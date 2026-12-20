@@ -18,9 +18,15 @@ const result = await build({
       },
     },
   ],
-  build: { write: false, assetsInlineLimit: Infinity },
+  build: {
+    write: false,
+    assetsInlineLimit: Infinity,
+    rolldownOptions: { output: { codeSplitting: false } },
+  },
 })
 const files = result.output
+if (files.filter((file) => file.type === "chunk").length !== 1)
+  throw new Error("Offline build needs one inline JS chunk")
 const js = files.find((f) => f.type === "chunk" && f.isEntry).code
 const css = files.find((f) => f.fileName.endsWith(".css")).source
 const html = images(files.find((f) => f.fileName === "index.html").source)

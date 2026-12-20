@@ -650,6 +650,7 @@
   },
   {
     "id": "MercuryType",
+    "webgl": true,
     "name": "Mercury Type",
     "group": 8,
     "glass": true,
@@ -838,6 +839,7 @@
   },
   {
     "id": "CrystalBloom",
+    "webgl": true,
     "name": "Crystal Bloom",
     "group": 8,
     "glass": true,
@@ -912,6 +914,7 @@
   },
   {
     "id": "SolarLens",
+    "webgl": true,
     "name": "Solar Lens",
     "group": 6,
     "background": "immersive",
@@ -926,6 +929,7 @@
   },
   {
     "id": "SignalFlag",
+    "webgl": true,
     "name": "Signal Flag",
     "group": 6,
     "background": "immersive",
@@ -940,6 +944,7 @@
   },
   {
     "id": "LiquidChrome",
+    "webgl": true,
     "name": "Liquid Chrome",
     "group": 6,
     "background": "immersive",
@@ -954,6 +959,7 @@
   },
   {
     "id": "SilkField",
+    "webgl": true,
     "name": "Silk Field",
     "group": 8,
     "background": "immersive",
@@ -1261,11 +1267,12 @@
   },
   {
     "id": "SegmentTabs",
+    "rust": "sliding_tabs.rs",
     "name": "Sliding Tabs",
     "group": 0,
     "background": "sand",
-    "behavior": "Slide the white indicator across three time periods and update the displayed data on selection.",
-    "vi": "Trượt nền trắng qua ba khoảng thời gian và cập nhật dữ liệu theo lựa chọn.",
+    "behavior": "Select a time range with a click or the arrow keys. The white indicator follows the selection.",
+    "vi": "Chọn khoảng thời gian bằng chuột hoặc phím mũi tên. Nền trắng trượt theo lựa chọn.",
     "size": "262 × 46 · 5px",
     "devices": [
       "Mobile",
@@ -1338,6 +1345,7 @@
   },
   {
     "id": "ContactFooter",
+    "cssOnly": true,
     "name": "Studio Contact",
     "group": 3,
     "background": "sand",
@@ -1362,6 +1370,7 @@
   },
   {
     "id": "LaunchButton",
+    "cssOnly": true,
     "name": "Launch Button",
     "group": 5,
     "background": "dot",

@@ -1,3 +1,4 @@
+import { visitPreviews } from "./visit"
 import { test, expect } from "@playwright/test"
 
 test("platform filters and shell behaviors", async ({ page }) => {
@@ -94,6 +95,7 @@ test("live controls, customized exports, bilingual prompts", async ({ page }) =>
 
 test("WebGL or CSS fallback, physics and animated star field", async ({ page }) => {
   await page.goto("/")
+  await visitPreviews(page, "SilkField", "GravityWell")
   const silk = page.getByLabel("Switch silk palette")
   await silk.click()
   await expect(silk).toHaveAttribute("aria-pressed", "true")
@@ -106,6 +108,7 @@ test("WebGL or CSS fallback, physics and animated star field", async ({ page }) 
   await page.getByLabel("Next print").click()
   await expect(page.locator(".fg-reeldeck span")).toContainText("02")
   await page.getByRole("button", { name: "Motion & VFX" }).click()
+  await visitPreviews(page)
   const stars = page.locator(".fg-warpdrive canvas")
   await stars.scrollIntoViewIfNeeded()
   const frame = () => stars.evaluate((canvas) => (canvas as HTMLCanvasElement).toDataURL())

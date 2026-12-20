@@ -1,3 +1,4 @@
+import { visitPreviews } from "./visit"
 import { test, expect } from "@playwright/test"
 import { pathToFileURL } from "node:url"
 import { existsSync } from "node:fs"
@@ -5,6 +6,7 @@ import { existsSync } from "node:fs"
 test.use({ hasTouch: true, isMobile: true, viewport: { width: 375, height: 812 } })
 test("touch navigation, photo swipe and phone sheet", async ({ page }) => {
   await page.goto("/")
+  await visitPreviews(page, "OrbitDock", "OrbitDock")
   await page.locator(".fg-orbitdock button").nth(2).tap()
   await expect(page.locator(".fg-orbitdock button").nth(2)).toHaveAttribute("aria-pressed", "true")
   const title = page.getByRole("button", { name: "Photo Stack", exact: true })
@@ -40,6 +42,7 @@ test("touch navigation, photo swipe and phone sheet", async ({ page }) => {
 test("tap to flip and swipe to change landscapes", async ({ page }) => {
   await page.goto("/")
   await page.getByRole("button", { name: "Motion & VFX" }).tap()
+  await visitPreviews(page)
   const pass = page.getByLabel("Flip Prism pass")
   await pass.tap()
   await expect(pass).toHaveAttribute("aria-pressed", "true")

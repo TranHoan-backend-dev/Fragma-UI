@@ -2,6 +2,16 @@
 
 100 interactive interface examples for React and TypeScript. Browse by platform, try a component, then take its source, design tokens or an integration prompt into your project. The gallery supports English and Vietnamese.
 
+## RC8 · Browse and share
+
+The web gallery loads previews as they approach the viewport and fetches copyable code on opening a detail. The standalone HTML embeds the entire collection. On the web, use **Copy link** to share a preview such as `?piece=morph-rail`. Links use CLI slugs and leave local settings and other URL parameters out. Sharing requires access to the same hosted site.
+
+Combine the platform and technology menus with the **Glass** category. **Rust ready** means a Dioxus source file is included. **WebGL** includes effects with a fallback. **CSS effects** means the interaction needs no JavaScript event handlers. These are still React components with Lucide icons.
+
+**Include React reference** adds the current Playground TSX to a full AI prompt for any target. It defaults to off and leaves Short spec JSON unchanged. Sliding Tabs is a single time-range choice, with native radio inputs and arrow-key navigation in React and Dioxus.
+
+Run `npm run check:catalog` to validate shipping metadata. The web, offline and CLI builds run it automatically.
+
 ## RC7 · Reworked
 
 Choose **Reworked · 8** or **Thiết kế lại · 8**. The same eight React exports and CLI names now render new designs. All eight are listed first. Total catalog size remains 100.
@@ -82,7 +92,7 @@ node cli.mjs add sliding-tabs --rust --dir src
 To use the packaged CLI in another project, install the local release archive. The package contains the source templates and has no runtime npm dependencies.
 
 ```sh
-npm install -D ./fragma-ui-1.0.0-rc.6.tgz
+npm install -D ./fragma-ui-1.0.0-rc.8.tgz
 npx --no-install fragma-ui list
 npx --no-install fragma-ui add spring-menu
 ```

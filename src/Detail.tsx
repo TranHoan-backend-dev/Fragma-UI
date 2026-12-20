@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef, type CSSProperties } from "react"
 import {
   Bookmark,
+  Link2,
   X,
   Eye,
   CodeXml,
@@ -19,7 +20,7 @@ import {
   Maximize2,
   Minimize2,
 } from "lucide-react"
-import { type Piece } from "./catalog"
+import { type LoadedPiece as Piece } from "./catalog"
 import { Stage } from "./Stage"
 import {
   platforms,
@@ -33,7 +34,6 @@ import {
   springCurve,
   type Settings,
 } from "./design"
-import rustTabs from "../rust/src/lib.rs?raw"
 
 const sizes = { Desktop: 1024, Tablet: 768, Mobile: 360 }
 type Device = keyof typeof sizes
@@ -203,10 +203,17 @@ export default function Detail({
   const [language, translate] = useState(lang)
   const [include, choose] = useState(options.map(() => true))
   const [copied, confirm] = useState("")
+  const [reference, attach] = useState(false)
   const [short, compact] = useState(false)
   const code = useRef<HTMLPreElement>(null)
   const vi = lang === "vi"
-  const rust = piece.id === "SegmentTabs"
+  const rust = !!piece.rustSource
+  const link =
+    location.protocol === "file:"
+      ? ""
+      : location.origin + location.pathname + "?piece=" + encodeURIComponent(piece.slug)
+  const linkLabel =
+    copied === link ? (vi ? "Đã chép" : "Copied") : vi ? "Sao chép liên kết" : "Copy link"
   const tabs = [
     vi ? "Xem thử" : "Preview",
     "React",
@@ -224,8 +231,8 @@ export default function Detail({
       : tab === 2
         ? short
           ? JSON.stringify(recipe, null, 2)
-          : prompt(piece, settings, language === "vi", stack, include)
-        : rustTabs
+          : prompt(piece, settings, language === "vi", stack, include, reference)
+        : (piece.rustSource ?? "")
   const suffix =
     specTab || (tab === 2 && short) ? ".json" : tab === 1 ? ".tsx" : tab === 2 ? ".txt" : ".rs"
   useEffect(() => {
@@ -238,13 +245,13 @@ export default function Detail({
     const timer = setTimeout(() => confirm(""), 1600)
     return () => clearTimeout(timer)
   }, [copied])
-  async function copy() {
+  async function copy(value = content) {
     try {
-      await navigator.clipboard.writeText(content)
-      confirm(content)
+      await navigator.clipboard.writeText(value)
+      confirm(value)
     } catch {
-      window.getSelection()?.selectAllChildren(code.current!)
-      window.prompt(vi ? "Sao chép thủ công" : "Copy manually", content)
+      if (value === content && code.current) window.getSelection()?.selectAllChildren(code.current)
+      window.prompt(vi ? "Sao chép thủ công" : "Copy manually", value)
     }
   }
   const hint = specTab
@@ -275,6 +282,16 @@ export default function Detail({
       <section className="panel">
         <div className="line">
           <h2>{piece.name}</h2>
+          {link && (
+            <button
+              className="icon"
+              aria-label={linkLabel}
+              title={linkLabel}
+              onClick={() => copy(link)}
+            >
+              {copied === link ? <Check /> : <Link2 />}
+            </button>
+          )}
           <button
             className="icon"
             aria-label={vi ? "Lưu mẫu" : "Bookmark"}
@@ -406,6 +423,14 @@ export default function Detail({
                         {labels[vi ? 1 : 0]}
                       </label>
                     ))}
+                    <label>
+                      <input
+                        type="checkbox"
+                        checked={reference}
+                        onChange={(e) => attach(e.target.checked)}
+                      />
+                      {vi ? "Kèm mã React tham chiếu" : "Include React reference"}
+                    </label>
                   </div>
                 )}
               </div>
@@ -424,11 +449,13 @@ export default function Detail({
                 className="icon"
                 aria-label="Download"
                 title="Download"
-                onClick={() => download(piece.id + suffix, content)}
+                onClick={() =>
+                  download(tab === 3 && piece.rust ? piece.rust : piece.id + suffix, content)
+                }
               >
                 <Download />
               </button>
-              <button className="cta" onClick={copy}>
+              <button className="cta" onClick={() => copy()}>
                 {copied === content ? <Check /> : <Copy />}
                 {copied === content ? (vi ? "Đã chép" : "Copied") : vi ? "Sao chép" : "Copy"}
               </button>

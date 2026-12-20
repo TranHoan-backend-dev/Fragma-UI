@@ -1,3 +1,4 @@
+import { visitPreviews } from "./visit"
 import { test, expect } from "@playwright/test"
 
 test.beforeEach(async ({ page }) => {
@@ -77,6 +78,7 @@ test("voice dial modes respond, animate, and respect reduced motion", async ({ p
   expect(await capture()).toEqual(still)
 })
 test("filmstrip browser, ice instrument, cassette and transit rail", async ({ page }) => {
+  await visitPreviews(page, "LightConsole", "RakedSound")
   const album = page.locator(".fg-foliostack")
   await album.getByLabel("Pacific collection").click()
   await album.getByLabel("Pacific print 3").click()
@@ -124,6 +126,7 @@ test("drag a lamp, touch a prism and change ink shapes", async ({ browser }) => 
     }
     await cdp.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] })
     await expect(lamp).not.toHaveAttribute("style", /left: 19%/)
+    await visitPreviews(mobile, "ReedGlass", "ParticleRelay")
     const reed = mobile.locator(".fg-reedglass button")
     await reed.tap()
     await expect(reed).toHaveAttribute("aria-label", /Forest/)

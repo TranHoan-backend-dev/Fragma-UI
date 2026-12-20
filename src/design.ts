@@ -1,4 +1,4 @@
-import type { Piece } from "./catalog"
+import type { LoadedPiece as Piece } from "./catalog"
 
 export const platforms = [
   "React + TypeScript",
@@ -141,6 +141,7 @@ export function prompt(
   vi: boolean,
   stack: string,
   include: boolean[],
+  reference = false,
 ) {
   const spec = design(piece, settings, vi)
   const lines = [
@@ -182,6 +183,17 @@ export function prompt(
         ? "Dùng dữ liệu và điều hướng sẵn có. Trả về mã chạy được, cách cài đặt và ví dụ tích hợp. Kiểm tra ở 360, 768 và 1280px."
         : "Use existing data and navigation. Return runnable code, setup steps and an integration example. Check widths of 360, 768 and 1280px."),
   ]
+  if (reference)
+    lines.push(
+      vi
+        ? "Dùng mã React sau để tham khảo trạng thái, props và tương tác. Viết đầu ra bằng " +
+            stack +
+            "."
+        : "Use this React reference for state, props and interactions. Write the result in " +
+            stack +
+            ".",
+      "```tsx\n" + tuned(piece, settings) + "\n```",
+    )
   return lines.filter(Boolean).join("\n\n")
 }
 export function download(name: string, data: string) {

@@ -40,12 +40,12 @@ async function main() {
     console.log(JSON.stringify(piece, null, 2))
     return
   }
-  if (values.rust && piece.id !== "SegmentTabs")
-    throw new Error("Rust is available for sliding-tabs only.")
-  const filename = values.rust ? "sliding_tabs.rs" : piece.id + ".tsx"
+  if (values.rust && !/^[a-z][a-z0-9_]*\.rs$/.test(piece.rust ?? ""))
+    throw new Error("No Rust export for " + piece.name + ".")
+  const filename = values.rust ? piece.rust : piece.id + ".tsx"
   const directory = resolve(values.dir ?? (values.rust ? "src" : "src/components"))
   let code = values.rust
-    ? await read("./rust/src/lib.rs")
+    ? await read("./rust/src/" + filename)
     : (await read("./src/pieces/" + filename)).replace(
         /\/images\/([\w-]+)\.webp/g,
         "https://images.unsplash.com/photo-$1?w=900&q=85&fit=crop&fm=jpg",

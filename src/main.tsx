@@ -16,7 +16,7 @@ import {
   Sparkles,
 } from "lucide-react"
 import "@fontsource-variable/inter"
-import { categories, pieces, type Piece } from "./catalog"
+import { categories, pieces, loadPiece, type LoadedPiece, type Piece } from "./catalog"
 import Detail from "./Detail"
 import { Stage } from "./Stage"
 import "./style.css"
@@ -42,6 +42,73 @@ function useStored<T>(key: string, initial: T) {
 
 type Language = "en" | "vi"
 const recent = pieces.filter((p) => p.edition === 6)
+
+type Selection = { piece: Piece; tab: number }
+function currentSelection(): Selection | null {
+  const slug = new URL(location.href).searchParams.get("piece")
+  const piece = pieces.find((item) => item.slug === slug)
+  return piece ? { piece, tab: history.state?.fragmaTab === 1 ? 1 : 0 } : null
+}
+
+function Inspector({
+  piece,
+  ...props
+}: Omit<Parameters<typeof Detail>[0], "piece"> & { piece: Piece }) {
+  const [loaded, setLoaded] = useState<LoadedPiece>()
+  const [failed, fail] = useState(false)
+  const [attempt, retry] = useState(0)
+  const vi = props.lang === "vi"
+  const pending = useRef<HTMLDialogElement>(null)
+  useEffect(() => {
+    let active = true
+    const opener = document.activeElement
+    const show = window.setTimeout(() => pending.current?.showModal(), 180)
+    loadPiece(piece).then(
+      (value) => {
+        if (active) {
+          clearTimeout(show)
+          pending.current?.close()
+          setLoaded(value)
+        }
+      },
+      () => {
+        if (active) fail(true)
+      },
+    )
+    return () => {
+      active = false
+      clearTimeout(show)
+      if (opener instanceof HTMLElement && opener.isConnected) opener.focus({ preventScroll: true })
+    }
+  }, [piece, attempt])
+  if (loaded) return <Detail piece={loaded} {...props} />
+  return (
+    <dialog ref={pending} className="pending" onCancel={props.close} aria-label={piece.name}>
+      <span role="status">
+        {failed
+          ? vi
+            ? "Không tải được mã nguồn"
+            : "Could not load source"
+          : vi
+            ? "Đang tải…"
+            : "Loading…"}
+      </span>
+      {failed && (
+        <button
+          onClick={() => {
+            fail(false)
+            retry(attempt + 1)
+          }}
+        >
+          {vi ? "Thử lại" : "Retry"}
+        </button>
+      )}
+      <button aria-label={vi ? "Đóng" : "Close"} onClick={props.close}>
+        <X />
+      </button>
+    </dialog>
+  )
+}
 function App() {
   const [lang, localize] = useStored<Language>("fragma.lang", "en")
   const [light, theme] = useStored("fragma.light", false)
@@ -50,7 +117,33 @@ function App() {
   const [device, platform] = useState("")
   const [group, filter] = useState(-1)
   const [query, search] = useState("")
-  const [detail, open] = useState<{ piece: Piece; tab: number } | null>(null)
+  const [technology, setTechnology] = useState("")
+  const [detail, select] = useState(currentSelection)
+  useEffect(() => {
+    const sync = () => select(currentSelection())
+    window.addEventListener("popstate", sync)
+    return () => window.removeEventListener("popstate", sync)
+  }, [])
+  function open(next: Selection) {
+    if (location.protocol !== "file:") {
+      const url = new URL(location.href)
+      url.searchParams.set("piece", next.piece.slug)
+      history.pushState({ fragmaTab: next.tab }, "", url)
+    }
+    select(next)
+  }
+  function close() {
+    if (history.state?.fragmaTab !== undefined) {
+      history.back()
+      return
+    }
+    if (location.protocol !== "file:") {
+      const url = new URL(location.href)
+      url.searchParams.delete("piece")
+      history.replaceState(history.state, "", url)
+    }
+    select(null)
+  }
   const field = useRef<HTMLInputElement>(null)
   const vi = lang === "vi"
   useEffect(() => {
@@ -81,6 +174,7 @@ function App() {
   function browse(bookmarks: boolean) {
     filterSaved(bookmarks)
     platform("")
+    setTechnology("")
     filter(-1)
     search("")
   }
@@ -92,6 +186,9 @@ function App() {
       p.name,
       p.edition === 7 ? "reworked thiết kế lại" : "",
       p.id,
+      p.webgl ? "webgl" : "",
+      p.cssOnly ? "css only" : "",
+      p.rust ? "rust dioxus" : "",
       category.en,
       category.vi,
       p.vi,
@@ -100,6 +197,8 @@ function App() {
       p.glass ? "liquid soft glass kính chất lỏng" : "",
     ].join(" ")
     return (
+      (!technology ||
+        (technology === "rust" ? p.rust : technology === "webgl" ? p.webgl : p.cssOnly)) &&
       (!device || p.devices.includes(device)) &&
       (!onlySaved || saved.includes(p.id)) &&
       (group === -1 ||
@@ -190,6 +289,26 @@ function App() {
                 <kbd>/</kbd>
               )}
             </label>
+            <label
+              className="platform technology"
+              title={
+                vi
+                  ? "Mẫu CSS chỉ dùng CSS cho hiệu ứng, mã xuất vẫn là React"
+                  : "CSS effects use no JS handlers. Exports are React components."
+              }
+            >
+              <CodeXml />
+              <select
+                aria-label={vi ? "Công nghệ" : "Technology"}
+                value={technology}
+                onChange={(e) => setTechnology(e.target.value)}
+              >
+                <option value="">{vi ? "Công nghệ" : "Technology"}</option>
+                <option value="rust">Rust ready</option>
+                <option value="webgl">WebGL</option>
+                <option value="css">{vi ? "Hiệu ứng CSS" : "CSS effects"}</option>
+              </select>
+            </label>
             <label className="platform">
               <MonitorSmartphone />
               <select
@@ -251,7 +370,7 @@ function App() {
               </button>
             )
             return (
-              <article key={piece.id}>
+              <article key={piece.id} data-piece={piece.id}>
                 <div className="frame">
                   <Stage piece={piece} paused={!!detail} />
                   {!shell && bookmark}
@@ -295,11 +414,12 @@ function App() {
         )}
       </main>
       {detail && (
-        <Detail
+        <Inspector
+          key={detail.piece.id}
           piece={detail.piece}
           initial={detail.tab}
           lang={lang}
-          close={() => open(null)}
+          close={close}
           saved={saved.includes(detail.piece.id)}
           toggle={() => toggle(detail.piece.id)}
         />

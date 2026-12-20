@@ -1,3 +1,4 @@
+import { visitPreviews } from "./visit"
 import { test, expect, type Page } from "@playwright/test"
 
 function sample(page: Page, id: string) {
@@ -6,6 +7,7 @@ function sample(page: Page, id: string) {
 test.beforeEach(async ({ page }) => {
   await page.goto("/")
   await page.getByRole("button", { name: "New · 32" }).click()
+  await visitPreviews(page)
 })
 
 test("water waves, reduced motion and optical export settings", async ({ page }) => {
@@ -213,6 +215,7 @@ test("swipe to archive on a touch device, then recover", async ({ browser }) => 
   try {
     await p.goto("/")
     await p.getByRole("button", { name: "New · 32" }).tap()
+    await visitPreviews(p)
     const mail = sample(p, "DriftInbox")
     const row = mail.locator(".row>div").first()
     await row.evaluate((n) => n.scrollIntoView({ block: "center" }))

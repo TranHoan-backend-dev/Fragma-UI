@@ -1,7 +1,9 @@
+import { visitPreviews } from "./visit"
 import { test, expect } from "@playwright/test"
 
 test.beforeEach(async ({ page }) => {
   await page.goto("/")
+  await visitPreviews(page, "LagoonTabs", "VectorSpring")
 })
 test("tab drag, album search, refraction map, custom code and prompts", async ({ page }) => {
   await page.locator(".title").filter({ hasText: "Lagoon Tabs" }).click()

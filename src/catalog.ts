@@ -1,7 +1,5 @@
-import optic from "./fx/Optic.tsx?raw"
 import registry from "./registry.json"
-import surface from "./fx/Surface.tsx?raw"
-import type { ComponentType } from "react"
+import { lazy, type ComponentType } from "react"
 import {
   PanelsTopLeft,
   PanelLeft,
@@ -38,22 +36,42 @@ const views = import.meta.glob<
     intensity?: number
     wordmark?: string
   }>
->("./pieces/*.tsx", { eager: true, import: "default" })
+>("./pieces/*.tsx", { import: "default" })
 const sources = import.meta.glob<string>("./pieces/*.tsx", {
-  eager: true,
+  query: "?raw",
+  import: "default",
+})
+const rustSources = import.meta.glob<string>("../rust/src/*.rs", {
   query: "?raw",
   import: "default",
 })
 export const pieces = registry.map((entry) => {
-  const { id } = entry
-  const file = "./pieces/" + id + ".tsx"
-  const source = sources[file]
-    .replace(/import \{ Optic \} from ["']\.\.\/fx\/Optic["']/, () => optic)
-    .replace(/import \{ Surface \} from ["']\.\.\/fx\/Surface["']/, () => surface)
-    .replace(
-      /\/images\/([\w-]+)\.webp/g,
-      "https://images.unsplash.com/photo-$1?w=900&q=85&fit=crop&fm=jpg",
-    )
-  return { ...entry, source, View: views[file] }
+  const load = views["./pieces/" + entry.id + ".tsx"]
+  return {
+    ...entry,
+    slug: entry.name.toLowerCase().replaceAll(" ", "-"),
+    View: lazy(async () => ({ default: await load() })),
+  }
 })
 export type Piece = (typeof pieces)[number]
+export async function loadPiece(piece: Piece) {
+  const [raw, rustSource] = await Promise.all([
+    sources["./pieces/" + piece.id + ".tsx"](),
+    piece.rust ? rustSources["../rust/src/" + piece.rust]() : undefined,
+  ])
+  let source = raw
+  if (raw.includes("../fx/Optic")) {
+    const { default: optic } = await import("./fx/Optic.tsx?raw")
+    source = source.replace(/import \{ Optic \} from ["']\.\.\/fx\/Optic["']/, () => optic)
+  }
+  if (raw.includes("../fx/Surface")) {
+    const { default: surface } = await import("./fx/Surface.tsx?raw")
+    source = source.replace(/import \{ Surface \} from ["']\.\.\/fx\/Surface["']/, () => surface)
+  }
+  source = source.replace(
+    /\/images\/([\w-]+)\.webp/g,
+    "https://images.unsplash.com/photo-$1?w=900&q=85&fit=crop&fm=jpg",
+  )
+  return { ...piece, source, rustSource }
+}
+export type LoadedPiece = Awaited<ReturnType<typeof loadPiece>>
