@@ -1,0 +1,116 @@
+import { test, expect } from "@playwright/test"
+
+test("gallery, filtering, preferences and saved items", async ({ page }) => {
+  await page.goto("/")
+  const cards = page.locator("article")
+  await expect(cards).toHaveCount(18)
+  await page.evaluate(() => document.fonts.ready)
+  await page.screenshot({ path: "test-results/desktop.jpg" })
+  for (const filter of (await page.locator(".filters button").all()).slice(1)) {
+    await filter.click()
+    await expect(cards).toHaveCount(3)
+  }
+  await page.locator(".filters button").first().click()
+  await page.keyboard.press("/")
+  await page.keyboard.type("orbit")
+  await expect(cards).toHaveCount(1)
+  await page.locator(".mark").click()
+  await page.locator(".locale").click()
+  await page.locator(".theme").click()
+  await page.reload()
+  await page.getByText("Đã lưu", { exact: false }).first().click()
+  await expect(cards).toHaveCount(1)
+  await expect(page.locator(".light")).toBeVisible()
+  await page.locator(".mark").click()
+  await expect(cards).toHaveCount(0)
+})
+test("live interactions", async ({ page }) => {
+  await page.goto("/")
+  const pieces = page.locator(".demo")
+  await expect(pieces).toHaveCount(18)
+  for (const piece of await pieces.all()) {
+    const first = piece.locator("button,a,select").first()
+    if (await first.evaluate((el) => el.tagName === "SELECT")) await first.selectOption("VI")
+    else await first.click()
+  }
+  await expect(page.locator(".fg-photostack img").nth(1)).toHaveAttribute("data-depth", "0")
+  await expect(page.locator(".fg-frostforecast")).toContainText("75°F")
+  await expect(page.locator(".fg-pulselike")).toContainText("129")
+  await expect(page.locator(".fg-localefooter")).toContainText("Bảo mật")
+  await page.locator(".fg-orbitdock button").last().click()
+  await expect(page.locator(".fg-orbitdock button").last()).toHaveAttribute("aria-pressed", "true")
+  await page.locator(".fg-searchheader input").fill("Test")
+  await page.locator(".fg-searchheader input").press("Enter")
+  await expect(page.locator(".stage output").filter({ hasText: "Test" })).toBeVisible()
+})
+test("every code sample and prompt copies, mobile and desktop previews open", async ({ page }) => {
+  test.setTimeout(90000)
+  await page.goto("/")
+  await expect(page.locator("article")).toHaveCount(18)
+  const dialog = page.locator("dialog")
+  const mapping: Record<string, string> = {
+    "Orbit Dock": "OrbitDock",
+    "Photo Stack": "PhotoStack",
+    "Copy Link": "CopyLink",
+    "Studio Sidebar": "StudioRail",
+    "Glass Weather": "FrostForecast",
+    "Nova Header": "NovaHeader",
+    "Sliding Tabs": "SegmentTabs",
+    "Pulse Like": "PulseLike",
+    "Index Footer": "IndexFooter",
+    "Boarding Pass": "PassCard",
+    "Icon Rail": "IconRail",
+    "Archive Search": "SearchHeader",
+    "Studio Contact": "ContactFooter",
+    "Bubble Nav": "BubbleNav",
+    "Launch Button": "LaunchButton",
+    "Flora Header": "ShopHeader",
+    "Locale Footer": "LocaleFooter",
+    "Folder Tree": "FolderTree",
+  }
+  for (const card of await page.locator("article").all()) {
+    const name = await card.locator(".title").innerText()
+    const expected = mapping[name]
+    await expect(card.locator(".demo > div")).toHaveClass("fg-" + expected.toLowerCase())
+    await card.locator(".source").click()
+    for (const tab of name === "Sliding Tabs" ? [1, 2, 3] : [1, 2]) {
+      await dialog.locator(".tools button").nth(tab).click()
+      const content = await dialog.locator("pre").innerText()
+      expect(content).toContain(
+        tab === 3 ? "pub fn SlidingTabs" : "export default function " + expected,
+      )
+      await dialog.locator(".cta").click()
+      const clipboard = await page.evaluate(() => navigator.clipboard.readText())
+      expect(clipboard.replaceAll("\r\n", "\n")).toEqual(content.replaceAll("\r\n", "\n"))
+    }
+    await dialog.locator(".tools button").first().click()
+    await dialog.getByLabel("Mobile", { exact: true }).click()
+    await expect(dialog.locator(".mobile .demo")).toBeVisible()
+    await dialog.getByLabel("Desktop", { exact: true }).click()
+    await expect(dialog.locator(".desktop .demo")).toBeVisible()
+    await page.keyboard.press("Escape")
+  }
+})
+test("phone viewport and narrow widths", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.goto("/")
+  await expect(page.locator("article")).toHaveCount(18)
+  await page.evaluate(() => document.fonts.ready)
+  await page.screenshot({ path: "test-results/phone.jpg" })
+  for (const width of [320, 375, 640, 768, 1024, 1120, 1440]) {
+    await page.setViewportSize({ width, height: 840 })
+    await page.waitForTimeout(100)
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width)
+    expect(
+      await page.locator(".demo").evaluateAll((nodes) =>
+        nodes
+          .filter((node) => {
+            const frame = node.parentElement!.getBoundingClientRect(),
+              rect = node.getBoundingClientRect()
+            return rect.width > frame.width + 1 || rect.height > frame.height + 1
+          })
+          .map((node) => node.firstElementChild?.className),
+      ),
+    ).toEqual([])
+  }
+})
