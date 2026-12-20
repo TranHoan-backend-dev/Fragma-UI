@@ -19,7 +19,7 @@ assert.deepEqual(
   [name + "-" + version + ".tgz"],
   "Update the README CLI archive",
 )
-assert.equal(readme.match(/^## RC(\d+) /m)?.[1], version.split("-rc.")[1], "Update release heading")
+assert(read("CHANGELOG.md").includes("## " + version + "\n"), "Missing release notes")
 assert.deepEqual(
   registry.map((p) => p.id + ".tsx").sort(),
   readdirSync("src/pieces")

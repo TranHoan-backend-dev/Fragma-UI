@@ -1,4 +1,4 @@
-import { readFile, writeFile, copyFile, mkdir, chmod } from "node:fs/promises"
+import { cp, readFile, writeFile, copyFile, mkdir, chmod } from "node:fs/promises"
 import { dirname, join } from "node:path"
 const { version } = JSON.parse(await readFile("package.json", "utf8"))
 const registry = JSON.parse(await readFile("src/registry.json", "utf8"))
@@ -7,6 +7,10 @@ const files = [
   "cli.mjs",
   "LICENSE",
   "README.md",
+  "docs",
+  "CONTRIBUTING.md",
+  "SECURITY.md",
+  "CHANGELOG.md",
   "THIRD_PARTY.md",
   "src/registry.json",
   "src/taxonomy.json",
@@ -19,10 +23,12 @@ const files = [
   ...registry.map((p) => "src/pieces/" + p.id + ".tsx"),
 ]
 for (const file of files) {
+  if (file === "docs") continue
   const dest = join(target, file)
   await mkdir(dirname(dest), { recursive: true })
   await copyFile(file, dest)
 }
+await cp("docs", join(target, "docs"), { recursive: true })
 await chmod(join(target, "cli.mjs"), 0o755)
 await writeFile(
   join(target, "package.json"),

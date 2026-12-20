@@ -1,3 +1,4 @@
+import license from "../LICENSE?raw"
 import registry from "./registry.json"
 import { lazy, type ComponentType } from "react"
 import taxonomy from "./taxonomy.json"
@@ -73,6 +74,8 @@ export async function loadPiece(piece: Piece) {
     /\/images\/([\w-]+)\.webp/g,
     "https://images.unsplash.com/photo-$1?w=900&q=85&fit=crop&fm=jpg",
   )
-  return { ...piece, source, rustSource }
+  const withNotice = (text: string) =>
+    ("/*\n" + license.trim() + "\n*/\n" + text).replaceAll("\r\n", "\n")
+  return { ...piece, source: withNotice(source), rustSource: rustSource && withNotice(rustSource) }
 }
 export type LoadedPiece = Awaited<ReturnType<typeof loadPiece>>

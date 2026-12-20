@@ -218,6 +218,8 @@ export function InfoPage({ name, vi }: { name: PageName; vi: boolean }) {
             Pham Hoang Bao Minh · <a href={author}>@minh-kendo25</a>
             <br />
             <a href={ocean}>The Ocean Dev</a> · {contact}
+            <br />
+            <a href="mailto:theocean2505@gmail.com">theocean2505@gmail.com</a>
           </>,
         )}
       </>
