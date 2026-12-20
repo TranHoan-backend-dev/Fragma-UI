@@ -1,5 +1,172 @@
 [
   {
+    "id": "SnowGlobe",
+    "name": "Snow Globe",
+    "part": "content",
+    "kind": "interactive",
+    "features": [
+      "particles"
+    ],
+    "themes": [
+      "christmas",
+      "glass"
+    ],
+    "edition": 15,
+    "background": "immersive",
+    "behavior": "Shake the glass globe to whirl the snow over a moonlit cabin. Each shake restarts the storm.",
+    "vi": "Lắc quả cầu để tuyết xoáy quanh căn nhà dưới trăng. Lắc lại để tạo một cơn mưa tuyết mới.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "blue": "#102c49",
+      "white": "#f8fcff",
+      "yellow": "#ffde92"
+    }
+  },
+  {
+    "id": "VelvetParcel",
+    "name": "Velvet Parcel",
+    "part": "access",
+    "kind": "button",
+    "features": [
+      "buttons"
+    ],
+    "themes": [
+      "christmas",
+      "playful"
+    ],
+    "edition": 15,
+    "background": "immersive",
+    "behavior": "Open the ribboned gift to reveal a Christmas card, then wrap it again.",
+    "vi": "Mở hộp quà thắt nơ để xem thiệp Giáng sinh, bấm lần nữa để gói lại.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "red": "#ad1623",
+      "yellow": "#ffda67"
+    }
+  },
+  {
+    "id": "FirLights",
+    "name": "Fir Lights",
+    "part": "access",
+    "kind": "controls",
+    "features": [
+      "color"
+    ],
+    "themes": [
+      "christmas",
+      "light"
+    ],
+    "edition": 15,
+    "background": "immersive",
+    "behavior": "Switch a Christmas tree between gold, multicolored and frosty fairy lights.",
+    "vi": "Đổi màu đèn trên cây thông giữa vàng ấm, đa sắc và xanh băng.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "green": "#052e26",
+      "yellow": "#ffe7a2"
+    }
+  },
+  {
+    "id": "AdventHouse",
+    "name": "Advent House",
+    "part": "content",
+    "kind": "card",
+    "features": [
+      "planner"
+    ],
+    "themes": [
+      "christmas",
+      "retro"
+    ],
+    "edition": 15,
+    "background": "immersive",
+    "behavior": "Open the twelve calendar doors for December 13–24. Reveal each illustration or reset the countdown.",
+    "vi": "Mở mười hai ô lịch từ 13 đến 24 tháng 12 để tìm hình minh họa, hoặc đóng tất cả để chơi lại.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "cream": "#fff2d3",
+      "red": "#c73532",
+      "green": "#165e52"
+    }
+  },
+  {
+    "id": "CocoaSwitch",
+    "name": "Cocoa Switch",
+    "part": "access",
+    "kind": "switch",
+    "features": [
+      "switches"
+    ],
+    "themes": [
+      "christmas",
+      "playful"
+    ],
+    "edition": 15,
+    "background": "immersive",
+    "behavior": "Slide a mug from iced to hot cocoa with a tap and watch the steam rise.",
+    "vi": "Chạm để chuyển cốc cacao từ lạnh sang nóng và xem hơi ấm bốc lên.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "pink": "#e9a6b2",
+      "blue": "#6894b0",
+      "brown": "#622817"
+    }
+  },
+  {
+    "id": "PolarPost",
+    "name": "Polar Post",
+    "part": "content",
+    "kind": "interactive",
+    "features": [
+      "mail",
+      "compose"
+    ],
+    "themes": [
+      "christmas",
+      "editorial"
+    ],
+    "edition": 15,
+    "background": "immersive",
+    "behavior": "Write and stamp a North Pole postcard. This local preview sends nothing.",
+    "vi": "Viết lời chúc rồi đóng dấu bưu thiếp Bắc Cực. Bản xem thử không gửi thư thật.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "blue": "#87bbda",
+      "cream": "#fff9ec",
+      "red": "#b22b2b"
+    }
+  },
+  {
     "id": "CherryPop",
     "name": "Cherry Pop",
     "part": "access",

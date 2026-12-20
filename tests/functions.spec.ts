@@ -47,7 +47,7 @@ test("part-specific functions combine with themes, language and component type",
   await expect(feature("Tất cả")).toHaveAttribute("aria-pressed", "true")
   await part("Tiện ích")
   await feature("Nút bấm").click()
-  expect((await ids()).length).toBe(23)
+  expect((await ids()).length).toBe(24)
   await page.getByText("Xóa lọc", { exact: true }).click()
   await expect(actions).toHaveCount(0)
   await page.locator(".search input").fill("ma otp")

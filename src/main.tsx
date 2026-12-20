@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from "react"
 import { createRoot } from "react-dom/client"
 import {
+  TreePine,
   Bookmark,
   LayoutGrid,
   Moon,
@@ -49,6 +50,7 @@ import {
   type LoadedPiece,
   type Piece,
 } from "./catalog"
+import { ProjectLinks } from "./ProjectLinks"
 import Detail from "./Detail"
 import { Stage } from "./Stage"
 import "./style.css"
@@ -83,6 +85,7 @@ const icons = {
 }
 const partIds = Object.keys(parts) as Part[]
 const themeIcons = {
+  christmas: TreePine,
   glass: Layers,
   cosmos: Eclipse,
   light: Sparkles,
@@ -113,6 +116,7 @@ const keywords = new Map(
         p.kind === "account" ? "account tài khoản" : kinds[p.kind].en + " " + kinds[p.kind].vi,
         ...p.features.flatMap((id) => [features[id].en, features[id].vi]),
         ...p.themes.flatMap((t) => [themes[t].en, themes[t].vi]),
+        p.edition === 15 ? "noel xmas holiday mùa đông" : "",
         p.edition === 14 ? "spectrum rc14" : "",
         p.edition === 12 ? "kinetic rc12 vfx animation transition hiệu ứng chuyển cảnh" : "",
         p.edition === 11 || p.id === "CipherOtp" ? "keylight rc11" : "",
@@ -229,7 +233,18 @@ function App() {
   const [feature, setFeature] = useState<Feature | "">("")
   const [expanded, expand] = useState(false)
   const [color, setColor] = useState<Color | "">("")
-  const [style, setStyle] = useState<Theme | "">("")
+  const [style, changeTheme] = useState<Theme | "">(() => {
+    const initial = new URL(location.href).searchParams.get("theme")
+    return themeIds.find((id) => id === initial) ?? ""
+  })
+  function setStyle(next: Theme | "") {
+    changeTheme(next)
+    if (location.protocol === "file:") return
+    const url = new URL(location.href)
+    if (next) url.searchParams.set("theme", next)
+    else url.searchParams.delete("theme")
+    history.replaceState(history.state, "", url)
+  }
   const [query, search] = useState("")
   const [technology, setTechnology] = useState("")
   const [detail, select] = useState(currentSelection)
@@ -267,6 +282,7 @@ function App() {
     function focus(e: KeyboardEvent) {
       if (
         detail ||
+        document.querySelector(".projectInfo[open]") ||
         (e.target instanceof HTMLElement &&
           e.target.matches("input,textarea,select,[contenteditable]")) ||
         e.ctrlKey ||
@@ -370,6 +386,7 @@ function App() {
               {saved.length > 0 && <small>{saved.length}</small>}
             </button>
           </nav>
+          <ProjectLinks vi={vi} />
           <button
             className="locale"
             aria-label={vi ? "English" : "Tiếng Việt"}
@@ -536,6 +553,7 @@ function App() {
                 return (
                   <button
                     key={id}
+                    data-holiday={id === "christmas" ? "" : undefined}
                     aria-pressed={style === id}
                     onClick={() => setStyle(id === style ? "" : id)}
                   >

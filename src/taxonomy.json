@@ -26,6 +26,10 @@
     }
   },
   "themes": {
+    "christmas": {
+      "en": "Christmas",
+      "vi": "Giáng sinh"
+    },
     "glass": {
       "en": "Glass",
       "vi": "Kính"
