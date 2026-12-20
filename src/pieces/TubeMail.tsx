@@ -1,8 +1,11 @@
 import { useState, useEffect } from "react"
 import { Mail, ArrowRight, Undo2, KeyRound, LogOut } from "lucide-react"
 
-export default function TubeMail({ speed = 1 }: { speed?: number } = {}) {
-  const [step, go] = useState(0)
+export default function TubeMail({
+  speed = 1,
+  startSignedIn = false,
+}: { speed?: number; startSignedIn?: boolean } = {}) {
+  const [step, go] = useState(startSignedIn ? 3 : 0)
   const path =
     "M38 104V49A25 25 0 0 1 63 24H240A24 24 0 0 1 240 72H129A24 24 0 1 0 129 120H321A24 24 0 0 0 345 96V38"
   useEffect(() => {

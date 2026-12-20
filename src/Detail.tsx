@@ -39,11 +39,13 @@ const sizes = { Desktop: 1024, Tablet: 768, Mobile: 360 }
 type Device = keyof typeof sizes
 function Viewport({
   piece,
+  startSignedIn,
   paused = false,
   device,
   settings,
 }: {
   piece: Piece
+  startSignedIn: boolean
   paused?: boolean
   device: Device
   settings: Settings
@@ -73,6 +75,7 @@ function Viewport({
       <div className="actual" style={{ width: sizes[device] }}>
         <Stage
           piece={piece}
+          startSignedIn={startSignedIn}
           wide
           paused={paused}
           speed={settings.speed}
@@ -180,6 +183,7 @@ export default function Detail({
   piece,
   lang,
   close,
+  startSignedIn,
   initial,
   saved,
   toggle,
@@ -187,6 +191,7 @@ export default function Detail({
   piece: Piece
   lang: "vi" | "en"
   close: () => void
+  startSignedIn: boolean
   initial: number
   saved: boolean
   toggle: () => void
@@ -405,7 +410,13 @@ export default function Detail({
             </div>
             {play && <Playground piece={piece} value={settings} change={adjust} vi={vi} />}
             <div className="mat" data-light={light}>
-              <Viewport key={reset} piece={piece} settings={settings} device={device} />
+              <Viewport
+                startSignedIn={startSignedIn}
+                key={reset}
+                piece={piece}
+                settings={settings}
+                device={device}
+              />
             </div>
             <div className="usage">{spec.behavior}</div>
           </div>

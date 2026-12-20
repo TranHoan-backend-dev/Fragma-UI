@@ -18,6 +18,7 @@ import {
   Menu,
   SlidersHorizontal,
   Image as Landscape,
+  ChevronDown,
   RotateCcw,
 } from "lucide-react"
 import "@fontsource-variable/inter"
@@ -25,6 +26,8 @@ import {
   parts,
   themes,
   kinds,
+  features,
+  type Feature,
   type Part,
   type Theme,
   type Kind,
@@ -67,6 +70,7 @@ const icons = {
 }
 const partIds = Object.keys(parts) as Part[]
 const themeIds = Object.keys(themes) as Theme[]
+const featureIds = Object.keys(features) as Feature[]
 const kindIds = Object.keys(kinds) as Kind[]
 const normalize = (s: string) =>
   s.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "").replaceAll("đ", "d")
@@ -82,8 +86,8 @@ const keywords = new Map(
         ...p.devices,
         parts[p.part].en,
         parts[p.part].vi,
-        kinds[p.kind].en,
-        kinds[p.kind].vi,
+        p.kind === "account" ? "account tài khoản" : kinds[p.kind].en + " " + kinds[p.kind].vi,
+        ...p.features.flatMap((id) => [features[id].en, features[id].vi]),
         ...p.themes.flatMap((t) => [themes[t].en, themes[t].vi]),
         p.edition === 12 ? "kinetic rc12 vfx animation transition hiệu ứng chuyển cảnh" : "",
         p.edition === 11 || p.id === "CipherOtp" ? "keylight rc11" : "",
@@ -143,7 +147,20 @@ function Inspector({
       if (opener instanceof HTMLElement && opener.isConnected) opener.focus({ preventScroll: true })
     }
   }, [piece, attempt])
-  if (loaded) return <Detail piece={loaded} {...props} />
+  if (loaded) {
+    // Export the same initial state as the Logout preview, including prompt references.
+    const preview = props.startSignedIn
+      ? {
+          ...loaded,
+          source: loaded.source.replace("startSignedIn = false", "startSignedIn = true"),
+          behavior:
+            "Start signed in to a local demo. Sign out to return to the entry screen. " +
+            loaded.behavior,
+          vi: "Mở sẵn phiên mô phỏng. Đăng xuất để trở về màn hình ban đầu. " + loaded.vi,
+        }
+      : loaded
+    return <Detail piece={preview} {...props} />
+  }
   return (
     <dialog ref={pending} className="pending" onCancel={props.close} aria-label={piece.name}>
       <span role="status">
@@ -179,6 +196,8 @@ function App() {
   const [device, platform] = useState("")
   const [part, setPart] = useState<Part | "">("")
   const [kind, setKind] = useState<Kind | "">("")
+  const [feature, setFeature] = useState<Feature | "">("")
+  const [expanded, expand] = useState(false)
   const [style, setStyle] = useState<Theme | "">("")
   const [query, search] = useState("")
   const [technology, setTechnology] = useState("")
@@ -242,6 +261,14 @@ function App() {
   function choosePart(id: Part | "") {
     setPart(id)
     setKind("")
+    setFeature("")
+    expand(false)
+  }
+  function chooseKind(id: Kind | "") {
+    setKind(id)
+    if (id && feature && !pieces.some((p) => p.kind === id && p.features.includes(feature)))
+      setFeature("")
+    expand(false)
   }
   function resetFilters() {
     platform("")
@@ -252,7 +279,7 @@ function App() {
   }
   const words = normalize(query.trim()).split(/\s+/)
   const active = !!(part || style || device || technology || query)
-  const visible = pieces.filter(
+  const candidates = pieces.filter(
     (p) =>
       (!technology ||
         (technology === "rust" ? p.rust : technology === "webgl" ? p.webgl : p.cssOnly)) &&
@@ -263,6 +290,22 @@ function App() {
       (!style || p.themes.includes(style)) &&
       words.every((word) => keywords.get(p.id)!.includes(word)),
   )
+  // Exclude the current function from the counts so users can switch directly.
+  const counts = new Map<Feature, number>()
+  if (part)
+    for (const p of candidates)
+      for (const id of p.features) counts.set(id, (counts.get(id) ?? 0) + 1)
+  const choices = part
+    ? featureIds.filter(
+        (id) =>
+          features[id].part === part &&
+          (!kind || pieces.some((p) => p.kind === kind && p.features.includes(id))),
+      )
+    : []
+  const limit = 6
+  const shownFeatures = choices.filter((id, i) => expanded || i < limit || id === feature)
+  const visible = feature ? candidates.filter((p) => p.features.includes(feature)) : candidates
+  const startSignedIn = feature === "logout"
   const savedLabel = vi ? "Đã lưu" : "Saved"
   return (
     <div className={"app" + (light ? " light" : "")}>
@@ -396,6 +439,41 @@ function App() {
               })}
             </div>
           </div>
+          {part && (
+            <div className="filterRow featureRow">
+              <b id="featureLabel">{vi ? "Chức năng" : "Function"}</b>
+              <div className="filters featureFilters" role="group" aria-labelledby="featureLabel">
+                <button aria-pressed={!feature} onClick={() => setFeature("")}>
+                  {vi ? "Tất cả" : "All"}
+                </button>
+                {shownFeatures.map((id) => {
+                  const count = counts.get(id) ?? 0
+                  return (
+                    <button
+                      key={id}
+                      aria-pressed={feature === id}
+                      aria-label={features[id][lang]}
+                      disabled={count === 0 && feature !== id}
+                      onClick={() => setFeature(feature === id ? "" : id)}
+                    >
+                      {features[id][lang]}
+                      <span aria-hidden="true">{count}</span>
+                    </button>
+                  )
+                })}
+                {choices.length > limit && (
+                  <button
+                    className="moreFeatures"
+                    aria-expanded={expanded}
+                    onClick={() => expand(!expanded)}
+                  >
+                    {expanded ? (vi ? "Thu gọn" : "Less") : vi ? "Thêm" : "More"}
+                    <ChevronDown aria-hidden="true" />
+                  </button>
+                )}
+              </div>
+            </div>
+          )}
           <div className="filterRow">
             <b id="themeLabel">{vi ? "Chủ đề" : "Theme"}</b>
             <div className="filters themeFilters" role="group" aria-labelledby="themeLabel">
@@ -420,7 +498,7 @@ function App() {
                 <select
                   aria-label={vi ? "Loại thành phần" : "Component type"}
                   value={kind}
-                  onChange={(e) => setKind(e.target.value as Kind | "")}
+                  onChange={(e) => chooseKind(e.target.value as Kind | "")}
                 >
                   <option value="">{vi ? "Tất cả loại" : "All types"}</option>
                   {kindIds
@@ -468,7 +546,7 @@ function App() {
             return (
               <article key={piece.id} data-piece={piece.id}>
                 <div className="frame">
-                  <Stage piece={piece} paused={!!detail} />
+                  <Stage startSignedIn={startSignedIn} piece={piece} paused={!!detail} />
                   {!shell && bookmark}
                   {piece.edition === undefined && enlarge}
                 </div>
@@ -528,6 +606,7 @@ function App() {
         <Inspector
           key={detail.piece.id}
           piece={detail.piece}
+          startSignedIn={startSignedIn}
           initial={detail.tab}
           lang={lang}
           close={close}

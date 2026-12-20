@@ -19,6 +19,7 @@ class PreviewBoundary extends Component<{ children: ReactNode }> {
 
 export function Stage({
   piece,
+  startSignedIn = false,
   wide = false,
   paused = false,
   bend = 32,
@@ -28,6 +29,7 @@ export function Stage({
   wordmark,
 }: {
   piece: Piece
+  startSignedIn?: boolean
   wide?: boolean
   paused?: boolean
   bend?: number
@@ -86,6 +88,8 @@ export function Stage({
           <Suspense fallback={<span aria-busy="true" />}>
             {ready && (
               <piece.View
+                key={String(startSignedIn)}
+                startSignedIn={startSignedIn}
                 {...props}
                 paused={paused}
                 speed={speed}

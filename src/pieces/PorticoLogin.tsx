@@ -1,9 +1,9 @@
 import { useState } from "react"
 import { ArrowRight, KeyRound, LogOut } from "lucide-react"
 
-export default function PorticoLogin() {
+export default function PorticoLogin({ startSignedIn = false }: { startSignedIn?: boolean } = {}) {
   const [name, pick] = useState("Mai")
-  const [open, enter] = useState(false)
+  const [open, enter] = useState(startSignedIn)
   return (
     <div className="fg-porticologin">
       <div className="scene">

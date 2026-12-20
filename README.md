@@ -2,6 +2,12 @@
 
 150 interactive interface examples for React and TypeScript. Browse by platform, try a component, then take its source, design tokens or an integration prompt into your project. The gallery supports English and Vietnamese.
 
+## RC13 · Find by function
+
+Choose a UI part to see its functions. Try **Header → Search**, **Content → OTP code**, or **Access → Buttons**. More shows the remaining functions. Counts reflect the active type, theme, platform, technology, saved items and search. An example can support several functions.
+
+Choosing **Content → Logout** starts supported previews signed in. To reproduce that state in an exported component, pass `startSignedIn={true}`. This is local demo state only. Pulse Login now gathers rings of light during a hold, and Event Horizon uses concentric arcs for the light passing above the black hole.
+
 ## RC12 · Kinetic
 
 Search `kinetic` or open **Access → Buttons** for ten button transitions. Try Reel Roll or Ion Burst, then use Back to replay. Pass React children to replace the sample destination, and use `onOpenChange(open)` for local state. The callback fires on activation, including when motion is reduced. Provide a parent with a definite width and height. The sample screens are visual examples.
@@ -20,7 +26,7 @@ Choose one **UI part** (Header, Content, Footer, Menu Bar, Access or Background)
 
 Choose a **Theme** independently. A piece can match several themes. Try Menu Bar → Sidebar with Glass, or Background with Cosmos. Selecting a different part clears its component type and keeps the theme. Platform, technology, saved items and text search can narrow the result further. Search for Stellar, Reworked or RC6 for previous releases.
 
-Registry metadata and CLI info use `part`, `kind` and `themes` in place of numeric groups and the glass flag. See [taxonomy.json](src/taxonomy.json) for IDs and bilingual labels. The existing `background` field only controls the preview surface.
+Registry metadata and CLI info use `part`, `kind`, `features` and `themes` in place of numeric groups and the glass flag. See [taxonomy.json](src/taxonomy.json) for IDs and bilingual labels. The existing `background` field only controls the preview surface.
 
 ## RC9 · Stellar
 
@@ -120,7 +126,7 @@ node cli.mjs add sliding-tabs --rust --dir src
 To use the packaged CLI in another project, install the local release archive. The package contains the source templates and has no runtime npm dependencies.
 
 ```sh
-npm install -D ./fragma-ui-1.0.0-rc.12.tgz
+npm install -D ./fragma-ui-1.0.0-rc.13.tgz
 npx --no-install fragma-ui list
 npx --no-install fragma-ui add spring-menu
 ```

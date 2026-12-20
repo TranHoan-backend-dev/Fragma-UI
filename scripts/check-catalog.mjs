@@ -37,6 +37,14 @@ for (const p of registry) {
   )
   for (const theme of p.themes)
     assert(Object.hasOwn(taxonomy.themes, theme), "Unknown theme for " + p.id)
+  assert(
+    Array.isArray(p.features) &&
+      p.features.length &&
+      new Set(p.features).size === p.features.length,
+    "Missing or duplicate features for " + p.id,
+  )
+  for (const id of p.features)
+    assert.equal(taxonomy.features[id]?.part, p.part, "Invalid feature " + id + " for " + p.id)
   const slug = p.name.toLowerCase().replaceAll(" ", "-")
   assert(!slugs.has(slug), "Duplicate link " + slug)
   slugs.add(slug)
@@ -55,5 +63,12 @@ for (const p of registry) {
     assert.match(p.rust, /^[a-z][a-z0-9_]*\.rs$/)
     assert.match(read("rust/src/" + p.rust), /pub fn /)
   }
+}
+for (const [id, feature] of Object.entries(taxonomy.features)) {
+  assert(feature.en && feature.vi, "Missing feature label for " + id)
+  assert(
+    registry.some((p) => p.features.includes(id)),
+    "No examples for " + id,
+  )
 }
 console.log(registry.length + " components · " + version)

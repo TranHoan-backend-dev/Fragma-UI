@@ -22,63 +22,78 @@ function paint({ c, t, mix: m, x, y, random: r, glow }: SkyFrame) {
   c.scale(1, 0.17)
   glow(0, 0, 420, "#ff793ea0")
   c.restore()
-  for (let j = 0; j < 2; j++) {
-    if (j === 1) {
+  const core = 78 + m * 9
+  const pitch = 0.112 + y * 0.064 + 0.05 * m
+  const pi = Math.PI
+  const angle = 0.66
+  const sin = Math.sin(angle),
+    cos = Math.cos(angle)
+  const threads = Array.from({ length: 142 }, (_, i) => {
+    const q = ((i + r()) / 142) ** 1.65
+    const radius = core + 5 + 44 * q
+    const span = core + 36 + 246 * q
+    const h = span * pitch
+    const bright = r()
+    return { q, radius, span, h, bright, phase: r() * 600, width: 0.45 + 1.08 * r() }
+  })
+  for (const front of [false, true]) {
+    if (front) {
       c.globalCompositeOperation = "source-over"
-      c.fillStyle = "#050208"
+      c.fillStyle = "#040207"
       c.beginPath()
-      c.arc(0, 0, 78 + m * 9, 0, 7)
+      c.arc(0, 0, core, 0, 2 * pi)
       c.fill()
       c.globalCompositeOperation = "lighter"
       c.shadowColor = "#ff5b12"
-      c.shadowBlur = 14
-      for (let i = 0; i < 5; i++) {
+      c.shadowBlur = 12
+      for (let i = 0; i < 4; i++) {
         c.beginPath()
-        c.arc(0, 0, 78 + m * 9 + i * 0.82, 0, 7)
-        c.strokeStyle = i === 0 ? "#fff7d6" : "#ff7a2040"
-        c.lineWidth = 1.5
+        c.arc(0, 0, core + i * 0.82, 0, 2 * pi)
+        c.strokeStyle = i === 0 ? "#fff5d4" : "#ff7a2038"
+        c.lineWidth = 1.45
         c.stroke()
       }
       c.shadowBlur = 0
     }
-    for (let i = 0; i < 180; i++) {
-      const q = r() ** 2,
-        R = 92 + q * 278,
-        h = (0.13 + y * 0.075 + 0.07 * m) * R
-      c.lineWidth = r() * 1.85 + 0.25
-      c.strokeStyle = i % 5 === 0 ? "#ffeeab3d" : i % 2 === 1 ? "#ff461427" : "#ffac4826"
+    for (const { q, radius, span, h, bright, phase, width } of threads) {
       c.beginPath()
-      for (let n = 0; n <= 96; n++) {
-        const a = (n * Math.PI) / 96,
-          X = R * Math.cos(a),
-          s = Math.sin(a)
-        const warp = Math.exp(-((X / 95) ** 2)) * (82 + q * 31 + m * 14)
-        const Y = j === 0 ? -h * s - warp * s : h * s - 9 - m * 8
-        c.lineTo(X, Y + (r() - 0.5) * 1.25 + Math.sin(8 * a + q * 70 + t * 2) * 1.3)
+      if (front) {
+        c.ellipse(0, 0, span, h, 0, 0, pi)
+      } else {
+        // Exact concentric crown. Match the slopes of the ellipse and circle
+        // at both ends of each mirrored cubic so tilting never kinks the rim.
+        const u = radius * cos,
+          v = radius * sin
+        const join = Math.min(0.94 * span, 1.5 * radius)
+        const alpha = Math.acos(join / span)
+        const edge = h * Math.sin(alpha)
+        const dx = (join - u) * 0.37
+        const dv = (dx * cos) / sin
+        const dy = (dx * pitch) / Math.tan(alpha)
+        c.ellipse(0, 0, span, h, 0, pi, pi + alpha)
+        c.bezierCurveTo(-join + dx, -edge - dy, -u - dx, -v + dv, -u, -v)
+        c.arc(0, 0, radius, pi + angle, 2 * pi - angle)
+        c.bezierCurveTo(u + dx, -v + dv, join - dx, -edge - dy, join, -edge)
+        c.ellipse(0, 0, span, h, 0, 2 * pi - alpha, 2 * pi)
       }
+      c.lineWidth = width
+      c.strokeStyle = bright > 0.85 ? "#ffe596" : bright > 0.52 ? "#ff9135" : "#ff4e19"
+      c.globalAlpha = (0.13 + 0.17 * bright) * (1 - 0.4 * q) * (front ? 0.88 : 1)
       c.stroke()
+      // Filaments travel along the same path as the light they emit.
+      if (bright > 0.42) {
+        c.setLineDash([2 + bright * 5, 18 + q * 29, 1, 32])
+        c.lineDashOffset = phase - t * (96 - 65 * q)
+        c.globalAlpha = 0.43 * (1 - 0.48 * q)
+        c.stroke()
+        c.setLineDash([])
+      }
     }
-    for (let i = 0; i < 1600; i++) {
-      const q = r(),
-        R = 95 + q * 260,
-        a = (r() * Math.PI + t * (0.42 - 0.33 * q)) % Math.PI
-      const X = R * Math.cos(a),
-        Y = R * (0.13 + y * 0.075 + 0.07 * m) * Math.sin(a)
-      c.fillStyle = i % 5 === 0 ? "#ffdf9d88" : "#ff651c50"
-      c.fillRect(
-        X,
-        j === 0 ? -Y - 92 * Math.exp(-((X / 95) ** 2)) * Math.sin(a) : Y - 11 - m * 8,
-        r() * 4,
-        0.9,
-      )
-    }
+    c.globalAlpha = 1
   }
-  glow(-92, 0, 64, "#ff9c557f")
+  glow(-core - 12, 4, 64, "#ff9c557f")
 }
-export default function EventHorizon({
-  paused,
-  speed,
-}: { paused?: boolean; speed?: number } = {}) {
+export default function EventHorizon({ paused, speed }: { paused?: boolean; speed?: number } = {}) {
   const [active, toggle] = useState(false)
   return (
     <div className="fg-eventhorizon">

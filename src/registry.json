@@ -17,6 +17,10 @@
       "Web",
       "Mobile",
       "Desktop"
+    ],
+    "features": [
+      "buttons",
+      "transitions"
     ]
   },
   {
@@ -37,6 +41,10 @@
       "Web",
       "Mobile",
       "Desktop"
+    ],
+    "features": [
+      "buttons",
+      "transitions"
     ]
   },
   {
@@ -57,6 +65,10 @@
       "Web",
       "Mobile",
       "Desktop"
+    ],
+    "features": [
+      "buttons",
+      "transitions"
     ]
   },
   {
@@ -77,6 +89,10 @@
       "Web",
       "Mobile",
       "Desktop"
+    ],
+    "features": [
+      "buttons",
+      "transitions"
     ]
   },
   {
@@ -97,6 +113,10 @@
       "Web",
       "Mobile",
       "Desktop"
+    ],
+    "features": [
+      "buttons",
+      "transitions"
     ]
   },
   {
@@ -117,6 +137,10 @@
       "Web",
       "Mobile",
       "Desktop"
+    ],
+    "features": [
+      "buttons",
+      "transitions"
     ]
   },
   {
@@ -137,6 +161,10 @@
       "Web",
       "Mobile",
       "Desktop"
+    ],
+    "features": [
+      "buttons",
+      "transitions"
     ]
   },
   {
@@ -157,6 +185,10 @@
       "Web",
       "Mobile",
       "Desktop"
+    ],
+    "features": [
+      "buttons",
+      "transitions"
     ]
   },
   {
@@ -177,6 +209,10 @@
       "Web",
       "Mobile",
       "Desktop"
+    ],
+    "features": [
+      "buttons",
+      "transitions"
     ]
   },
   {
@@ -197,6 +233,11 @@
       "Web",
       "Mobile",
       "Desktop"
+    ],
+    "features": [
+      "buttons",
+      "transitions",
+      "launch"
     ]
   },
   {
@@ -217,6 +258,9 @@
       "Mobile",
       "Web",
       "Desktop"
+    ],
+    "features": [
+      "otp"
     ]
   },
   {
@@ -237,6 +281,10 @@
       "Mobile",
       "Web",
       "Desktop"
+    ],
+    "features": [
+      "mail",
+      "compose"
     ]
   },
   {
@@ -257,6 +305,9 @@
       "Mobile",
       "Web",
       "Desktop"
+    ],
+    "features": [
+      "otp"
     ]
   },
   {
@@ -277,6 +328,10 @@
       "Mobile",
       "Web",
       "Desktop"
+    ],
+    "features": [
+      "login",
+      "logout"
     ]
   },
   {
@@ -297,6 +352,9 @@
       "Mobile",
       "Web",
       "Desktop"
+    ],
+    "features": [
+      "otp"
     ]
   },
   {
@@ -310,13 +368,17 @@
     ],
     "edition": 11,
     "background": "immersive",
-    "behavior": "Hold to trace a simulated fingerprint. Release to cancel or play a hands-free scan. No sensors or personal data.",
-    "vi": "Giữ để quét vân tay mô phỏng. Thả tay để hủy hoặc chạy tự động. Không sử dụng cảm biến hay dữ liệu cá nhân.",
+    "behavior": "Hold to draw luminous rings into a central star. Release early to cancel, or play the demo. Sign out to reset the simulation.",
+    "vi": "Nhấn giữ để các vòng sáng hội tụ vào ngôi sao. Thả sớm để hủy hoặc xem thử tự động. Đăng xuất để trở về trạng thái đầu.",
     "size": "600 × 400",
     "devices": [
       "Mobile",
       "Web",
       "Desktop"
+    ],
+    "features": [
+      "login",
+      "logout"
     ]
   },
   {
@@ -337,6 +399,9 @@
       "Mobile",
       "Web",
       "Desktop"
+    ],
+    "features": [
+      "otp"
     ]
   },
   {
@@ -357,6 +422,12 @@
       "Mobile",
       "Web",
       "Desktop"
+    ],
+    "features": [
+      "login",
+      "logout",
+      "mail",
+      "magic-link"
     ]
   },
   {
@@ -370,13 +441,17 @@
     ],
     "edition": 9,
     "background": "immersive",
-    "behavior": "Tilt a hot dust disc with the pointer. Toggle the lens to compress its light around a dark core.",
-    "vi": "Di chuột để nghiêng đĩa bụi nóng. Bật thấu kính để nén ánh sáng quanh lõi tối.",
+    "behavior": "Tilt the accretion disk with the pointer. The far side follows concentric arcs around the black hole. Shift the lens to change the angle.",
+    "vi": "Di chuột để nghiêng đĩa sáng. Các sợi sáng phía sau ôm theo cung tròn đồng tâm với lỗ đen. Đổi góc nhìn bằng nút Lens shift.",
     "size": "600 × 400",
     "devices": [
       "Web",
       "Mobile",
       "Desktop"
+    ],
+    "features": [
+      "black-hole",
+      "space"
     ]
   },
   {
@@ -397,6 +472,10 @@
       "Mobile",
       "Web",
       "Desktop"
+    ],
+    "features": [
+      "login",
+      "logout"
     ]
   },
   {
@@ -416,6 +495,9 @@
       "Web",
       "Mobile",
       "Desktop"
+    ],
+    "features": [
+      "optics"
     ]
   },
   {
@@ -435,6 +517,10 @@
     "devices": [
       "Desktop",
       "Web"
+    ],
+    "features": [
+      "workspace",
+      "editor"
     ]
   },
   {
@@ -454,6 +540,9 @@
       "Mobile",
       "Web",
       "Desktop"
+    ],
+    "features": [
+      "otp"
     ]
   },
   {
@@ -474,6 +563,9 @@
       "Web",
       "Mobile",
       "Desktop"
+    ],
+    "features": [
+      "space"
     ]
   },
   {
@@ -494,6 +586,9 @@
       "Web",
       "Mobile",
       "Desktop"
+    ],
+    "features": [
+      "aurora"
     ]
   },
   {
@@ -513,6 +608,10 @@
       "Mobile",
       "Web",
       "Desktop"
+    ],
+    "features": [
+      "mail",
+      "compose"
     ]
   },
   {
@@ -533,6 +632,9 @@
       "Web",
       "Mobile",
       "Desktop"
+    ],
+    "features": [
+      "hero"
     ]
   },
   {
@@ -553,6 +655,9 @@
       "Web",
       "Mobile",
       "Desktop"
+    ],
+    "features": [
+      "space"
     ]
   },
   {
@@ -570,6 +675,9 @@
     "size": "600 × 400",
     "devices": [
       "Mobile"
+    ],
+    "features": [
+      "actions"
     ]
   },
   {
@@ -590,6 +698,9 @@
       "Mobile",
       "Web",
       "Desktop"
+    ],
+    "features": [
+      "register"
     ]
   },
   {
@@ -609,6 +720,9 @@
       "Web",
       "Mobile",
       "Desktop"
+    ],
+    "features": [
+      "optics"
     ]
   },
   {
@@ -628,6 +742,9 @@
     "devices": [
       "Mobile",
       "Web"
+    ],
+    "features": [
+      "map"
     ]
   },
   {
@@ -648,6 +765,9 @@
       "Web",
       "Mobile",
       "Desktop"
+    ],
+    "features": [
+      "carousel"
     ]
   },
   {
@@ -667,6 +787,9 @@
       "Web",
       "Mobile",
       "Desktop"
+    ],
+    "features": [
+      "optics"
     ]
   },
   {
@@ -684,6 +807,10 @@
     "size": "600 × 400",
     "devices": [
       "Desktop"
+    ],
+    "features": [
+      "workspace",
+      "editor"
     ]
   },
   {
@@ -704,6 +831,11 @@
       "Mobile",
       "Web",
       "Desktop"
+    ],
+    "features": [
+      "login",
+      "mail",
+      "magic-link"
     ]
   },
   {
@@ -724,6 +856,9 @@
       "Web",
       "Mobile",
       "Desktop"
+    ],
+    "features": [
+      "space"
     ]
   },
   {
@@ -743,6 +878,9 @@
       "Web",
       "Mobile",
       "Desktop"
+    ],
+    "features": [
+      "pricing"
     ]
   },
   {
@@ -761,6 +899,9 @@
     "devices": [
       "Desktop",
       "Web"
+    ],
+    "features": [
+      "tabs"
     ]
   },
   {
@@ -781,6 +922,10 @@
       "Web",
       "Mobile",
       "Desktop"
+    ],
+    "features": [
+      "mail",
+      "inbox"
     ]
   },
   {
@@ -799,6 +944,9 @@
     "devices": [
       "Web",
       "Desktop"
+    ],
+    "features": [
+      "path"
     ]
   },
   {
@@ -818,6 +966,10 @@
     "devices": [
       "Desktop",
       "Web"
+    ],
+    "features": [
+      "workspace",
+      "kanban"
     ]
   },
   {
@@ -837,6 +989,10 @@
       "Mobile",
       "Web",
       "Desktop"
+    ],
+    "features": [
+      "mail",
+      "invite"
     ]
   },
   {
@@ -855,6 +1011,9 @@
     "devices": [
       "Mobile",
       "Desktop"
+    ],
+    "features": [
+      "timer"
     ]
   },
   {
@@ -874,6 +1033,9 @@
     "devices": [
       "Desktop",
       "Mobile"
+    ],
+    "features": [
+      "reader"
     ]
   },
   {
@@ -893,6 +1055,9 @@
       "Mobile",
       "Web",
       "Desktop"
+    ],
+    "features": [
+      "reset-password"
     ]
   },
   {
@@ -912,6 +1077,9 @@
       "Web",
       "Mobile",
       "Desktop"
+    ],
+    "features": [
+      "chart"
     ]
   },
   {
@@ -930,6 +1098,10 @@
     "devices": [
       "Desktop",
       "Mobile"
+    ],
+    "features": [
+      "tabs",
+      "steps"
     ]
   },
   {
@@ -948,6 +1120,10 @@
     "devices": [
       "Mobile",
       "Web"
+    ],
+    "features": [
+      "workspace",
+      "planner"
     ]
   },
   {
@@ -967,6 +1143,9 @@
       "Web",
       "Mobile",
       "Desktop"
+    ],
+    "features": [
+      "faq"
     ]
   },
   {
@@ -987,7 +1166,11 @@
       "Web",
       "Desktop"
     ],
-    "edition": 7
+    "edition": 7,
+    "features": [
+      "sliders",
+      "adjust"
+    ]
   },
   {
     "id": "FrostTrace",
@@ -1007,7 +1190,10 @@
       "Web",
       "Desktop"
     ],
-    "edition": 7
+    "edition": 7,
+    "features": [
+      "weather"
+    ]
   },
   {
     "id": "MorphRail",
@@ -1026,7 +1212,10 @@
       "Desktop",
       "Web"
     ],
-    "edition": 7
+    "edition": 7,
+    "features": [
+      "sidebar"
+    ]
   },
   {
     "id": "VoiceAtlas",
@@ -1045,7 +1234,10 @@
       "Web",
       "Desktop"
     ],
-    "edition": 7
+    "edition": 7,
+    "features": [
+      "visualizer"
+    ]
   },
   {
     "id": "FolioStack",
@@ -1066,7 +1258,10 @@
       "Mobile",
       "Desktop"
     ],
-    "edition": 7
+    "edition": 7,
+    "features": [
+      "carousel"
+    ]
   },
   {
     "id": "RakedSound",
@@ -1086,7 +1281,10 @@
       "Mobile",
       "Desktop"
     ],
-    "edition": 7
+    "edition": 7,
+    "features": [
+      "audio"
+    ]
   },
   {
     "id": "ReedGlass",
@@ -1107,7 +1305,10 @@
       "Mobile",
       "Desktop"
     ],
-    "edition": 7
+    "edition": 7,
+    "features": [
+      "optics"
+    ]
   },
   {
     "id": "ParticleRelay",
@@ -1127,7 +1328,10 @@
       "Mobile",
       "Desktop"
     ],
-    "edition": 7
+    "edition": 7,
+    "features": [
+      "particles"
+    ]
   },
   {
     "id": "RippleType",
@@ -1147,7 +1351,11 @@
       "Web",
       "Desktop"
     ],
-    "edition": 6
+    "edition": 6,
+    "features": [
+      "lettering",
+      "poster"
+    ]
   },
   {
     "id": "LustreWallet",
@@ -1167,7 +1375,10 @@
       "Web",
       "Desktop"
     ],
-    "edition": 6
+    "edition": 6,
+    "features": [
+      "pass"
+    ]
   },
   {
     "id": "StarThread",
@@ -1187,7 +1398,10 @@
       "Web",
       "Desktop"
     ],
-    "edition": 6
+    "edition": 6,
+    "features": [
+      "particles"
+    ]
   },
   {
     "id": "PearlBar",
@@ -1206,7 +1420,10 @@
       "Mobile",
       "Web"
     ],
-    "edition": 6
+    "edition": 6,
+    "features": [
+      "bottom"
+    ]
   },
   {
     "id": "PlasmaKeys",
@@ -1227,7 +1444,10 @@
       "Web",
       "Desktop"
     ],
-    "edition": 6
+    "edition": 6,
+    "features": [
+      "instrument"
+    ]
   },
   {
     "id": "SilkTimer",
@@ -1247,7 +1467,10 @@
       "Web",
       "Desktop"
     ],
-    "edition": 6
+    "edition": 6,
+    "features": [
+      "timer"
+    ]
   },
   {
     "id": "MarbleSwitch",
@@ -1268,7 +1491,11 @@
       "Web",
       "Desktop"
     ],
-    "edition": 6
+    "edition": 6,
+    "features": [
+      "switches",
+      "picker"
+    ]
   },
   {
     "id": "GlacierMap",
@@ -1288,7 +1515,10 @@
       "Web",
       "Desktop"
     ],
-    "edition": 6
+    "edition": 6,
+    "features": [
+      "map"
+    ]
   },
   {
     "id": "VinylCrate",
@@ -1308,7 +1538,10 @@
       "Web",
       "Desktop"
     ],
-    "edition": 6
+    "edition": 6,
+    "features": [
+      "carousel"
+    ]
   },
   {
     "id": "ArchiveLens",
@@ -1328,7 +1561,10 @@
       "Web",
       "Desktop"
     ],
-    "edition": 6
+    "edition": 6,
+    "features": [
+      "inspect"
+    ]
   },
   {
     "id": "BeaconRail",
@@ -1347,7 +1583,12 @@
       "Desktop",
       "Web"
     ],
-    "edition": 6
+    "edition": 6,
+    "features": [
+      "sidebar",
+      "actions",
+      "tools"
+    ]
   },
   {
     "id": "NeonTrace",
@@ -1367,7 +1608,10 @@
       "Web",
       "Desktop"
     ],
-    "edition": 6
+    "edition": 6,
+    "features": [
+      "lettering"
+    ]
   },
   {
     "id": "MosaicField",
@@ -1387,7 +1631,10 @@
       "Web",
       "Desktop"
     ],
-    "edition": 6
+    "edition": 6,
+    "features": [
+      "carousel"
+    ]
   },
   {
     "id": "WaxSeal",
@@ -1407,7 +1654,11 @@
       "Web",
       "Desktop"
     ],
-    "edition": 6
+    "edition": 6,
+    "features": [
+      "buttons",
+      "hold"
+    ]
   },
   {
     "id": "PourMeasure",
@@ -1427,7 +1678,10 @@
       "Web",
       "Desktop"
     ],
-    "edition": 6
+    "edition": 6,
+    "features": [
+      "sliders"
+    ]
   },
   {
     "id": "IndexHeader",
@@ -1445,7 +1699,10 @@
       "Mobile",
       "Web"
     ],
-    "edition": 6
+    "edition": 6,
+    "features": [
+      "menu"
+    ]
   },
   {
     "id": "SolarPlanner",
@@ -1466,7 +1723,10 @@
       "Web",
       "Desktop"
     ],
-    "edition": 6
+    "edition": 6,
+    "features": [
+      "time-zone"
+    ]
   },
   {
     "id": "TempoPad",
@@ -1486,7 +1746,10 @@
       "Web",
       "Desktop"
     ],
-    "edition": 6
+    "edition": 6,
+    "features": [
+      "instrument"
+    ]
   },
   {
     "id": "IrisCompare",
@@ -1507,7 +1770,10 @@
       "Web",
       "Desktop"
     ],
-    "edition": 6
+    "edition": 6,
+    "features": [
+      "inspect"
+    ]
   },
   {
     "id": "PolarMenu",
@@ -1526,7 +1792,10 @@
       "Web",
       "Desktop"
     ],
-    "edition": 6
+    "edition": 6,
+    "features": [
+      "actions"
+    ]
   },
   {
     "id": "RelayToggle",
@@ -1546,7 +1815,10 @@
       "Web",
       "Desktop"
     ],
-    "edition": 6
+    "edition": 6,
+    "features": [
+      "switches"
+    ]
   },
   {
     "id": "DriftInbox",
@@ -1564,7 +1836,11 @@
     "devices": [
       "Mobile"
     ],
-    "edition": 6
+    "edition": 6,
+    "features": [
+      "mail",
+      "inbox"
+    ]
   },
   {
     "id": "StayHeader",
@@ -1584,7 +1860,10 @@
       "Mobile",
       "Web"
     ],
-    "edition": 6
+    "edition": 6,
+    "features": [
+      "picker"
+    ]
   },
   {
     "id": "RibbonTrim",
@@ -1602,7 +1881,11 @@
       "Web",
       "Desktop"
     ],
-    "edition": 6
+    "edition": 6,
+    "features": [
+      "sliders",
+      "trim"
+    ]
   },
   {
     "id": "StackBoard",
@@ -1619,7 +1902,11 @@
     "devices": [
       "Desktop"
     ],
-    "edition": 6
+    "edition": 6,
+    "features": [
+      "workspace",
+      "kanban"
+    ]
   },
   {
     "id": "StampFooter",
@@ -1638,7 +1925,10 @@
       "Mobile",
       "Web"
     ],
-    "edition": 6
+    "edition": 6,
+    "features": [
+      "newsletter"
+    ]
   },
   {
     "id": "CrystalFiles",
@@ -1656,7 +1946,10 @@
     "devices": [
       "Desktop"
     ],
-    "edition": 6
+    "edition": 6,
+    "features": [
+      "picker"
+    ]
   },
   {
     "id": "CourierLane",
@@ -1674,7 +1967,10 @@
       "Mobile",
       "Web"
     ],
-    "edition": 6
+    "edition": 6,
+    "features": [
+      "tracking"
+    ]
   },
   {
     "id": "FocusRail",
@@ -1692,7 +1988,11 @@
       "Web",
       "Desktop"
     ],
-    "edition": 6
+    "edition": 6,
+    "features": [
+      "sidebar",
+      "steps"
+    ]
   },
   {
     "id": "ContrastBench",
@@ -1711,7 +2011,10 @@
       "Web",
       "Desktop"
     ],
-    "edition": 6
+    "edition": 6,
+    "features": [
+      "color"
+    ]
   },
   {
     "id": "IslandScore",
@@ -1730,7 +2033,10 @@
       "Mobile",
       "Web"
     ],
-    "edition": 6
+    "edition": 6,
+    "features": [
+      "status"
+    ]
   },
   {
     "id": "AtlasFooter",
@@ -1748,7 +2054,10 @@
       "Web",
       "Desktop"
     ],
-    "edition": 6
+    "edition": 6,
+    "features": [
+      "contact"
+    ]
   },
   {
     "id": "LagoonTabs",
@@ -1767,6 +2076,9 @@
     "devices": [
       "Mobile",
       "Web"
+    ],
+    "features": [
+      "tabs"
     ]
   },
   {
@@ -1787,6 +2099,10 @@
       "Mobile",
       "Web",
       "Desktop"
+    ],
+    "features": [
+      "clock",
+      "time-zone"
     ]
   },
   {
@@ -1806,6 +2122,10 @@
       "Mobile",
       "Desktop",
       "Web"
+    ],
+    "features": [
+      "sliders",
+      "adjust"
     ]
   },
   {
@@ -1826,6 +2146,10 @@
       "Web",
       "Mobile",
       "Desktop"
+    ],
+    "features": [
+      "lettering",
+      "poster"
     ]
   },
   {
@@ -1845,6 +2169,9 @@
       "Web",
       "Mobile",
       "Desktop"
+    ],
+    "features": [
+      "drawing"
     ]
   },
   {
@@ -1865,6 +2192,11 @@
       "Web",
       "Mobile",
       "Desktop"
+    ],
+    "features": [
+      "title",
+      "menu",
+      "collapse"
     ]
   },
   {
@@ -1884,6 +2216,9 @@
       "Mobile",
       "Desktop",
       "Web"
+    ],
+    "features": [
+      "status"
     ]
   },
   {
@@ -1902,6 +2237,9 @@
     "devices": [
       "Mobile",
       "Web"
+    ],
+    "features": [
+      "chat"
     ]
   },
   {
@@ -1920,6 +2258,10 @@
     "devices": [
       "Desktop",
       "Web"
+    ],
+    "features": [
+      "sidebar",
+      "tools"
     ]
   },
   {
@@ -1939,6 +2281,9 @@
       "Mobile",
       "Web",
       "Desktop"
+    ],
+    "features": [
+      "actions"
     ]
   },
   {
@@ -1958,6 +2303,9 @@
       "Mobile",
       "Web",
       "Desktop"
+    ],
+    "features": [
+      "pass"
     ]
   },
   {
@@ -1978,6 +2326,9 @@
       "Desktop",
       "Web",
       "Mobile"
+    ],
+    "features": [
+      "sliders"
     ]
   },
   {
@@ -1995,6 +2346,9 @@
     "devices": [
       "Web",
       "Mobile"
+    ],
+    "features": [
+      "links"
     ]
   },
   {
@@ -2014,6 +2368,9 @@
       "Web",
       "Desktop",
       "Mobile"
+    ],
+    "features": [
+      "drawing"
     ]
   },
   {
@@ -2032,6 +2389,9 @@
       "Web",
       "Desktop",
       "Mobile"
+    ],
+    "features": [
+      "pass"
     ]
   },
   {
@@ -2051,6 +2411,9 @@
       "Mobile",
       "Web",
       "Desktop"
+    ],
+    "features": [
+      "bottom"
     ]
   },
   {
@@ -2073,6 +2436,9 @@
       "Web",
       "Desktop",
       "Mobile"
+    ],
+    "features": [
+      "poster"
     ]
   },
   {
@@ -2092,6 +2458,9 @@
       "Mobile",
       "Web",
       "Desktop"
+    ],
+    "features": [
+      "audio"
     ]
   },
   {
@@ -2110,6 +2479,9 @@
     "devices": [
       "Desktop",
       "Web"
+    ],
+    "features": [
+      "sidebar"
     ]
   },
   {
@@ -2129,6 +2501,9 @@
       "Mobile",
       "Web",
       "Desktop"
+    ],
+    "features": [
+      "switches"
     ]
   },
   {
@@ -2148,6 +2523,9 @@
       "Mobile",
       "Web",
       "Desktop"
+    ],
+    "features": [
+      "sliders"
     ]
   },
   {
@@ -2168,6 +2546,10 @@
       "Web",
       "Mobile",
       "Desktop"
+    ],
+    "features": [
+      "black-hole",
+      "space"
     ]
   },
   {
@@ -2188,6 +2570,10 @@
       "Web",
       "Mobile",
       "Desktop"
+    ],
+    "features": [
+      "lettering",
+      "poster"
     ]
   },
   {
@@ -2207,6 +2593,9 @@
       "Web",
       "Mobile",
       "Desktop"
+    ],
+    "features": [
+      "metal"
     ]
   },
   {
@@ -2224,6 +2613,9 @@
     "size": "350 × 230 · WebGL 1",
     "devices": [
       "Web"
+    ],
+    "features": [
+      "fabric"
     ]
   },
   {
@@ -2240,6 +2632,9 @@
     "size": "720 × 420 · 43–164px",
     "devices": [
       "Desktop"
+    ],
+    "features": [
+      "workspace"
     ]
   },
   {
@@ -2257,6 +2652,9 @@
     "devices": [
       "Mobile",
       "Web"
+    ],
+    "features": [
+      "carousel"
     ]
   },
   {
@@ -2274,6 +2672,10 @@
     "size": "360 × 640 · 44px",
     "devices": [
       "Mobile"
+    ],
+    "features": [
+      "tabs",
+      "bottom"
     ]
   },
   {
@@ -2292,6 +2694,9 @@
       "Mobile",
       "Desktop",
       "Web"
+    ],
+    "features": [
+      "particles"
     ]
   },
   {
@@ -2310,6 +2715,11 @@
     "size": "720 × 420 · 52→42px",
     "devices": [
       "Web"
+    ],
+    "features": [
+      "title",
+      "collapse",
+      "back-to-top"
     ]
   },
   {
@@ -2326,6 +2736,9 @@
     "size": "720 × 420 · Ctrl/⌘ K",
     "devices": [
       "Desktop"
+    ],
+    "features": [
+      "command"
     ]
   },
   {
@@ -2342,6 +2755,9 @@
     "size": "720 × 420 · 32px",
     "devices": [
       "Desktop"
+    ],
+    "features": [
+      "window"
     ]
   },
   {
@@ -2358,6 +2774,9 @@
     "size": "720 × 420 · 500px",
     "devices": [
       "Web"
+    ],
+    "features": [
+      "mega"
     ]
   },
   {
@@ -2374,6 +2793,9 @@
     "size": "720 × 420 · 4 links",
     "devices": [
       "Web"
+    ],
+    "features": [
+      "links"
     ]
   },
   {
@@ -2391,6 +2813,9 @@
     "size": "360 × 640 · 66→162px",
     "devices": [
       "Mobile"
+    ],
+    "features": [
+      "sheet"
     ]
   },
   {
@@ -2408,6 +2833,11 @@
     "size": "360 × 640 · 100→50px",
     "devices": [
       "Mobile"
+    ],
+    "features": [
+      "title",
+      "collapse",
+      "back-to-top"
     ]
   },
   {
@@ -2426,6 +2856,9 @@
       "Mobile",
       "Desktop",
       "Web"
+    ],
+    "features": [
+      "switches"
     ]
   },
   {
@@ -2444,6 +2877,9 @@
       "Mobile",
       "Desktop",
       "Web"
+    ],
+    "features": [
+      "pass"
     ]
   },
   {
@@ -2462,6 +2898,9 @@
     "devices": [
       "Mobile",
       "Web"
+    ],
+    "features": [
+      "carousel"
     ]
   },
   {
@@ -2479,6 +2918,9 @@
     "devices": [
       "Mobile",
       "Web"
+    ],
+    "features": [
+      "actions"
     ]
   },
   {
@@ -2497,6 +2939,10 @@
     "devices": [
       "Desktop",
       "Web"
+    ],
+    "features": [
+      "buttons",
+      "launch"
     ]
   },
   {
@@ -2514,6 +2960,9 @@
     "devices": [
       "Desktop",
       "Web"
+    ],
+    "features": [
+      "clock"
     ]
   },
   {
@@ -2530,6 +2979,9 @@
     "size": "290 × 57 · 7px",
     "devices": [
       "Mobile"
+    ],
+    "features": [
+      "bottom"
     ]
   },
   {
@@ -2547,6 +2999,9 @@
     "devices": [
       "Mobile",
       "Web"
+    ],
+    "features": [
+      "carousel"
     ]
   },
   {
@@ -2565,6 +3020,10 @@
       "Mobile",
       "Desktop",
       "Web"
+    ],
+    "features": [
+      "buttons",
+      "copy"
     ]
   },
   {
@@ -2582,6 +3041,9 @@
     "devices": [
       "Desktop",
       "Web"
+    ],
+    "features": [
+      "sidebar"
     ]
   },
   {
@@ -2600,6 +3062,9 @@
     "devices": [
       "Mobile",
       "Web"
+    ],
+    "features": [
+      "weather"
     ]
   },
   {
@@ -2617,6 +3082,9 @@
     "devices": [
       "Mobile",
       "Web"
+    ],
+    "features": [
+      "menu"
     ]
   },
   {
@@ -2636,6 +3104,9 @@
       "Mobile",
       "Desktop",
       "Web"
+    ],
+    "features": [
+      "picker"
     ]
   },
   {
@@ -2653,6 +3124,10 @@
     "devices": [
       "Mobile",
       "Web"
+    ],
+    "features": [
+      "buttons",
+      "like"
     ]
   },
   {
@@ -2670,6 +3145,9 @@
     "devices": [
       "Mobile",
       "Web"
+    ],
+    "features": [
+      "links"
     ]
   },
   {
@@ -2687,6 +3165,9 @@
     "size": "258px · 24px",
     "devices": [
       "Mobile"
+    ],
+    "features": [
+      "pass"
     ]
   },
   {
@@ -2703,6 +3184,9 @@
     "size": "58px · 12px",
     "devices": [
       "Desktop"
+    ],
+    "features": [
+      "sidebar"
     ]
   },
   {
@@ -2720,6 +3204,9 @@
     "devices": [
       "Mobile",
       "Web"
+    ],
+    "features": [
+      "search"
     ]
   },
   {
@@ -2737,6 +3224,9 @@
     "size": "285px · 24px",
     "devices": [
       "Web"
+    ],
+    "features": [
+      "contact"
     ]
   },
   {
@@ -2753,6 +3243,9 @@
     "size": "260px · 8px",
     "devices": [
       "Mobile"
+    ],
+    "features": [
+      "bottom"
     ]
   },
   {
@@ -2771,6 +3264,10 @@
     "devices": [
       "Desktop",
       "Web"
+    ],
+    "features": [
+      "buttons",
+      "launch"
     ]
   },
   {
@@ -2788,6 +3285,9 @@
     "devices": [
       "Mobile",
       "Web"
+    ],
+    "features": [
+      "cart"
     ]
   },
   {
@@ -2804,6 +3304,10 @@
     "size": "300px · 20px",
     "devices": [
       "Web"
+    ],
+    "features": [
+      "links",
+      "locale"
     ]
   },
   {
@@ -2820,6 +3324,10 @@
     "size": "217px · 12px",
     "devices": [
       "Desktop"
+    ],
+    "features": [
+      "sidebar",
+      "tree"
     ]
   }
 ]

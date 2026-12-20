@@ -5,10 +5,12 @@ import taxonomy from "./taxonomy.json"
 export type Part = keyof typeof taxonomy.parts
 export type Theme = keyof typeof taxonomy.themes
 export type Kind = keyof typeof taxonomy.kinds
-export const { parts, themes, kinds } = taxonomy
+export type Feature = keyof typeof taxonomy.features
+export const { parts, themes, kinds, features } = taxonomy
 
 const views = import.meta.glob<
   ComponentType<{
+    startSignedIn?: boolean
     onSearch?: (query: string) => void
     paused?: boolean
     speed?: number
@@ -30,6 +32,7 @@ export const pieces = registry.map((entry) => {
   const load = views["./pieces/" + entry.id + ".tsx"]
   return {
     ...entry,
+    features: entry.features as Feature[],
     part: entry.part as Part,
     kind: entry.kind as Kind,
     themes: entry.themes as Theme[],

@@ -20,7 +20,7 @@ test("account flows validate demo inputs, reset and never transmit form data", a
   await sample(page, "AirfoldMail").getByText("Send preview").click()
   await sample(page, "TubeMail").getByText("Send link").click()
   await sample(page, "PorticoLogin").getByRole("button", { name: "Sign in" }).click()
-  await sample(page, "PulseLogin").getByText("Play scan").click()
+  await sample(page, "PulseLogin").getByText("Play demo").click()
   const login = sample(page, "NightLogin")
   await login.getByLabel("Show password").click()
   await expect(login.getByLabel("Login password")).toHaveAttribute("type", "text")

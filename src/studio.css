@@ -687,3 +687,80 @@ dialog.pending {
   inset: 48px 0 0;
   height: calc(100% - 48px);
 }
+
+/* Functions stay close to the selected UI part. */
+.featureRow {
+  align-items: start;
+}
+.featureFilters {
+  gap: 6px;
+}
+.featureFilters button {
+  min-height: 34px;
+  height: auto;
+  padding: 5px 10px;
+  gap: 7px;
+  border-radius: 9px;
+  background: var(--surface);
+  border: 1px solid transparent;
+  font-size: 13px;
+  line-height: 1.24;
+  white-space: normal;
+}
+.featureFilters button span {
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  color: var(--sub);
+}
+.featureFilters button[aria-pressed="true"] {
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 9%, var(--base));
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--base));
+}
+.featureFilters button[aria-pressed="true"] span {
+  color: inherit;
+}
+.featureFilters .moreFeatures {
+  border: 1px dashed var(--line);
+  background: transparent;
+  color: var(--text);
+}
+.featureFilters .moreFeatures svg {
+  width: 14px;
+  height: 14px;
+}
+.featureFilters .moreFeatures[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+.featureFilters button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+@media (max-width: 760px) {
+  .featureFilters button {
+    font-size: 12px;
+    min-height: 36px;
+    padding: 5px 8px;
+  }
+}
+@media (max-width: 640px) {
+  .featureFilters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+  .featureFilters .moreFeatures {
+    position: absolute;
+    right: 65px;
+    top: -3px;
+    min-height: 29px;
+    padding: 3px 7px;
+  }
+  .featureFilters button:first-child {
+    min-height: 29px;
+  }
+  .featureFilters button {
+    gap: 5px;
+    max-width: 100%;
+  }
+}

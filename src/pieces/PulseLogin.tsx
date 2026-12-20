@@ -1,8 +1,11 @@
 import { useState, useEffect } from "react"
-import { Fingerprint, Check, RotateCcw, Play } from "lucide-react"
+import { Sparkle, Check, RotateCcw, Play } from "lucide-react"
 
-export default function PulseLogin({ speed = 1 }: { speed?: number } = {}) {
-  const [mode, set] = useState<"idle" | "hold" | "play" | "done">("idle")
+export default function PulseLogin({
+  speed = 1,
+  startSignedIn = false,
+}: { speed?: number; startSignedIn?: boolean } = {}) {
+  const [mode, set] = useState<"idle" | "hold" | "play" | "done">(startSignedIn ? "done" : "idle")
   const active = mode === "hold" || mode === "play"
   const done = mode === "done"
   useEffect(() => {
@@ -24,10 +27,11 @@ export default function PulseLogin({ speed = 1 }: { speed?: number } = {}) {
           style={{ "--duration": 1450 / speed + "ms" } as React.CSSProperties}
         >
           <div className="tiny row">
-            <Fingerprint />
+            <Sparkle />
             Pulse ID · Simulation
           </div>
           <button
+            type="button"
             className="reader"
             aria-label="Hold to sign in"
             aria-disabled={done || mode === "play"}
@@ -59,32 +63,54 @@ export default function PulseLogin({ speed = 1 }: { speed?: number } = {}) {
               strokeWidth="2.8"
               strokeLinecap="round"
             >
-              <circle cx="100" cy="100" r="96" opacity=".2" />
+              <circle cx="100" cy="100" r="95" strokeWidth="1" opacity=".36" />
+              <circle
+                cx="100"
+                cy="100"
+                r="89"
+                pathLength="120"
+                strokeDasharray=".11 1.89"
+                strokeWidth="2.5"
+                opacity=".54"
+              />
               <circle
                 className="meter"
                 cx="100"
                 cy="100"
-                r="96"
+                r="95"
                 pathLength="1"
                 transform="rotate(-90 100 100)"
               />
-              <g className="print" transform="rotate(23)">
-                {Array.from({ length: 10 }, (_, i) => (
-                  <path
-                    key={i}
-                    d={`M${46 + i * 5.6} ${115 + i * 6 - i * i * 0.46} Q${46 + i * 5.6} 115 ${46 + i * 5.6} 88 a${54 - i * 5.6} ${54 - i * 5.6} 0 0 1 ${108 - i * 11.2} 0 q0 ${14 + i * 2.5} 10 ${29 + i * 4.3}`}
-                    strokeDasharray={i % 3 === 0 ? "46 6 200" : "128 7 120"}
-                  />
-                ))}
+              <g className="drift">
+                <g className="iris">
+                  {Array.from({ length: 28 }, (_, i) => (
+                    <ellipse
+                      key={i}
+                      cx="100"
+                      cy="100"
+                      rx={66 + i * 0.26}
+                      ry={30 + i * 0.23}
+                      transform={"rotate(" + i * 6.43 + " 100 100)"}
+                      stroke={i % 3 === 0 ? "#acfff7" : i % 3 === 1 ? "#72edff" : "#8c9cff"}
+                      strokeWidth={i % 7 === 0 ? 1.55 : 1.02}
+                      opacity={i % 7 === 0 ? 0.95 : 0.69}
+                    />
+                  ))}
+                </g>
               </g>
             </svg>
-            <i />
-            {done && <Check />}
+            <span className="seed" aria-hidden="true">
+              {done ? <Check /> : <Sparkle fill="currentColor" />}
+            </span>
           </button>
           <b role="status">
-            {done ? "Signed in" : active ? "Reading pattern…" : "Hold to sign in"}
+            {done ? "Signed in" : active ? "Gathering light…" : "Hold to sign in"}
           </b>
-          <button className="replay" onClick={() => set(mode === "idle" ? "play" : "idle")}>
+          <button
+            type="button"
+            className="replay"
+            onClick={() => set(mode === "idle" ? "play" : "idle")}
+          >
             {done ? (
               <>
                 <RotateCcw />
@@ -95,7 +121,7 @@ export default function PulseLogin({ speed = 1 }: { speed?: number } = {}) {
             ) : (
               <>
                 <Play />
-                Play scan
+                Play demo
               </>
             )}
           </button>
@@ -117,26 +143,32 @@ export default function PulseLogin({ speed = 1 }: { speed?: number } = {}) {
   & .spread{display:flex;align-items:center;justify-content:space-between;gap:.6em}
   & .tiny{font:600 .74em/1.25 ui-monospace,monospace;letter-spacing:.09em;text-transform:uppercase}
 
-color:#76ffe4;background:radial-gradient(ellipse at 50% 41%,#114141,#061419 55%,#02070a);
-& .scene{background:radial-gradient(#8fffe526 .05em,transparent .06em) center / 1em 1em}
-& .console{display:grid;justify-items:center;gap:.7em}
-& .reader{font-size:1em;position:relative;touch-action:none;user-select:none;overflow:hidden;width:13em;height:13em;border-radius:50%;box-shadow:0 0 3em #03ffd025,inset 0 0 3em #00f9ff26;background:#082624}
-& .reader svg{width:100%;height:100%;filter:drop-shadow(0 0 .22em #18ffb9)}
-& .reader .lucide{position:absolute;width:5em;height:5em}
-& .meter{stroke-dasharray:1;stroke-dashoffset:1;stroke:#fff}
-& [data-active=true] .meter{animation:fgPulseRead var(--duration) linear forwards}
-& .reader i{position:absolute;width:100%;height:.2em;background:white;box-shadow:0 0 .5em .15em #26ffcf,0 0 2em .6em #2affef;top:-2em}
-& [data-active=true] i{animation:fgPulseBeam var(--duration) ease-in-out}
-& .print{transform-origin:center;transition:scale calc(.45s / var(--fg-rate,1)),opacity .3s}
-& [data-mode=done] .print{scale:.1;opacity:0}
-& [data-mode=done] .meter{stroke-dashoffset:0}
-& b{font-size:1.35em;letter-spacing:-.04em;color:white}
-& .replay{font-size:.85em;padding:.7em 1.2em;border:1px solid #4eddbc65;border-radius:2em;background:#082624}
 
+color:#ace7ff;background:radial-gradient(ellipse at 50% 40%,#212f68,transparent 62%),linear-gradient(145deg,#0c152c,#060918 58%,#0d1634);
+& .scene{overflow:hidden;background:radial-gradient(#aecfff23 .044em,transparent .06em) center/1.55em 1.55em}
+& .console{display:grid;justify-items:center;gap:.68em}
+& .reader{position:relative;touch-action:none;user-select:none;-webkit-touch-callout:none;width:13.1em;height:13.1em;border-radius:50%;background:radial-gradient(circle,#24318b 2%,#09112b 40%,#243d6a70 65%,#090c29 70%);box-shadow:inset 0 .06em .13em #d5f4ff77,0 0 3em #438aff26,0 .6em 1.5em #0108228a}
+& .reader>svg{width:100%;height:100%;filter:drop-shadow(0 0 .24em #42aeff)}
+& .meter{stroke-dasharray:1;stroke-dashoffset:1;stroke:#b7ffff;opacity:0}
+& [data-active=true] .meter{opacity:1;animation:fgPulseRead var(--duration) linear forwards}
+& .iris{transform-origin:center;transition:scale calc(.42s / var(--fg-rate,1)),opacity calc(.3s / var(--fg-rate,1))}
+& .drift{transform-origin:center;animation:fgPulseDrift calc(18s / var(--fg-rate,1)) linear infinite}
+& [data-active=true] .iris{animation:fgPulseFold var(--duration) ease-in-out forwards}
+& .seed{position:absolute;display:grid;place-items:center;width:3.35em;aspect-ratio:1;border-radius:50%;color:#edffff;background:radial-gradient(circle at 38% 22%,#c4fdff,#528cff 34%,#4e36ba 68%,#987bff);box-shadow:inset 0 0 .35em #bfefff,0 0 1.5em #5a9dff;transition:transform calc(.45s / var(--fg-rate,1)) cubic-bezier(.2,1.6,.4,1)}
+& .seed .lucide{width:1.6em;height:1.6em}
+& [data-active=true] .seed{animation:fgPulseCharge var(--duration) ease-in-out forwards}
+& [data-mode=done] .iris{scale:.45;opacity:0;animation:none}
+& [data-mode=done] .meter{stroke-dashoffset:0;stroke:#66f7e8;opacity:1}
+& [data-mode=done] .seed{transform:scale(1.92);background:#85fbe7;color:#07192a;box-shadow:0 0 2em #31e6ea85}
+& b{font-size:1.35em;letter-spacing:-.04em;color:white}
+& .replay{font-size:.85em;padding:.7em 1.3em;border:1px solid #8abaff54;border-radius:2em;background:#1d2754}
 }
 @media(prefers-reduced-motion:reduce){.fg-pulselogin *{animation:none!important;transition:none!important}}
 @keyframes fgPulseRead{to{stroke-dashoffset:0}}
-@keyframes fgPulseBeam{50%{top:100%}100%{top:0}}`}</style>
+@keyframes fgPulseDrift{to{transform:rotate(360deg)}}
+@keyframes fgPulseFold{38%{transform:scale(1.12) rotate(42deg)}88%,100%{transform:scale(.36) rotate(218deg);opacity:.15}}
+@keyframes fgPulseCharge{40%{transform:scale(.72)}85%,100%{transform:scale(1.62);filter:brightness(1.25)}}
+`}</style>
     </div>
   )
 }

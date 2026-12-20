@@ -1,9 +1,9 @@
 import { useState } from "react"
 import { Eye, EyeOff, ArrowRight, AtSign, KeyRound, Orbit, Check } from "lucide-react"
 
-export default function NightLogin() {
+export default function NightLogin({ startSignedIn = false }: { startSignedIn?: boolean } = {}) {
   const [show, reveal] = useState(false),
-    [done, enter] = useState(false)
+    [done, enter] = useState(startSignedIn)
   return (
     <div className="fg-nightlogin">
       <div className="scene">
