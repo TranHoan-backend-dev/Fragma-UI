@@ -298,6 +298,13 @@ export function InfoPage({ name, vi }: { name: PageName; vi: boolean }) {
           ),
         )}
         {block(
+          t("Traffic analytics", "Thống kê lượt truy cập"),
+          t(
+            "On fragmaui.io.vn, Vercel Web Analytics measures visits and page views without cookies. Fragma UI removes URL query parameters and fragments from the page URLs it reports. Text entered in demos and generated prompts are not sent to Web Analytics.",
+            "Trên fragmaui.io.vn, Vercel Web Analytics đo lượt truy cập và lượt xem trang mà không dùng cookie. Fragma UI bỏ tham số truy vấn và phần sau dấu # khỏi địa chỉ trang được gửi. Nội dung nhập trong bản thử và prompt đã tạo không được gửi đến Web Analytics.",
+          ),
+        )}
+        {block(
           t("Hosting and external services", "Lưu trữ và dịch vụ bên ngoài"),
           t(
             "Vercel serves the site and receives request data such as your IP address and requested URL. The repository counter uses a server request to GitHub. Opening the author dialog loads an avatar from GitHub. Links to other sites, including the feedback form, follow those sites’ own policies.",

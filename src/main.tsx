@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from "react"
 import { createRoot } from "react-dom/client"
+import { Analytics } from "@vercel/analytics/react"
 import {
   TreePine,
   Bookmark,
@@ -810,4 +811,18 @@ function App() {
     </div>
   )
 }
-createRoot(document.getElementById("root")!).render(<App />)
+createRoot(document.getElementById("root")!).render(
+  <>
+    <App />
+    {import.meta.env.PROD && location.origin === "https://fragmaui.io.vn" && (
+      <Analytics
+        beforeSend={(event) => {
+          const url = new URL(event.url)
+          url.search = ""
+          url.hash = ""
+          return { ...event, url: url.href }
+        }}
+      />
+    )}
+  </>,
+)
