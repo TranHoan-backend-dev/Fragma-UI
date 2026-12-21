@@ -2,11 +2,14 @@ import { build } from "vite"
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs"
 
 function embed(path) {
-  const mime = path.endsWith(".svg") ? "image/svg+xml" : "image/webp"
+  const mime = path.endsWith(".svg") ? "image/svg+xml" : "image/" + path.split(".").pop()
   return "data:" + mime + ";base64," + readFileSync("public" + path, "base64")
 }
 function images(text) {
-  return text.replace(/\/images\/[\w-]+\.webp|\/mark\.svg/g, embed)
+  return text.replace(
+    /\/images\/[\w-]+\.webp|\/mark\.svg|\/(?:favicon|apple-touch-icon)\.png/g,
+    embed,
+  )
 }
 const result = await build({
   plugins: [

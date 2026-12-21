@@ -62,6 +62,7 @@ test("Static pages match the sitemap and have unique metadata", () => {
     const html = readFileSync("dist" + new URL(url).pathname + "index.html", "utf8")
     expect(html).toContain('rel="canonical" href="' + url + '"')
     expect(html).toContain('property="og:url" content="' + url + '"')
+    expect(html).toContain('rel="icon" type="image/png" sizes="96x96" href="/favicon.png"')
     expect(html).toContain("<h1>")
     titles.add(html.match(/<title>(.*?)<\/title>/)![1])
     descriptions.add(html.match(/<meta name="description" content="([^"]+)"/)![1])
@@ -74,6 +75,11 @@ test("Offline footer pages remain available without the network", async ({ page 
   test.skip(!existsSync(file), "Build offline first")
   await page.context().setOffline(true)
   await page.goto(pathToFileURL(file).href)
+  await expect(page.locator('link[rel="icon"]')).toHaveAttribute("href", /^data:image\/png;base64,/)
+  await expect(page.locator('link[rel="apple-touch-icon"]')).toHaveAttribute(
+    "href",
+    /^data:image\/png;base64,/,
+  )
   const foot = page.locator(".siteFoot")
   await foot.getByText("About Fragma UI").click()
   await expect(page.locator(".readingPage h1")).toHaveText("About Fragma UI")
