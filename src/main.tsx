@@ -238,7 +238,32 @@ function Inspector({
     </dialog>
   )
 }
+// Choose the discovery order once per page load. Keep the registry order for filters and saved items.
+function mixGallery() {
+  const remaining = pieces.slice()
+  for (let i = remaining.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1))
+    ;[remaining[i], remaining[j]] = [remaining[j], remaining[i]]
+  }
+
+  const mixed: Piece[] = []
+  while (remaining.length) {
+    const recent = mixed.slice(-2)
+    const differentTheme = (piece: Piece) =>
+      (mixed.length >= 3 || !piece.themes.includes("christmas")) &&
+      recent.every((other) => other.themes[0] !== piece.themes[0])
+    // Prefer a different UI section too, while there are enough choices.
+    let index = remaining.findIndex(
+      (piece) => differentTheme(piece) && recent.every((other) => other.part !== piece.part),
+    )
+    if (index < 0) index = remaining.findIndex(differentTheme)
+    mixed.push(remaining.splice(Math.max(0, index), 1)[0])
+  }
+  return mixed
+}
+
 function App() {
+  const [discovery] = useState(mixGallery)
   const [lang, localize] = useStored<Language>("fragma.lang", "en")
   const [light, theme] = useStored("fragma.light", false)
   const [saved, save] = useStored<string[]>("fragma.saved", [])
@@ -374,7 +399,8 @@ function App() {
   const buttonQuery = ["button", "buttons", "butom", "nut bam"].includes(normalized)
   const words = normalized.split(/\s+/)
   const active = !!(part || style || color || device || technology || query)
-  const candidates = pieces.filter(
+  const collection = active || onlySaved ? pieces : discovery
+  const candidates = collection.filter(
     (p) =>
       (!technology ||
         (technology === "rust" ? p.rust : technology === "webgl" ? p.webgl : p.cssOnly)) &&

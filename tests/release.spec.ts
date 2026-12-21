@@ -1,18 +1,51 @@
 import { test, expect } from "@playwright/test"
 import { readFileSync } from "node:fs"
 
+test("All mixes themes on reload and restores the same order after filtering", async ({ page }) => {
+  const registry: { id: string; part: string; themes: string[] }[] = JSON.parse(
+    readFileSync("src/registry.json", "utf8"),
+  )
+  const cards = page.locator("article[data-piece]")
+  const order = () => cards.evaluateAll((items) => items.map((item) => item.dataset.piece))
+  await page.goto("/")
+  await expect(cards).toHaveCount(registry.length)
+  const initial = await order()
+  const themes = page.locator(".themeFilters")
+  await themes.getByText("Christmas", { exact: true }).click()
+  await expect(cards).toHaveCount(15)
+  const christmas = await order()
+  await page.reload()
+  await expect(cards).toHaveCount(15)
+  expect(await order()).toEqual(christmas)
+  await themes.getByText("All", { exact: true }).click()
+  await expect(cards).toHaveCount(registry.length)
+  const mixed = await order()
+  expect(mixed).not.toEqual(initial)
+  expect(new Set(mixed).size).toBe(registry.length)
+  const first = registry.filter((item) => mixed.slice(0, 3).includes(item.id))
+  expect(new Set(first.map((item) => item.part)).size).toBe(3)
+  expect(new Set(first.map((item) => item.themes[0])).size).toBe(3)
+  expect(mixed.slice(0, 3).some((id) => christmas.includes(id))).toBe(false)
+  await themes.getByText("Christmas", { exact: true }).click()
+  await themes.getByText("All", { exact: true }).click()
+  await page.locator(".locale").click()
+  expect(await order()).toEqual(mixed)
+})
+
 test("previews defer offscreen modules and fetch source on inspection", async ({ page }) => {
   const files: string[] = []
   page.on("request", (r) => {
     if (r.url().includes("/src/pieces/")) files.push(r.url())
   })
   await page.goto("/")
-  await expect(page.locator(".fg-midnightexpress")).toBeVisible()
+  const cards = page.locator("article[data-piece]")
+  await expect(cards.first().locator(".demo > div")).toBeVisible()
+  const id = await cards.last().getAttribute("data-piece")
   expect(files.length).toBeLessThan(25)
-  expect(files.some((f) => f.includes("?raw") || f.includes("SegmentTabs"))).toBe(false)
-  await page.locator('[data-piece="SegmentTabs"] .title').click()
-  await expect(page.locator("dialog .fg-segmenttabs")).toBeVisible()
-  expect(files.some((f) => f.includes("SegmentTabs.tsx?raw"))).toBe(true)
+  expect(files.some((f) => f.includes("?raw") || f.includes("/" + id + ".tsx"))).toBe(false)
+  await cards.last().locator(".title").click()
+  await expect(page.locator("dialog .demo > div")).toBeVisible()
+  await expect.poll(() => files.some((f) => f.includes(id + ".tsx?raw"))).toBe(true)
 })
 
 test("technology choices combine with platform, search and category filters", async ({ page }) => {
