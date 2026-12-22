@@ -1,51 +1,51 @@
-# OTP demo actions
+# Các hành động demo OTP
 
-## Introduction
+## Giới thiệu
 
-`OtpDemoActions` is the shared action row for one-time-code demonstrations. It
-keeps Play, Cancel, Restart, Resend, and optional manual verification behavior
-consistent while leaving each demo's code-entry design and visual theme intact.
+`OtpDemoActions` là hàng nút dùng chung cho các demo mã OTP. Component thống
+nhất hành vi Phát, Hủy, Khởi động lại, Gửi lại và tùy chọn Xác minh thủ công,
+đồng thời giữ nguyên thiết kế ô nhập mã và giao diện riêng của từng demo.
 
-## Anatomy
+## Cấu trúc
 
-- An `.actions11` wrapper containing the available actions.
-- A primary `.go11` action that changes between Play demo, Cancel, and Restart.
-- An optional `.verify11` action for demos that require manual verification.
-- An optional `.resend11` action that resets the demo with its next sample.
+- Wrapper `.actions11` chứa các nút khả dụng.
+- Nút chính `.go11` thay đổi giữa Phát demo, Hủy và Khởi động lại.
+- Nút `.verify11` tùy chọn dành cho demo cần xác minh thủ công.
+- Nút `.resend11` tùy chọn đặt lại demo và chuyển sang mã mẫu tiếp theo.
 
-The class names are retained for existing demo styles.
+Các class được giữ nguyên để tương thích với style hiện có của demo.
 
 ## Props
 
-| Prop             | Definition                                                                     |
-| ---------------- | ------------------------------------------------------------------------------ |
-| `done`           | Whether the demo has succeeded; shows Restart instead of the active actions.   |
-| `playing`        | Whether the demo animation is running; changes Play demo to Cancel.            |
-| `reset`          | Callback invoked with no argument to reset, or `true` when Resend is selected. |
-| `play`           | Callback that starts the demo playback.                                        |
-| `onVerify`       | Optional manual verification callback. Omitting it hides Verify.               |
-| `verifyDisabled` | Disables Verify while true. Defaults to `false`.                               |
-| `showResend`     | Shows Resend while the demo is unfinished. Defaults to `true`.                 |
+| Prop             | Định nghĩa                                                                                                   |
+| ---------------- | ------------------------------------------------------------------------------------------------------------ |
+| `done`           | Cho biết demo đã thành công hay chưa; khi hoàn tất, hiển thị Khởi động lại thay cho các hành động đang chạy. |
+| `playing`        | Cho biết animation demo đang chạy; đổi Phát demo thành Hủy.                                                  |
+| `reset`          | Callback được gọi không tham số để đặt lại, hoặc nhận `true` khi chọn Gửi lại.                               |
+| `play`           | Callback bắt đầu phát demo mẫu.                                                                              |
+| `onVerify`       | Callback xác minh thủ công tùy chọn. Nếu không truyền, nút Xác minh bị ẩn.                                   |
+| `verifyDisabled` | Vô hiệu hóa nút Xác minh khi là `true`. Mặc định là `false`.                                                 |
+| `showResend`     | Hiển thị nút Gửi lại khi demo chưa hoàn tất. Mặc định là `true`.                                             |
 
-## Actions
+## Hành động
 
-| Action    | Meaning                                                         |
-| --------- | --------------------------------------------------------------- |
-| Play demo | Calls `play` to start the sample interaction.                   |
-| Cancel    | Calls `reset()` to stop playback and return to the idle state.  |
-| Restart   | Calls `reset()` after completion.                               |
-| Resend    | Calls `reset(true)` to reset and request the next local sample. |
-| Verify    | Calls `onVerify`; only rendered when that prop is supplied.     |
+| Hành động     | Ý nghĩa                                                         |
+| ------------- | --------------------------------------------------------------- |
+| Phát demo     | Gọi `play` để bắt đầu tương tác mẫu.                            |
+| Hủy           | Gọi `reset()` để dừng phát và đưa demo về trạng thái ban đầu.   |
+| Khởi động lại | Gọi `reset()` sau khi demo hoàn tất.                            |
+| Gửi lại       | Gọi `reset(true)` để đặt lại và yêu cầu mã mẫu local tiếp theo. |
+| Xác minh      | Gọi `onVerify`; chỉ hiển thị nếu prop này được truyền.          |
 
-## Usage examples
+## Ví dụ sử dụng
 
-### Play, cancel, restart, and resend
+### Phát, hủy, khởi động lại và gửi lại mã
 
 ```tsx
 <OtpDemoActions done={done} playing={playing} reset={reset} play={play} />
 ```
 
-### Manual verification, disabled during playback
+### Xác minh thủ công, vô hiệu hóa trong lúc phát
 
 ```tsx
 <OtpDemoActions
@@ -58,7 +58,7 @@ The class names are retained for existing demo styles.
 />
 ```
 
-### Hide resend
+### Ẩn nút gửi lại
 
 ```tsx
 <OtpDemoActions
@@ -70,6 +70,5 @@ The class names are retained for existing demo styles.
 />
 ```
 
-`done` controls the completed state, `playing` controls the active playback
-state, and each action above demonstrates the corresponding callback/optional
-prop combination.
+`done` điều khiển trạng thái hoàn tất, `playing` điều khiển trạng thái phát và
+các ví dụ trên minh họa callback/tùy chọn tương ứng với từng hành động.

@@ -1,34 +1,35 @@
-# Demo frame
+# Khung demo
 
-## Introduction
+## Giới thiệu
 
-`DemoFrame` provides the shared size-container boundary used by responsive,
-isolated demos. It keeps the established root layout defaults in one place;
-additional root styles can still be passed through `style` or CSS classes.
+`DemoFrame` cung cấp ranh giới container theo kích thước dùng chung cho các demo
+responsive và cô lập. Component gom các thiết lập bố cục root mặc định; có thể
+ghi đè hoặc bổ sung style bằng prop `style` và class CSS.
 
-## Anatomy
+## Cấu trúc
 
-- A single `div.fg-demo-frame` root.
-- Caller-provided classes are appended to the shared class.
-- Root layout defaults can be overridden with the `style` prop.
-- Standard `HTMLAttributes<HTMLDivElement>` are forwarded to the root.
+- Phần tử root `div.fg-demo-frame`.
+- Các class do bên gọi truyền vào được nối thêm.
+- Có thể ghi đè thiết lập bố cục root bằng prop `style`.
+- Các thuộc tính tiêu chuẩn của `HTMLAttributes<HTMLDivElement>` được chuyển
+  tiếp đến root.
 
 ## Props
 
-| Prop                | Definition                                                               |
-| ------------------- | ------------------------------------------------------------------------ |
-| `className`         | Optional extra class names, appended to `fg-demo-frame`.                 |
-| `style`             | Optional inline styles merged over the shared root defaults.             |
-| HTML div attributes | Standard attributes such as `id`, `title`, `aria-*`, and event handlers. |
+| Prop                      | Định nghĩa                                                                  |
+| ------------------------- | --------------------------------------------------------------------------- |
+| `className`               | Các class bổ sung tùy chọn, được nối sau `fg-demo-frame`.                   |
+| `style`                   | Style inline tùy chọn, được gộp và ưu tiên hơn thiết lập mặc định của root. |
+| Các thuộc tính `div` khác | Thuộc tính tiêu chuẩn như `id`, `title`, `aria-*` và event handler.         |
 
-## Actions
+## Hành động
 
-The frame has no interactive actions. DOM events passed as HTML div attributes
-are forwarded to the root.
+Khung không có hành động tương tác. Các sự kiện DOM truyền qua thuộc tính của
+`div` được chuyển tiếp đến root.
 
-## Usage examples
+## Ví dụ sử dụng
 
-### Default responsive frame
+### Khung responsive mặc định
 
 ```tsx
 <DemoFrame className="fg-example">
@@ -36,7 +37,7 @@ are forwarded to the root.
 </DemoFrame>
 ```
 
-### Override a default and attach an event
+### Ghi đè thiết lập và gắn sự kiện
 
 ```tsx
 <DemoFrame

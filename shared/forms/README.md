@@ -1,6 +1,6 @@
-# Shared form components
+# Các component form dùng chung
 
-Each form primitive has its own implementation and README:
+Mỗi primitive form có phần triển khai và README riêng:
 
 - [`DemoFormCard`](./DemoFormCard/README.md)
 - [`DemoFormField`](./DemoFormField/README.md)

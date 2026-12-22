@@ -1,44 +1,45 @@
 # DemoFormStack
 
-## Introduction
+## Giới thiệu
 
-`DemoFormStack` is a vertical content wrapper used by multi-step forms and
-confirmation states. It preserves the `stack` class used by existing demos.
+`DemoFormStack` là wrapper nội dung theo chiều dọc, dùng trong các form nhiều
+bước và trạng thái xác nhận. Component giữ class `stack` được các demo hiện có
+sử dụng.
 
-## Anatomy
+## Cấu trúc
 
-- A native `div` with the base class `stack`.
-- Caller-provided classes are appended to the base class.
-- Children and standard div attributes are forwarded.
+- Phần tử `div` HTML có class nền `stack`.
+- Các class do bên gọi truyền vào được nối thêm sau class nền.
+- Nội dung con và thuộc tính tiêu chuẩn của `div` được chuyển tiếp.
 
 ## Props
 
-| Prop                 | Definition                                                                               |
-| -------------------- | ---------------------------------------------------------------------------------------- |
-| `children`           | Content rendered in the stack.                                                           |
-| `className`          | Optional extra classes, appended to `stack`.                                             |
-| Other div attributes | Standard `HTMLAttributes<HTMLDivElement>`, including `id`, `aria-*`, and event handlers. |
+| Prop                      | Định nghĩa                                                                                       |
+| ------------------------- | ------------------------------------------------------------------------------------------------ |
+| `children`                | Nội dung hiển thị trong stack.                                                                   |
+| `className`               | Các class bổ sung tùy chọn, được nối sau `stack`.                                                |
+| Các thuộc tính `div` khác | Thuộc tính tiêu chuẩn của `HTMLAttributes<HTMLDivElement>`, gồm `id`, `aria-*` và event handler. |
 
-## Actions
+## Hành động
 
-No actions are built in. Native event handlers passed as props are forwarded to
-the wrapper.
+Component không có hành động tích hợp. Event handler HTML được truyền qua props
+sẽ được chuyển tiếp đến wrapper.
 
-## Usage examples
+## Ví dụ sử dụng
 
-### Basic stack
+### Stack cơ bản
 
 ```tsx
 <DemoFormStack>
-  <h2>Create account</h2>
-  <input aria-label="Name" />
+  <h2>Tạo tài khoản</h2>
+  <input aria-label="Tên" />
 </DemoFormStack>
 ```
 
-### Add layout classes and a native event handler
+### Bổ sung class bố cục và event handler
 
 ```tsx
 <DemoFormStack className="confirmation" onAnimationEnd={handleAnimationEnd}>
-  <p role="status">Account ready</p>
+  <p role="status">Tài khoản đã sẵn sàng</p>
 </DemoFormStack>
 ```

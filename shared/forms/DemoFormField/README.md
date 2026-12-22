@@ -1,34 +1,34 @@
 # DemoFormField
 
-## Introduction
+## Giới thiệu
 
-`DemoFormField` provides the semantic label wrapper shared by demo forms. It
-retains the established `field` class hook, so individual screens can continue
-to define their own field visuals.
+`DemoFormField` cung cấp wrapper nhãn có ngữ nghĩa dùng chung cho các form demo.
+Component giữ class `field` để mỗi màn hình có thể tiếp tục định nghĩa giao
+diện trường nhập theo chủ đề riêng.
 
-## Anatomy
+## Cấu trúc
 
-- A native `<label>` with the base class `field`.
-- Caller-provided classes are appended.
-- Nested controls remain associated with the label.
+- Phần tử `<label>` HTML có class nền `field`.
+- Các class do bên gọi truyền vào được nối thêm.
+- Các control lồng bên trong vẫn được liên kết ngữ nghĩa với nhãn.
 
 ## Props
 
-| Prop                   | Definition                                                                                           |
-| ---------------------- | ---------------------------------------------------------------------------------------------------- |
-| `children`             | Label text and/or nested form controls.                                                              |
-| `className`            | Optional extra classes, appended to `field`.                                                         |
-| Other label attributes | Standard `LabelHTMLAttributes<HTMLLabelElement>`, including `htmlFor`, `aria-*`, and event handlers. |
+| Prop                     | Định nghĩa                                                                                                   |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------ |
+| `children`               | Nội dung nhãn và/hoặc control form lồng bên trong.                                                           |
+| `className`              | Các class bổ sung tùy chọn, được nối sau `field`.                                                            |
+| Các thuộc tính nhãn khác | Thuộc tính tiêu chuẩn của `LabelHTMLAttributes<HTMLLabelElement>`, gồm `htmlFor`, `aria-*` và event handler. |
 
-## Actions
+## Hành động
 
-There are no component-specific actions. Clicking the label follows native
-label behavior and focuses its associated nested or referenced form control.
-Native event handlers are forwarded to the label.
+Component không có hành động riêng. Khi bấm nhãn, trình duyệt thực hiện hành vi
+HTML mặc định và focus vào control được lồng bên trong hoặc được tham chiếu.
+Các event handler HTML được chuyển tiếp đến phần tử nhãn.
 
-## Usage examples
+## Ví dụ sử dụng
 
-### Label with a nested input
+### Nhãn có input lồng bên trong
 
 ```tsx
 <DemoFormField>
@@ -37,7 +37,7 @@ Native event handlers are forwarded to the label.
 </DemoFormField>
 ```
 
-### Add a class and input handler
+### Bổ sung class và handler cho input
 
 ```tsx
 <DemoFormField className="email-field">

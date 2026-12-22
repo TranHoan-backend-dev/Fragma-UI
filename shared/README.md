@@ -1,18 +1,17 @@
-# Shared demo components
+# Các component dùng chung cho demo
 
-Reusable UI and state helpers extracted from `src/pieces`. Each package keeps
-its implementation and usage guide together:
+Các tiện ích giao diện và trạng thái được tách từ `src/pieces`. Mỗi package
+được tổ chức cùng phần triển khai và hướng dẫn sử dụng:
 
-| Package       | Shared module                                    | Used by                                    |
+| Package       | Module dùng chung                                | Component sử dụng                          |
 | ------------- | ------------------------------------------------ | ------------------------------------------ |
 | `clipboard/`  | `useClipboard`                                   | `CopyLink`, `CarbonCopy`                   |
 | `footers/`    | `FooterLinks`                                    | `ContactFooter`, `LocaleFooter`            |
 | `forms/`      | `DemoFormCard`, `DemoFormStack`, `DemoFormField` | `SeedSignup`, `VaultReset`, `PostmarkLink` |
 | `headers/`    | `HeaderMenuToggle`                               | `NovaHeader`, `IndexHeader`                |
 | `inbox/`      | `InboxHeader`                                    | `DriftInbox`, `DispatchInbox`              |
-| `layout/`     | `DemoFrame`                                      | OTP demos                                  |
-| `navigation/` | `useDemoSelection`                               | Tabs and navigation rails                  |
-| `otp/`        | `OtpDemoActions`                                 | OTP demos                                  |
+| `layout/`     | `DemoFrame`                                      | Các demo OTP                               |
+| `navigation/` | `useDemoSelection`                               | Các tab và thanh điều hướng                |
+| `otp/`        | `OtpDemoActions`                                 | Các demo OTP                               |
 
-Read each package's `README.md` for anatomy, prop definitions, actions, and
-usage examples.
+README trong từng package trình bày cấu trúc, props, hành động và ví dụ sử dụng.

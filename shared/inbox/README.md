@@ -1,48 +1,48 @@
-# Inbox header
+# Header hộp thư
 
-## Introduction
+## Giới thiệu
 
-`InboxHeader` shares the common title/count/action row used by inbox demos. The
-caller supplies any filter, undo, or other action as children.
+`InboxHeader` dùng chung hàng tiêu đề, số lượng và hành động cho các demo inbox.
+Bên gọi truyền các nút lọc, hoàn tác hoặc hành động khác vào component.
 
-## Anatomy
+## Cấu trúc
 
-- A `div.fg-shared-inbox-header` wrapper.
-- A strong title, with an optional count appended as ` · count`.
-- Optional action content rendered after the title.
+- Wrapper `div.fg-shared-inbox-header`.
+- Tiêu đề in đậm, có thể nối thêm số lượng.
+- Nội dung hành động tùy chọn hiển thị sau tiêu đề.
 
 ## Props
 
-| Prop        | Definition                                                                 |
-| ----------- | -------------------------------------------------------------------------- |
-| `title`     | Inbox heading content; text, icons, or other React nodes are supported.    |
-| `count`     | Optional numeric count appended to the title. A count of `0` is displayed. |
-| `children`  | Optional action controls.                                                  |
-| `className` | Optional class appended to the shared wrapper class.                       |
+| Prop        | Định nghĩa                                                                                |
+| ----------- | ----------------------------------------------------------------------------------------- |
+| `title`     | Nội dung tiêu đề; hỗ trợ văn bản, biểu tượng hoặc node React khác.                        |
+| `count`     | Số lượng tùy chọn nối sau tiêu đề theo dạng ` · số_lượng`. Giá trị `0` vẫn được hiển thị. |
+| `children`  | Các control hành động tùy chọn.                                                           |
+| `className` | Class tùy chọn được nối vào class của wrapper dùng chung.                                 |
 
-## Actions
+## Hành động
 
-The header itself has no built-in actions. Child controls retain their supplied
-behavior and are rendered unchanged.
+Header không có hành động tích hợp. Các control con giữ nguyên hành vi do bên
+gọi định nghĩa và được render như nội dung truyền vào.
 
-## Usage examples
+## Ví dụ sử dụng
 
-### Count and undo action
+### Hiển thị số lượng và nút hoàn tác
 
 ```tsx
-<InboxHeader title="Inbox" count={unreadCount}>
-  <button onClick={undo}>Undo</button>
+<InboxHeader title="Hộp thư đến" count={unreadCount}>
+  <button onClick={undo}>Hoàn tác</button>
 </InboxHeader>
 ```
 
-### Unread filter with a zero count
+### Bộ lọc chưa đọc với số lượng bằng 0
 
 ```tsx
 <InboxHeader title="Mailroom" count={0} className="spread">
   <button aria-pressed={unreadOnly} onClick={() => setUnreadOnly(!unreadOnly)}>
-    Unread
+    Chưa đọc
   </button>
 </InboxHeader>
 ```
 
-The examples cover all props and demonstrate that actions remain caller-owned.
+Ví dụ bao gồm mọi prop; hành vi của các nút do bên gọi quản lý.

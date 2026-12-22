@@ -1,42 +1,42 @@
 # DemoFormCard
 
-## Introduction
+## Giới thiệu
 
-`DemoFormCard` is the shared outer card wrapper for form-style demos. It keeps
-the established `box` styling hook while allowing each demo to add its own
-classes and theme.
+`DemoFormCard` là wrapper card dùng chung bên ngoài các demo dạng form.
+Component giữ lại class `box` để tương thích với style hiện có, đồng thời cho
+phép mỗi demo bổ sung class và chủ đề giao diện riêng.
 
-## Anatomy
+## Cấu trúc
 
-- A native `div` with the base class `box`.
-- Caller-provided classes are appended to the base class.
-- Standard div attributes and children are forwarded.
+- Phần tử `div` HTML có class nền `box`.
+- Các class do bên gọi truyền vào được nối thêm sau class nền.
+- Các thuộc tính tiêu chuẩn của `div` và phần tử con được chuyển tiếp.
 
 ## Props
 
-| Prop                 | Definition                                                                               |
-| -------------------- | ---------------------------------------------------------------------------------------- |
-| `children`           | Content rendered inside the card.                                                        |
-| `className`          | Optional extra classes, appended to `box`.                                               |
-| Other div attributes | Standard `HTMLAttributes<HTMLDivElement>`, including `id`, `aria-*`, and event handlers. |
+| Prop                      | Định nghĩa                                                                                       |
+| ------------------------- | ------------------------------------------------------------------------------------------------ |
+| `children`                | Nội dung hiển thị bên trong card.                                                                |
+| `className`               | Các class bổ sung tùy chọn, được nối sau `box`.                                                  |
+| Các thuộc tính `div` khác | Thuộc tính tiêu chuẩn của `HTMLAttributes<HTMLDivElement>`, gồm `id`, `aria-*` và event handler. |
 
-## Actions
+## Hành động
 
-No actions are built in. Native event handlers passed as props are forwarded to
-the card element.
+Component không có hành động tích hợp. Event handler HTML được truyền qua props
+sẽ được chuyển tiếp đến phần tử card.
 
-## Usage examples
+## Ví dụ sử dụng
 
-### Basic card
+### Card cơ bản
 
 ```tsx
 <DemoFormCard>
-  <h2>Reset password</h2>
+  <h2>Đặt lại mật khẩu</h2>
   ...
 </DemoFormCard>
 ```
 
-### Add layout classes and a native event handler
+### Bổ sung class bố cục và event handler
 
 ```tsx
 <DemoFormCard className="stack account-card" onClick={trackCardClick}>

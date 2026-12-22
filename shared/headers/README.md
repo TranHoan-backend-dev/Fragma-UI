@@ -1,53 +1,57 @@
-# Header menu toggle
+# Nút bật/tắt menu header
 
-## Introduction
+## Giới thiệu
 
-`HeaderMenuToggle` is a semantic, accessible menu trigger shared by compact
-demo headers. It renders a button, publishes its expanded state, and delegates
-open/close behavior to its caller.
+`HeaderMenuToggle` là nút menu có ngữ nghĩa và hỗ trợ truy cập, dùng chung cho
+các header demo dạng gọn. Component hiển thị trạng thái mở/đóng và giao quyền
+quản lý hành vi cho bên gọi.
 
-## Anatomy
+## Cấu trúc
 
-- A native `button` with `type="button"`.
-- Caller-defined icon/label content.
-- `aria-expanded` and optional `aria-controls` state.
-- Caller-provided click handler and optional forwarded button ref.
+- Nút HTML native có `type="button"`.
+- Nội dung biểu tượng/nhãn do bên gọi cung cấp.
+- Trạng thái `aria-expanded` và `aria-controls` tùy chọn.
+- Callback khi bấm và ref nút tùy chọn do bên gọi truyền vào.
 
 ## Props
 
-| Prop        | Definition                                                        |
-| ----------- | ----------------------------------------------------------------- |
-| `open`      | Current expanded state, reflected in `aria-expanded`.             |
-| `onToggle`  | Callback invoked when the button is activated.                    |
-| `label`     | Accessible name set as `aria-label`.                              |
-| `children`  | Visible button content, typically a menu label and icon.          |
-| `className` | Optional class applied to the native button.                      |
-| `buttonRef` | Optional ref to the native button.                                |
-| `controls`  | Optional ID of the controlled menu, reflected in `aria-controls`. |
+| Prop        | Định nghĩa                                                          |
+| ----------- | ------------------------------------------------------------------- |
+| `open`      | Trạng thái mở hiện tại, được phản ánh qua `aria-expanded`.          |
+| `onToggle`  | Callback chạy khi người dùng kích hoạt nút.                         |
+| `label`     | Tên truy cập được gán vào `aria-label`.                             |
+| `children`  | Nội dung hiển thị trong nút, thường gồm nhãn menu và biểu tượng.    |
+| `className` | Class tùy chọn được gán vào nút HTML.                               |
+| `buttonRef` | Ref tùy chọn trỏ đến nút HTML.                                      |
+| `controls`  | ID tùy chọn của menu được điều khiển, phản ánh qua `aria-controls`. |
 
-## Actions
+## Hành động
 
-| Action          | Meaning                                                      |
-| --------------- | ------------------------------------------------------------ |
-| Activate button | Calls `onToggle`; caller owns menu state and close behavior. |
+| Hành động     | Ý nghĩa                                                               |
+| ------------- | --------------------------------------------------------------------- |
+| Kích hoạt nút | Gọi `onToggle`; bên gọi tự quản lý trạng thái menu và cách đóng menu. |
 
-## Usage examples
+## Ví dụ sử dụng
 
-### Basic open/close control
+### Điều khiển mở/đóng cơ bản
 
 ```tsx
-<HeaderMenuToggle open={open} onToggle={() => setOpen(!open)} label="Site menu">
-  {open ? "Close" : "Menu"}
+<HeaderMenuToggle
+  open={open}
+  onToggle={() => setOpen(!open)}
+  label="Menu trang"
+>
+  {open ? "Đóng" : "Menu"}
 </HeaderMenuToggle>
 ```
 
-### Include icons, controlled navigation and a focus ref
+### Dùng biểu tượng, menu được điều khiển và ref để focus
 
 ```tsx
 <HeaderMenuToggle
   open={open}
   onToggle={closeOrOpen}
-  label="Chapter menu"
+  label="Menu chương"
   controls="chapter-links"
   buttonRef={triggerRef}
 >
@@ -55,4 +59,4 @@ open/close behavior to its caller.
 </HeaderMenuToggle>
 ```
 
-Both examples cover all props and the button action.
+Hai ví dụ bao gồm toàn bộ props và hành động của nút.

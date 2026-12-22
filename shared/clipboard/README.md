@@ -1,53 +1,54 @@
-# Clipboard hook
+# Hook clipboard
 
-## Introduction
+## Giới thiệu
 
-`useClipboard` centralizes copy-to-clipboard state for demo buttons. It reports
-success or failure, can reset the status after a timeout, and optionally falls
-back to a browser prompt.
+`useClipboard` quản lý trạng thái sao chép vào clipboard cho các nút demo. Hook
+cho biết thao tác thành công hay thất bại, có thể tự đặt lại trạng thái sau một
+khoảng thời gian và tùy chọn mở hộp thoại sao chép dự phòng của trình duyệt.
 
-## Anatomy
+## Cấu trúc
 
-- Accepts text or a function that resolves text when copy is requested.
-- Exposes `status`, `copy()`, and `reset()`.
-- On clipboard errors, either reports `error` or uses the optional prompt
-  fallback.
-- Automatically returns to `idle` after `resetAfter` milliseconds when the
-  timeout is positive.
+- Nhận nội dung cần sao chép dưới dạng chuỗi hoặc hàm trả về chuỗi tại thời điểm
+  người dùng yêu cầu sao chép.
+- Cung cấp `status`, `copy()` và `reset()`.
+- Khi lỗi clipboard xảy ra, hook sẽ trả trạng thái `error` hoặc dùng hộp thoại
+  dự phòng nếu tùy chọn này được bật.
+- Tự chuyển trạng thái về `idle` sau `resetAfter` mili giây nếu giá trị này lớn
+  hơn 0.
 
-## Props
+## Tham số
 
-| Argument         | Definition                                                                                                           |
-| ---------------- | -------------------------------------------------------------------------------------------------------------------- |
-| `value`          | String to copy, or a zero-argument function returning the string.                                                    |
-| `resetAfter`     | Milliseconds before status returns to `idle`. Defaults to `2300`; values `<= 0` disable automatic reset.             |
-| `fallbackPrompt` | If true, opens `window.prompt` when clipboard access fails and reports success after prompting. Defaults to `false`. |
+| Tham số          | Định nghĩa                                                                                                                       |
+| ---------------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| `value`          | Chuỗi cần sao chép hoặc hàm không tham số trả về chuỗi đó.                                                                       |
+| `resetAfter`     | Số mili giây trước khi trạng thái trở về `idle`. Mặc định là `2300`; giá trị `<= 0` sẽ tắt việc tự đặt lại.                      |
+| `fallbackPrompt` | Nếu là `true`, mở `window.prompt` khi truy cập clipboard thất bại và báo thành công sau khi hiện hộp thoại. Mặc định là `false`. |
 
-## Actions
+## Hành động
 
-| Action    | Meaning                                                                        |
-| --------- | ------------------------------------------------------------------------------ |
-| `copy()`  | Attempts to write the value and resolves `true` on success, otherwise `false`. |
-| `reset()` | Immediately changes status to `idle`.                                          |
+| Hành động | Ý nghĩa                                                                                   |
+| --------- | ----------------------------------------------------------------------------------------- |
+| `copy()`  | Thử ghi nội dung vào clipboard và trả về `true` nếu thành công, ngược lại trả về `false`. |
+| `reset()` | Đặt trạng thái về `idle` ngay lập tức.                                                    |
 
-## Returned status
+## Các trạng thái trả về
 
-| Status   | Meaning                                           |
-| -------- | ------------------------------------------------- |
-| `idle`   | No current copy result.                           |
-| `copied` | The write completed or prompt fallback was shown. |
-| `error`  | Clipboard write failed with no prompt fallback.   |
+| Trạng thái | Ý nghĩa                                                      |
+| ---------- | ------------------------------------------------------------ |
+| `idle`     | Chưa có kết quả sao chép hiện tại.                           |
+| `copied`   | Nội dung đã được ghi hoặc hộp thoại dự phòng đã được mở.     |
+| `error`    | Ghi vào clipboard thất bại và không dùng hộp thoại dự phòng. |
 
-## Usage examples
+## Ví dụ sử dụng
 
-### Copy a fixed URL with timed feedback
+### Sao chép URL cố định và hiển thị phản hồi có thời hạn
 
 ```tsx
 const { status, copy } = useClipboard(url)
-<button onClick={copy}>{status === "copied" ? "Copied" : "Copy link"}</button>
+<button onClick={copy}>{status === "copied" ? "Đã sao chép" : "Sao chép liên kết"}</button>
 ```
 
-### Resolve the current URL at click time and prompt on failure
+### Lấy URL hiện tại khi bấm và mở hộp thoại nếu sao chép thất bại
 
 ```tsx
 const { status, copy, reset } = useClipboard(() => window.location.href, {
@@ -56,10 +57,10 @@ const { status, copy, reset } = useClipboard(() => window.location.href, {
 });
 ```
 
-### Disable automatic status reset
+### Tắt tự động đặt lại trạng thái
 
 ```tsx
 const { status, copy } = useClipboard(text, { resetAfter: 0 });
 ```
 
-These examples cover every option and both exposed actions.
+Các ví dụ bao gồm mọi tùy chọn và cả hai hành động được cung cấp.
