@@ -1,0 +1,18 @@
+# Generated output and dependencies / Đầu ra sinh ra và dependency
+node_modules/
+dist/
+rust/target/
+releases/
+work/
+.vercel/
+playwright-report/
+test-results/
+
+# Local secrets and transient files / Bí mật cục bộ và file tạm
+.env*
+*.pem
+*.key
+*.pfx
+*.bundle
+*.log
+*.local
