@@ -1,5 +1,7 @@
 import { useState } from "react"
 import { LockKeyhole, Check, RotateCcw } from "lucide-react"
+import { DemoFormCard } from "../../shared/forms/DemoFormCard"
+import { DemoFormField } from "../../shared/forms/DemoFormField"
 
 export default function VaultReset() {
   const [text, set] = useState(""),
@@ -10,7 +12,7 @@ export default function VaultReset() {
   return (
     <div className="fg-vaultreset">
       <div className="scene">
-        <div className="box stack">
+        <DemoFormCard className="stack">
           <div className="row tiny">
             <LockKeyhole /> Vault / Local demo
           </div>
@@ -46,7 +48,7 @@ export default function VaultReset() {
             >
               <strong className="heading">Reset password</strong>
               <small>Demo only · Use 8+ fictional characters</small>
-              <label className="field">
+              <DemoFormField>
                 <input
                   placeholder="Sample password"
                   aria-label="New sample password"
@@ -55,13 +57,13 @@ export default function VaultReset() {
                   value={text}
                   onChange={(e) => set(e.target.value)}
                 />
-              </label>
+              </DemoFormField>
               <div className="bars">
                 {Array.from({ length: 8 }, (_, i) => (
                   <i key={i} data-lit={i < text.length} />
                 ))}
               </div>
-              <label className="field">
+              <DemoFormField>
                 <input
                   placeholder="Repeat sample"
                   aria-label="Repeat sample password"
@@ -71,7 +73,7 @@ export default function VaultReset() {
                   onChange={(e) => repeat(e.target.value)}
                 />
                 {valid && <Check />}
-              </label>
+              </DemoFormField>
               <span role="status">
                 {valid
                   ? "Passwords match"
@@ -84,7 +86,7 @@ export default function VaultReset() {
               <button className="primary">Test reset</button>
             </form>
           )}
-        </div>
+        </DemoFormCard>
       </div>
       <style>{`
 .fg-vaultreset {

@@ -1,9 +1,9 @@
-import { useState } from "react"
 import { House, Compass, Heart, UserRound } from "lucide-react"
+import { useDemoSelection } from "../../shared/navigation/useDemoSelection"
 
 export default function DriftTabs({ onChange }: { onChange?: (name: string) => void } = {}) {
-  const [index, set] = useState(0)
   const names = ["Home", "Explore", "Saved", "Profile"]
+  const { index, select } = useDemoSelection(names, 0, onChange)
   const photos = [
     "/images/1507525428034-b723cf961d3e.webp",
     "/images/1464822759023-fed622ff2c3b.webp",
@@ -21,10 +21,7 @@ export default function DriftTabs({ onChange }: { onChange?: (name: string) => v
             key={i}
             aria-pressed={index === i}
             aria-label={names[i]}
-            onClick={() => {
-              set(i)
-              onChange?.(names[i])
-            }}
+            onClick={() => select(i)}
           >
             <Icon size={19} />
           </button>

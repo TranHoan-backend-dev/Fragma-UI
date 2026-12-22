@@ -1,23 +1,22 @@
-import { useId, useState } from "react"
+import { useId } from "react"
+import { useDemoSelection } from "../../shared/navigation/useDemoSelection"
 
 export default function SegmentTabs({ onChange }: { onChange?: (value: string) => void } = {}) {
   const group = useId()
-  const [tab, set] = useState(0)
+  const names = ["Day", "Week", "Month"]
+  const { index: tab, select } = useDemoSelection(names, 0, onChange)
   return (
     <div className="fg-segmenttabs">
       <div role="radiogroup" aria-label="Time range">
         <i style={{ transform: "translateX(" + tab * 100 + "%)" }} />
-        {["Day", "Week", "Month"].map((name, i) => (
+        {names.map((name, i) => (
           <label key={name}>
             <input
               type="radio"
               name={group}
               value={name}
               checked={i === tab}
-              onChange={() => {
-                set(i)
-                onChange?.(name)
-              }}
+              onChange={() => select(i)}
             />
             {name}
           </label>

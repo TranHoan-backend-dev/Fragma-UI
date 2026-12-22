@@ -1,5 +1,7 @@
 import { useDemoCode } from "../fx/DemoCode"
-import { ShieldCheck, Play, RefreshCw, RotateCcw, Check } from "lucide-react"
+import { ShieldCheck, Check } from "lucide-react"
+import { OtpDemoActions } from "../../shared/otp/OtpDemoActions"
+import { DemoFrame } from "../../shared/layout/DemoFrame"
 
 export default function CipherOtp({ speed = 1 }: { speed?: number } = {}) {
   const { expected, cells, status, done, playing, state, reset, play, check } = useDemoCode(
@@ -8,7 +10,7 @@ export default function CipherOtp({ speed = 1 }: { speed?: number } = {}) {
     speed,
   )
   return (
-    <div className="fg-cipherotp">
+    <DemoFrame className="fg-cipherotp">
       <div className="scene">
         <div className="fg-code-entry" data-phase={state}>
           <div className="unit">
@@ -33,42 +35,14 @@ export default function CipherOtp({ speed = 1 }: { speed?: number } = {}) {
               </span>
               {status}
             </div>
-            <div className="actions11">
-              {done ? (
-                <button type="button" className="go11" onClick={() => reset()}>
-                  <RotateCcw />
-                  Restart
-                </button>
-              ) : (
-                <>
-                  <button type="button" className="go11" onClick={playing ? () => reset() : play}>
-                    {playing ? (
-                      <>
-                        <RotateCcw />
-                        Cancel
-                      </>
-                    ) : (
-                      <>
-                        <Play fill="currentColor" />
-                        Play demo
-                      </>
-                    )}
-                  </button>
-                  <button className="verify11" type="button" disabled={playing} onClick={check}>
-                    Verify
-                  </button>
-                  <button
-                    className="resend11"
-                    type="button"
-                    onClick={() => reset(true)}
-                    aria-label="Resend code"
-                  >
-                    <RefreshCw />
-                    Resend
-                  </button>
-                </>
-              )}
-            </div>
+            <OtpDemoActions
+              done={done}
+              playing={playing}
+              reset={reset}
+              play={play}
+              onVerify={check}
+              verifyDisabled={playing}
+            />
           </div>
         </div>
       </div>
@@ -125,6 +99,6 @@ export default function CipherOtp({ speed = 1 }: { speed?: number } = {}) {
 @keyframes fgCodeSweep{0%{opacity:1}45%{background:#9bb3ff;transform:translateY(-.5em);opacity:1}100%{transform:scale(.5);opacity:0}}
 @keyframes fgCompleteCode{0%,48%{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
 @container (max-aspect-ratio: 1/1){.fg-cipherotp .scene{font-size:min(3.54cqw,4.4cqh,26px)}}`}</style>
-    </div>
+    </DemoFrame>
   )
 }

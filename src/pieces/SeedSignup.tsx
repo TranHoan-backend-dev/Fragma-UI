@@ -1,5 +1,8 @@
 import { useState } from "react"
 import { Sprout, ArrowRight, Check, ArrowLeft, Users, UserRound } from "lucide-react"
+import { DemoFormCard } from "../../shared/forms/DemoFormCard"
+import { DemoFormField } from "../../shared/forms/DemoFormField"
+import { DemoFormStack } from "../../shared/forms/DemoFormStack"
 
 export default function SeedSignup() {
   const [step, go] = useState(0),
@@ -9,7 +12,7 @@ export default function SeedSignup() {
   return (
     <div className="fg-seedsignup">
       <div className="scene">
-        <div className="box stack">
+        <DemoFormCard className="stack">
           <div className="spread">
             <b className="row">
               <Sprout /> grove
@@ -29,7 +32,7 @@ export default function SeedSignup() {
               }}
             >
               <strong className="heading">Create account</strong>
-              <label className="field">
+              <DemoFormField>
                 Name
                 <input
                   value={name}
@@ -38,8 +41,8 @@ export default function SeedSignup() {
                   pattern=".*\S.*"
                   maxLength={18}
                 />
-              </label>
-              <label className="field">
+              </DemoFormField>
+              <DemoFormField>
                 Email
                 <input
                   type="email"
@@ -47,13 +50,13 @@ export default function SeedSignup() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                 />
-              </label>
+              </DemoFormField>
               <button className="primary">
                 Next <ArrowRight />
               </button>
             </form>
           ) : step === 1 ? (
-            <div className="stack">
+            <DemoFormStack>
               <strong className="heading">Who’s joining?</strong>
               <div className="choices">
                 {["Just me", "My team"].map((v, i) => (
@@ -76,9 +79,9 @@ export default function SeedSignup() {
                   Create demo <Check />
                 </button>
               </div>
-            </div>
+            </DemoFormStack>
           ) : (
-            <div className="stack">
+            <DemoFormStack>
               <strong className="heading">Hi, {name}!</strong>
               <span role="status">{team ? "Team" : "Personal"} workspace ready.</span>
               <button
@@ -92,10 +95,10 @@ export default function SeedSignup() {
               >
                 Start over
               </button>
-            </div>
+            </DemoFormStack>
           )}
           <small>Demo only · Use sample details</small>
-        </div>
+        </DemoFormCard>
       </div>
       <style>{`
 .fg-seedsignup {

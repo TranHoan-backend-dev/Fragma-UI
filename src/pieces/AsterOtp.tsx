@@ -1,5 +1,7 @@
 import { useDemoCode } from "../fx/DemoCode"
-import { Sparkles, Play, RefreshCw, RotateCcw, Check } from "lucide-react"
+import { Sparkles, Check } from "lucide-react"
+import { OtpDemoActions } from "../../shared/otp/OtpDemoActions"
+import { DemoFrame } from "../../shared/layout/DemoFrame"
 
 export default function AsterOtp({ speed = 1 }: { speed?: number } = {}) {
   const { expected, value, cells, status, done, playing, state, reset, play } = useDemoCode(
@@ -8,7 +10,7 @@ export default function AsterOtp({ speed = 1 }: { speed?: number } = {}) {
     speed,
   )
   return (
-    <div className="fg-asterotp">
+    <DemoFrame className="fg-asterotp">
       <div className="scene">
         <div className="fg-code-entry" data-phase={state}>
           <div className="stars" aria-hidden="true">
@@ -95,40 +97,7 @@ export default function AsterOtp({ speed = 1 }: { speed?: number } = {}) {
               </span>
               {status}
             </div>
-            <div className="actions11">
-              {done ? (
-                <button type="button" className="go11" onClick={() => reset()}>
-                  <RotateCcw />
-                  Restart
-                </button>
-              ) : (
-                <>
-                  <button type="button" className="go11" onClick={playing ? () => reset() : play}>
-                    {playing ? (
-                      <>
-                        <RotateCcw />
-                        Cancel
-                      </>
-                    ) : (
-                      <>
-                        <Play fill="currentColor" />
-                        Play demo
-                      </>
-                    )}
-                  </button>
-
-                  <button
-                    className="resend11"
-                    type="button"
-                    onClick={() => reset(true)}
-                    aria-label="Resend code"
-                  >
-                    <RefreshCw />
-                    Resend
-                  </button>
-                </>
-              )}
-            </div>
+            <OtpDemoActions done={done} playing={playing} reset={reset} play={play} />
           </div>
         </div>
       </div>
@@ -194,6 +163,6 @@ export default function AsterOtp({ speed = 1 }: { speed?: number } = {}) {
 @keyframes fgFormStar{0%,38%{opacity:0;transform:scale(.16) rotate(-48deg)}82%{opacity:1;transform:scale(1.1)}}
 @keyframes fgGatherStars{from{opacity:1}to{opacity:0;transform:translateX(calc(var(--offset) * (100% + .5em))) rotate(100deg) scale(.12)}}
 @container (max-aspect-ratio: 1/1){.fg-asterotp .scene{font-size:min(3.54cqw,4.4cqh,26px)}}`}</style>
-    </div>
+    </DemoFrame>
   )
 }

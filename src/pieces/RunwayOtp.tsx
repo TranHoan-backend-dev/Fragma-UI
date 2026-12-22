@@ -1,5 +1,7 @@
 import { useDemoCode } from "../fx/DemoCode"
-import { Plane, ScanLine, Play, RefreshCw, RotateCcw, Check } from "lucide-react"
+import { Plane, ScanLine } from "lucide-react"
+import { OtpDemoActions } from "../../shared/otp/OtpDemoActions"
+import { DemoFrame } from "../../shared/layout/DemoFrame"
 
 export default function RunwayOtp({ speed = 1 }: { speed?: number } = {}) {
   const { expected, cells, status, done, playing, state, reset, play } = useDemoCode(
@@ -8,7 +10,7 @@ export default function RunwayOtp({ speed = 1 }: { speed?: number } = {}) {
     speed,
   )
   return (
-    <div className="fg-runwayotp">
+    <DemoFrame className="fg-runwayotp">
       <div className="scene">
         <div className="fg-code-entry" data-phase={state}>
           <div className="stripes" aria-hidden="true" />
@@ -48,40 +50,7 @@ export default function RunwayOtp({ speed = 1 }: { speed?: number } = {}) {
               </span>
               {status}
             </div>
-            <div className="actions11">
-              {done ? (
-                <button type="button" className="go11" onClick={() => reset()}>
-                  <RotateCcw />
-                  Restart
-                </button>
-              ) : (
-                <>
-                  <button type="button" className="go11" onClick={playing ? () => reset() : play}>
-                    {playing ? (
-                      <>
-                        <RotateCcw />
-                        Cancel
-                      </>
-                    ) : (
-                      <>
-                        <Play fill="currentColor" />
-                        Play demo
-                      </>
-                    )}
-                  </button>
-
-                  <button
-                    className="resend11"
-                    type="button"
-                    onClick={() => reset(true)}
-                    aria-label="Resend code"
-                  >
-                    <RefreshCw />
-                    Resend
-                  </button>
-                </>
-              )}
-            </div>
+            <OtpDemoActions done={done} playing={playing} reset={reset} play={play} />
           </div>
         </div>
       </div>
@@ -144,6 +113,6 @@ export default function RunwayOtp({ speed = 1 }: { speed?: number } = {}) {
 @keyframes fgDepart{from{transform:rotateX(0);opacity:1}to{transform:rotateX(94deg);opacity:0}}
 @keyframes fgFlyBy{0%{left:0;opacity:0}15%,85%{opacity:1}68%{transform:translateY(0) rotate(45deg)}100%{left:100%;opacity:0;transform:translateY(-5em) rotate(13deg)}}
 @container (max-aspect-ratio: 1/1){.fg-runwayotp .scene{font-size:min(3.54cqw,4.4cqh,26px)}}`}</style>
-    </div>
+    </DemoFrame>
   )
 }

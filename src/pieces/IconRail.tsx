@@ -1,9 +1,9 @@
-import { useState } from "react"
 import { Box, House, ChartPie, Mail, SlidersHorizontal } from "lucide-react"
+import { useDemoSelection } from "../../shared/navigation/useDemoSelection"
 
 export default function IconRail({ onChange }: { onChange?: (value: string) => void } = {}) {
-  const [tab, set] = useState(0)
   const labels = ["Home", "Analytics", "Messages", "Settings"]
+  const { index: tab, select } = useDemoSelection(labels, 0, onChange)
   return (
     <div className="fg-iconrail">
       <aside>
@@ -13,10 +13,7 @@ export default function IconRail({ onChange }: { onChange?: (value: string) => v
             key={i}
             aria-label={labels[i]}
             aria-pressed={tab === i}
-            onClick={() => {
-              set(i)
-              onChange?.(labels[i])
-            }}
+            onClick={() => select(i)}
           >
             <Icon size={18} />
             <span>{labels[i]}</span>

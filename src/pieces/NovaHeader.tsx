@@ -1,5 +1,6 @@
 import { useState } from "react"
 import { Asterisk, Menu, X, ArrowUpRight } from "lucide-react"
+import { HeaderMenuToggle } from "../../shared/headers/HeaderMenuToggle"
 
 export default function NovaHeader() {
   const [open, toggle] = useState(false)
@@ -7,11 +8,11 @@ export default function NovaHeader() {
     <div className="fg-novaheader">
       <header>
         <Asterisk size={26} /> Nova
-        <button aria-expanded={open} onClick={() => toggle(!open)}>
+        <HeaderMenuToggle open={open} onToggle={() => toggle(!open)} label="Toggle menu">
           {open ? "Close" : "Menu"}
           {open ? <X size={15} /> : <Menu size={15} />}
-        </button>
-        <nav data-open={open}>
+        </HeaderMenuToggle>
+        <nav id="nova-menu" data-open={open}>
           {["Work", "Studio", "Contact"].map((label) => (
             <a key={label} href={"#" + label.toLowerCase()} onClick={() => toggle(false)}>
               {label}

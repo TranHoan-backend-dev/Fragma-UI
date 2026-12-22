@@ -1,16 +1,26 @@
 import { Mail, ArrowUpRight } from "lucide-react"
+import { FooterLinks } from "../../shared/footers/FooterLinks"
 
 export default function ContactFooter({ email = "hello@example.com" }: { email?: string } = {}) {
   return (
     <div className="fg-contactfooter">
       <footer>
         <strong>Let’s talk.</strong>
-        <a href={"mailto:" + email}>
-          <Mail size={16} />
-          {email}
-          <ArrowUpRight size={17} />
-        </a>
-        <small>© Studio North</small>
+        <FooterLinks
+          copyright="© Studio North"
+          links={[
+            {
+              href: "mailto:" + email,
+              label: (
+                <>
+                  <Mail size={16} />
+                  {email}
+                  <ArrowUpRight size={17} />
+                </>
+              ),
+            },
+          ]}
+        />
       </footer>
       <style>{`
 .fg-contactfooter {
@@ -23,7 +33,8 @@ export default function ContactFooter({ email = "hello@example.com" }: { email?:
   & strong { font-size:42px; letter-spacing:-2px }
   & a { display:flex; align-items:center; gap:10px; padding:13px 0; border-bottom:1px solid #32190844 }
   & a:hover { text-decoration:underline }
-  & small { display:block; margin-top:18px }
+  & .fg-shared-footer-links { width:100% }
+  & .fg-shared-footer-copyright { display:block; margin-top:18px; font-size:12px }
 }
 @media(prefers-reduced-motion:reduce){ .fg-contactfooter * { transition:none!important; animation:none!important } }
       `}</style>
