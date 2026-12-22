@@ -1,5 +1,6 @@
 import { useState, useRef } from "react"
 import { Archive, Undo2, Inbox } from "lucide-react"
+import { InboxHeader } from "./components/inbox/InboxHeader"
 
 export default function DriftInbox({
   onArchive,
@@ -21,10 +22,14 @@ export default function DriftInbox({
   return (
     <div className="fg-driftinbox">
       <section>
-        <div>
-          <strong>
-            <Inbox /> Inbox · {3 - stack.length}
-          </strong>
+        <InboxHeader
+          title={
+            <>
+              <Inbox /> Inbox
+            </>
+          }
+          count={3 - stack.length}
+        >
           {stack.length > 0 && (
             <button
               type="button"
@@ -37,7 +42,7 @@ export default function DriftInbox({
               Undo
             </button>
           )}
-        </div>
+        </InboxHeader>
         {mail.map(
           ([name, title, time], i) =>
             !stack.includes(i) && (

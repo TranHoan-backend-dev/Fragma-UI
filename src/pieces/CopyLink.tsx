@@ -1,26 +1,22 @@
-import { useState } from "react"
 import { Link2, Check } from "lucide-react"
+import { useClipboard } from "./components/clipboard/useClipboard"
 
-export default function CopyLink({ url = location.href }: { url?: string } = {}) {
-  const [status, setStatus] = useState("Copy link")
-  async function copy() {
-    try {
-      await navigator.clipboard.writeText(url)
-      setStatus("Copied!")
-    } catch {
-      window.prompt("Copy this link", url)
-    }
-  }
+export default function CopyLink({ url }: { url?: string } = {}) {
+  const { status, copy, reset } = useClipboard(url ?? (() => window.location.href), {
+    fallbackPrompt: true,
+    resetAfter: 0,
+  })
   return (
     <div className="fg-copylink">
       <button
-        onClick={copy}
+        onClick={() => void copy()}
         aria-live="polite"
-        onBlur={() => setStatus("Copy link")}
-        onAnimationEnd={() => setStatus("Copy link")}
-        data-done={status === "Copied!"}
+        onBlur={reset}
+        onAnimationEnd={reset}
+        data-done={status === "copied"}
       >
-        {status === "Copied!" ? <Check size={19} /> : <Link2 size={20} />} {status}
+        {status === "copied" ? <Check size={19} /> : <Link2 size={20} />}{" "}
+        {status === "copied" ? "Copied!" : "Copy link"}
       </button>
       <style>{`
 .fg-copylink {

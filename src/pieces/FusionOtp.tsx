@@ -1,5 +1,7 @@
 import { useDemoCode } from "../fx/DemoCode"
-import { Layers, Play, RefreshCw, RotateCcw, Check } from "lucide-react"
+import { Layers, Check } from "lucide-react"
+import { OtpDemoActions } from "./components/otp/OtpDemoActions"
+import { DemoFrame } from "./components/layout/DemoFrame"
 
 export default function FusionOtp({ speed = 1 }: { speed?: number } = {}) {
   const { expected, value, cells, status, done, playing, state, reset, play } = useDemoCode(
@@ -8,7 +10,7 @@ export default function FusionOtp({ speed = 1 }: { speed?: number } = {}) {
     speed,
   )
   return (
-    <div className="fg-fusionotp">
+    <DemoFrame className="fg-fusionotp">
       <div className="scene">
         <div className="fg-code-entry" data-phase={state}>
           <div className="halo11" aria-hidden="true">
@@ -41,40 +43,7 @@ export default function FusionOtp({ speed = 1 }: { speed?: number } = {}) {
               </span>
               {status}
             </div>
-            <div className="actions11">
-              {done ? (
-                <button type="button" className="go11" onClick={() => reset()}>
-                  <RotateCcw />
-                  Restart
-                </button>
-              ) : (
-                <>
-                  <button type="button" className="go11" onClick={playing ? () => reset() : play}>
-                    {playing ? (
-                      <>
-                        <RotateCcw />
-                        Cancel
-                      </>
-                    ) : (
-                      <>
-                        <Play fill="currentColor" />
-                        Play demo
-                      </>
-                    )}
-                  </button>
-
-                  <button
-                    className="resend11"
-                    type="button"
-                    onClick={() => reset(true)}
-                    aria-label="Resend code"
-                  >
-                    <RefreshCw />
-                    Resend
-                  </button>
-                </>
-              )}
-            </div>
+            <OtpDemoActions done={done} playing={playing} reset={reset} play={play} />
           </div>
         </div>
       </div>
@@ -139,6 +108,6 @@ export default function FusionOtp({ speed = 1 }: { speed?: number } = {}) {
 @keyframes fgRing{from{transform:scale(.62);opacity:1}to{transform:scale(2.6);opacity:0}}
 @keyframes fgSpark{from{transform:translateY(-2em);opacity:1}to{transform:translateY(-5.7em) scale(.1);opacity:0}}
 @container (max-aspect-ratio: 1/1){.fg-fusionotp .scene{font-size:min(3.54cqw,4.4cqh,26px)}}`}</style>
-    </div>
+    </DemoFrame>
   )
 }

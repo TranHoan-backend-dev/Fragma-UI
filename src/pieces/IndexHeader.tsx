@@ -1,5 +1,6 @@
 import { useState, useRef } from "react"
 import { Menu, X, ArrowUpRight } from "lucide-react"
+import { HeaderMenuToggle } from "./components/headers/HeaderMenuToggle"
 
 export default function IndexHeader({ onNavigate }: { onNavigate?: (page: string) => void } = {}) {
   const [open, toggle] = useState(false),
@@ -25,18 +26,18 @@ export default function IndexHeader({ onNavigate }: { onNavigate?: (page: string
       >
         <header>
           <b>FORM / 26</b>
-          <button
-            type="button"
-            ref={trigger}
-            aria-expanded={open}
-            aria-label="Chapter menu"
-            onClick={() => toggle(!open)}
+          <HeaderMenuToggle
+            buttonRef={trigger}
+            controls="index-chapter-menu"
+            open={open}
+            label="Chapter menu"
+            onToggle={() => toggle(!open)}
           >
             {open ? <X /> : <Menu />}
-          </button>
+          </HeaderMenuToggle>
         </header>
         {open ? (
-          <nav>
+          <nav id="index-chapter-menu">
             {pages.map((name, j) => (
               <button
                 type="button"

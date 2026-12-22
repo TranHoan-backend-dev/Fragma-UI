@@ -1,6 +1,6 @@
-import { useState } from "react"
 import { Croissant, CakeSlice, Coffee } from "lucide-react"
 import { Snowfall } from "../fx/Snowfall"
+import { useDemoSelection } from "./components/navigation/useDemoSelection"
 
 export default function GingerTabs({ onNavigate }: { onNavigate?: (label: string) => void } = {}) {
   const items = [
@@ -8,11 +8,9 @@ export default function GingerTabs({ onNavigate }: { onNavigate?: (label: string
     { label: "Cakes", Icon: CakeSlice },
     { label: "Drinks", Icon: Coffee },
   ]
-  const [active, select] = useState(0)
-  function go(i: number) {
-    select(i)
-    onNavigate?.(items[i].label)
-  }
+  const { index: active, select } = useDemoSelection(items, 0, (item) =>
+    onNavigate?.(item.label),
+  )
   return (
     <div className="fg-gingertabs">
       <Snowfall seed={4} />
@@ -24,7 +22,7 @@ export default function GingerTabs({ onNavigate }: { onNavigate?: (label: string
           style={{ transform: "translateX(" + active * 100 + "%)" }}
         />
         {items.map(({ label, Icon }, i) => (
-          <button type="button" key={label} aria-pressed={active === i} onClick={() => go(i)}>
+          <button type="button" key={label} aria-pressed={active === i} onClick={() => select(i)}>
             <Icon size={24} />
             {label}
           </button>

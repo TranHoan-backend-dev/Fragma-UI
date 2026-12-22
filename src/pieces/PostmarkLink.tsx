@@ -1,5 +1,8 @@
 import { useState } from "react"
 import { Mail, ArrowUpRight, ArrowLeft, Stamp } from "lucide-react"
+import { DemoFormCard } from "./components/forms/DemoFormCard"
+import { DemoFormField } from "./components/forms/DemoFormField"
+import { DemoFormStack } from "./components/forms/DemoFormStack"
 
 export default function PostmarkLink() {
   const [stage, set] = useState(0),
@@ -7,7 +10,7 @@ export default function PostmarkLink() {
   return (
     <div className="fg-postmarklink">
       <div className="scene">
-        <div className="box stack">
+        <DemoFormCard className="stack">
           <div className="spread">
             <b className="tiny">POSTMARK　/　DEMO</b>
             <Stamp />
@@ -24,7 +27,7 @@ export default function PostmarkLink() {
               }}
             >
               <strong className="heading">Email me a link</strong>
-              <label className="field">
+              <DemoFormField>
                 <Mail />
                 <input
                   aria-label="Magic link email"
@@ -33,13 +36,13 @@ export default function PostmarkLink() {
                   value={to}
                   onChange={(e) => address(e.target.value)}
                 />
-              </label>
+              </DemoFormField>
               <button className="primary">
                 Preview link <ArrowUpRight />
               </button>
             </form>
           ) : (
-            <div className="stack">
+            <DemoFormStack>
               <strong className="heading" role="status">
                 {stage === 1 ? "Letter ready" : "Demo signed in"}
               </strong>
@@ -53,9 +56,9 @@ export default function PostmarkLink() {
                 <ArrowLeft />
                 Edit email
               </button>
-            </div>
+            </DemoFormStack>
           )}
-        </div>
+        </DemoFormCard>
       </div>
       <style>{`
 .fg-postmarklink {

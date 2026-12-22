@@ -1,5 +1,6 @@
 import { useState } from "react"
 import { Inbox, Mail, MailOpen, Check, Dot } from "lucide-react"
+import { InboxHeader } from "./components/inbox/InboxHeader"
 
 export default function DispatchInbox() {
   const letters = [
@@ -20,15 +21,19 @@ export default function DispatchInbox() {
     <div className="fg-dispatchinbox">
       <div className="scene">
         <div className="box">
-          <div className="spread">
-            <b className="row">
-              <Inbox />
-              Mailroom
-            </b>
+          <InboxHeader
+            className="spread"
+            title={
+              <>
+                <Inbox />
+                Mailroom
+              </>
+            }
+          >
             <button aria-pressed={newOnly} onClick={() => filter(!newOnly)}>
               Unread　{read.filter((v) => !v).length}
             </button>
-          </div>
+          </InboxHeader>
           <div className="split">
             <div>
               {shown.map((i) => (

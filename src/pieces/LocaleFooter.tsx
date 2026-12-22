@@ -1,5 +1,6 @@
 import { useState } from "react"
 import { Globe, AudioLines } from "lucide-react"
+import { FooterLinks } from "./components/footers/FooterLinks"
 
 export default function LocaleFooter({ onChange }: { onChange?: (value: string) => void } = {}) {
   const [lang, set] = useState("EN")
@@ -23,10 +24,13 @@ export default function LocaleFooter({ onChange }: { onChange?: (value: string) 
             <option>VI</option>
           </select>
         </label>
-        <section>
-          © Echo <a href="#privacy">{lang === "EN" ? "Privacy" : "Bảo mật"}</a>
-          <a href="#terms">{lang === "EN" ? "Terms" : "Điều khoản"}</a>
-        </section>
+        <FooterLinks
+          copyright="© Echo"
+          links={[
+            { href: "#privacy", label: lang === "EN" ? "Privacy" : "Bảo mật" },
+            { href: "#terms", label: lang === "EN" ? "Terms" : "Điều khoản" },
+          ]}
+        />
       </footer>
       <style>{`
 .fg-localefooter {
@@ -39,7 +43,7 @@ export default function LocaleFooter({ onChange }: { onChange?: (value: string) 
   & strong,& label { display:flex; align-items:center; gap:6px }
   & strong { font-size:20px }
   & select { color:inherit; background:white; border:none; cursor:pointer }
-  & section { display:flex; justify-content:space-between; width:100%; font-size:12px; margin-top:20px; border-top:1px solid #ddd; padding-top:14px }
+  & .fg-shared-footer-links { display:flex; justify-content:space-between; width:100%; font-size:12px; margin-top:20px; border-top:1px solid #ddd; padding-top:14px }
   & a:hover { text-decoration:underline }
 }
 @media(prefers-reduced-motion:reduce){ .fg-localefooter * { transition:none!important; animation:none!important } }

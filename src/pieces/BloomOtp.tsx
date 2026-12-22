@@ -1,5 +1,7 @@
 import { useDemoCode } from "../fx/DemoCode"
-import { Sprout, Play, RefreshCw, RotateCcw, Check } from "lucide-react"
+import { Sprout, Check } from "lucide-react"
+import { OtpDemoActions } from "./components/otp/OtpDemoActions"
+import { DemoFrame } from "./components/layout/DemoFrame"
 
 export default function BloomOtp({ speed = 1 }: { speed?: number } = {}) {
   const { expected, cells, status, done, playing, state, reset, play } = useDemoCode(
@@ -8,7 +10,7 @@ export default function BloomOtp({ speed = 1 }: { speed?: number } = {}) {
     speed,
   )
   return (
-    <div className="fg-bloomotp">
+    <DemoFrame className="fg-bloomotp">
       <div className="scene">
         <div className="fg-code-entry" data-phase={state}>
           <div className="meadow" aria-hidden="true">
@@ -36,40 +38,7 @@ export default function BloomOtp({ speed = 1 }: { speed?: number } = {}) {
               </span>
               {status}
             </div>
-            <div className="actions11">
-              {done ? (
-                <button type="button" className="go11" onClick={() => reset()}>
-                  <RotateCcw />
-                  Restart
-                </button>
-              ) : (
-                <>
-                  <button type="button" className="go11" onClick={playing ? () => reset() : play}>
-                    {playing ? (
-                      <>
-                        <RotateCcw />
-                        Cancel
-                      </>
-                    ) : (
-                      <>
-                        <Play fill="currentColor" />
-                        Play demo
-                      </>
-                    )}
-                  </button>
-
-                  <button
-                    className="resend11"
-                    type="button"
-                    onClick={() => reset(true)}
-                    aria-label="Resend code"
-                  >
-                    <RefreshCw />
-                    Resend
-                  </button>
-                </>
-              )}
-            </div>
+            <OtpDemoActions done={done} playing={playing} reset={reset} play={play} />
           </div>
         </div>
       </div>
@@ -132,6 +101,6 @@ export default function BloomOtp({ speed = 1 }: { speed?: number } = {}) {
 @keyframes fgSeedDrop{0%,20%{opacity:1}100%{opacity:0;transform:translateX(calc(var(--offset) * (100% + .5em))) scale(.05) rotate(65deg)}}
 @keyframes fgBloomOpen{0%,42%{opacity:0;transform:scale(0) rotate(-140deg)}83%{transform:scale(1.12) rotate(9deg);opacity:1}}
 @container (max-aspect-ratio: 1/1){.fg-bloomotp .scene{font-size:min(3.54cqw,4.4cqh,26px)}}`}</style>
-    </div>
+    </DemoFrame>
   )
 }

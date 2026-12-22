@@ -1,10 +1,11 @@
 import { useState } from "react"
 import { Layers, LayoutDashboard, Folder, Inbox, Settings, PanelLeft } from "lucide-react"
+import { useDemoSelection } from "./components/navigation/useDemoSelection"
 
 export default function StudioRail({ onChange }: { onChange?: (tab: string) => void } = {}) {
   const [open, toggle] = useState(true)
-  const [tab, select] = useState(0)
   const names = ["Overview", "Projects", "Inbox", "Settings"]
+  const { index: tab, select } = useDemoSelection(names, 0, onChange)
   return (
     <div className="fg-studiorail">
       <aside data-open={open}>
@@ -18,10 +19,7 @@ export default function StudioRail({ onChange }: { onChange?: (tab: string) => v
             key={i}
             aria-pressed={i === tab}
             aria-label={names[i]}
-            onClick={() => {
-              select(i)
-              onChange?.(names[i])
-            }}
+            onClick={() => select(i)}
           >
             <Icon size={16} />
             <span>{names[i]}</span>

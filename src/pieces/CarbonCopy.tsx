@@ -1,27 +1,14 @@
-import { useState, useEffect } from "react"
-import { Copy, Check, Link } from "lucide-react"
+import { Copy, Check } from "lucide-react"
+import { useClipboard } from "./components/clipboard/useClipboard"
 
 export default function CarbonCopy({ url }: { url?: string } = {}) {
-  const [status, set] = useState("Copy link")
-  useEffect(() => {
-    if (status === "Copy link") return
-    const id = setTimeout(() => set("Copy link"), 2300)
-    return () => clearTimeout(id)
-  }, [status])
-  async function copy() {
-    try {
-      await navigator.clipboard.writeText(url ?? window.location.href)
-      set("Copied")
-    } catch {
-      set("Copy failed")
-    }
-  }
+  const { status, copy } = useClipboard(url ?? (() => window.location.href))
   return (
     <div className="fg-carboncopy">
       <div className="scene14">
-        <button type="button" onClick={copy} aria-live="polite" data-copied={status === "Copied"}>
-          <span>{status === "Copied" ? <Check /> : <Copy />}</span>
-          <b>{status}</b>
+        <button type="button" onClick={() => void copy()} aria-live="polite" data-copied={status === "copied"}>
+          <span>{status === "copied" ? <Check /> : <Copy />}</span>
+          <b>{status === "copied" ? "Copied" : status === "error" ? "Copy failed" : "Copy link"}</b>
         </button>
       </div>
       <style>{`
