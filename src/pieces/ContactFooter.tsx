@@ -1,5 +1,5 @@
 import { Mail, ArrowUpRight } from "lucide-react"
-import { FooterLinks } from "../../shared/footers/FooterLinks"
+import { FooterLinks } from "./components/footers/FooterLinks"
 
 export default function ContactFooter({ email = "hello@example.com" }: { email?: string } = {}) {
   return (

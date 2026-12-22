@@ -1,5 +1,5 @@
 import { Box, House, ChartPie, Mail, SlidersHorizontal } from "lucide-react"
-import { useDemoSelection } from "../../shared/navigation/useDemoSelection"
+import { useDemoSelection } from "./components/navigation/useDemoSelection"
 
 export default function IconRail({ onChange }: { onChange?: (value: string) => void } = {}) {
   const labels = ["Home", "Analytics", "Messages", "Settings"]

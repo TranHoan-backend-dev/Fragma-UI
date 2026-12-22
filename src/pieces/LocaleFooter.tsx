@@ -1,6 +1,6 @@
 import { useState } from "react"
 import { Globe, AudioLines } from "lucide-react"
-import { FooterLinks } from "../../shared/footers/FooterLinks"
+import { FooterLinks } from "./components/footers/FooterLinks"
 
 export default function LocaleFooter({ onChange }: { onChange?: (value: string) => void } = {}) {
   const [lang, set] = useState("EN")

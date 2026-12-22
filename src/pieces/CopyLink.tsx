@@ -1,5 +1,5 @@
 import { Link2, Check } from "lucide-react"
-import { useClipboard } from "../../shared/clipboard/useClipboard"
+import { useClipboard } from "./components/clipboard/useClipboard"
 
 export default function CopyLink({ url }: { url?: string } = {}) {
   const { status, copy, reset } = useClipboard(url ?? (() => window.location.href), {

@@ -1,7 +1,7 @@
 import { useDemoCode } from "../fx/DemoCode"
 import { Layers, Check } from "lucide-react"
-import { OtpDemoActions } from "../../shared/otp/OtpDemoActions"
-import { DemoFrame } from "../../shared/layout/DemoFrame"
+import { OtpDemoActions } from "./components/otp/OtpDemoActions"
+import { DemoFrame } from "./components/layout/DemoFrame"
 
 export default function FusionOtp({ speed = 1 }: { speed?: number } = {}) {
   const { expected, value, cells, status, done, playing, state, reset, play } = useDemoCode(

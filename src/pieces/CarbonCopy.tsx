@@ -1,5 +1,5 @@
 import { Copy, Check } from "lucide-react"
-import { useClipboard } from "../../shared/clipboard/useClipboard"
+import { useClipboard } from "./components/clipboard/useClipboard"
 
 export default function CarbonCopy({ url }: { url?: string } = {}) {
   const { status, copy } = useClipboard(url ?? (() => window.location.href))

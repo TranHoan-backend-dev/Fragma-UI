@@ -1,8 +1,8 @@
 import { useState } from "react"
 import { Mail, ArrowUpRight, ArrowLeft, Stamp } from "lucide-react"
-import { DemoFormCard } from "../../shared/forms/DemoFormCard"
-import { DemoFormField } from "../../shared/forms/DemoFormField"
-import { DemoFormStack } from "../../shared/forms/DemoFormStack"
+import { DemoFormCard } from "./components/forms/DemoFormCard"
+import { DemoFormField } from "./components/forms/DemoFormField"
+import { DemoFormStack } from "./components/forms/DemoFormStack"
 
 export default function PostmarkLink() {
   const [stage, set] = useState(0),

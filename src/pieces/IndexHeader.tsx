@@ -1,6 +1,6 @@
 import { useState, useRef } from "react"
 import { Menu, X, ArrowUpRight } from "lucide-react"
-import { HeaderMenuToggle } from "../../shared/headers/HeaderMenuToggle"
+import { HeaderMenuToggle } from "./components/headers/HeaderMenuToggle"
 
 export default function IndexHeader({ onNavigate }: { onNavigate?: (page: string) => void } = {}) {
   const [open, toggle] = useState(false),

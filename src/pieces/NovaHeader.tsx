@@ -1,6 +1,6 @@
 import { useState } from "react"
 import { Asterisk, Menu, X, ArrowUpRight } from "lucide-react"
-import { HeaderMenuToggle } from "../../shared/headers/HeaderMenuToggle"
+import { HeaderMenuToggle } from "./components/headers/HeaderMenuToggle"
 
 export default function NovaHeader() {
   const [open, toggle] = useState(false)

@@ -1,7 +1,7 @@
 import { useState } from "react"
 import { LockKeyhole, Check, RotateCcw } from "lucide-react"
-import { DemoFormCard } from "../../shared/forms/DemoFormCard"
-import { DemoFormField } from "../../shared/forms/DemoFormField"
+import { DemoFormCard } from "./components/forms/DemoFormCard"
+import { DemoFormField } from "./components/forms/DemoFormField"
 
 export default function VaultReset() {
   const [text, set] = useState(""),

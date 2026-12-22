@@ -1,6 +1,6 @@
 import { useState } from "react"
 import { Layers, LayoutDashboard, Folder, Inbox, Settings, PanelLeft } from "lucide-react"
-import { useDemoSelection } from "../../shared/navigation/useDemoSelection"
+import { useDemoSelection } from "./components/navigation/useDemoSelection"
 
 export default function StudioRail({ onChange }: { onChange?: (tab: string) => void } = {}) {
   const [open, toggle] = useState(true)

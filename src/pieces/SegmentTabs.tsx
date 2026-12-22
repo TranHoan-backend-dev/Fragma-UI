@@ -1,5 +1,5 @@
 import { useId } from "react"
-import { useDemoSelection } from "../../shared/navigation/useDemoSelection"
+import { useDemoSelection } from "./components/navigation/useDemoSelection"
 
 export default function SegmentTabs({ onChange }: { onChange?: (value: string) => void } = {}) {
   const group = useId()

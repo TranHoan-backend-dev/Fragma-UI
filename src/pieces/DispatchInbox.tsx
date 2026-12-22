@@ -1,6 +1,6 @@
 import { useState } from "react"
 import { Inbox, Mail, MailOpen, Check, Dot } from "lucide-react"
-import { InboxHeader } from "../../shared/inbox/InboxHeader"
+import { InboxHeader } from "./components/inbox/InboxHeader"
 
 export default function DispatchInbox() {
   const letters = [

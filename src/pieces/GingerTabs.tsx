@@ -1,6 +1,6 @@
 import { Croissant, CakeSlice, Coffee } from "lucide-react"
 import { Snowfall } from "../fx/Snowfall"
-import { useDemoSelection } from "../../shared/navigation/useDemoSelection"
+import { useDemoSelection } from "./components/navigation/useDemoSelection"
 
 export default function GingerTabs({ onNavigate }: { onNavigate?: (label: string) => void } = {}) {
   const items = [

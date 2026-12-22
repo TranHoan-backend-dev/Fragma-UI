@@ -1,5 +1,5 @@
 import { House, Compass, Heart, UserRound } from "lucide-react"
-import { useDemoSelection } from "../../shared/navigation/useDemoSelection"
+import { useDemoSelection } from "./components/navigation/useDemoSelection"
 
 export default function DriftTabs({ onChange }: { onChange?: (name: string) => void } = {}) {
   const names = ["Home", "Explore", "Saved", "Profile"]

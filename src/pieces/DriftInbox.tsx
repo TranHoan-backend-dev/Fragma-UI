@@ -1,6 +1,6 @@
 import { useState, useRef } from "react"
 import { Archive, Undo2, Inbox } from "lucide-react"
-import { InboxHeader } from "../../shared/inbox/InboxHeader"
+import { InboxHeader } from "./components/inbox/InboxHeader"
 
 export default function DriftInbox({
   onArchive,
